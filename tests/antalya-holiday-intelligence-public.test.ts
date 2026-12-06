@@ -54,12 +54,13 @@ describe('public Antalya holiday intelligence', () => {
     expect(getTripComFlightHandoffUrl('london-gatwick-antalya')).toBeNull();
     expect(componentSrc).toContain('{handoff.airportName} → {destination.city}');
     expect(componentSrc).toContain('getTripComSearchCtaLabel');
-    expect(componentSrc).toContain('TRIPCOM_NO_FARE_SEARCH_NOTE');
-    expect(componentSrc).toContain('<AffiliateLinkDisclosure providerName="Trip.com"');
+    expect(componentSrc).toContain('getTripComFlightSearchNote');
+    expect(componentSrc).toContain('<TripComFlightDisclosure href=');
     expect(componentSrc).toContain('Flight actions are shown on the individual {destination.city} route guides above.');
     expect(componentSrc).not.toContain('No airport-specific partner handoff is available for Antalya yet.');
     expect(componentSrc).toContain('No exact dateless Trip.com handoff was generated for:');
-    expect(componentSrc).toContain('nofollow sponsored noopener noreferrer');
+    expect(componentSrc).toContain('<TripComFlightLink');
+    expect(componentSrc).toContain('HOTEL_PROVIDER_REL');
   });
 
   it('leaves every Antalya origin on one route-guide journey and keeps Gatwick fail-closed', () => {

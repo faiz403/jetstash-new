@@ -210,12 +210,12 @@ describe('route-page PR D', () => {
   });
 
   describe('6. ended-service fare card', () => {
-    it.each(['manchester-delhi', 'manchester-mumbai'])('%s: leads with what the card adds, keeps the Google action and note, and never restates the ending', async (slug) => {
+    it.each(['manchester-delhi', 'manchester-mumbai'])('%s: leads with what the card adds, keeps the public Trip.com action and note, and never restates the ending', async (slug) => {
       const card = fareCardOf(await render(slug));
       expect(card).toContain('Find connecting alternatives');
       expect(card).toContain(ENDED_SERVICE_FARE_CARD_LEAD);
-      expect(card).toContain('Search connecting flights on Google Flights');
-      expect(card).toContain('It does not fill in your search: enter your airports and travel dates there.');
+      expect(card).toContain('Search connecting flights on Trip.com');
+      expect(card).toContain('This opens the airport pair on Trip.com. Choose your trip type and enter your travel dates there.');
       expect(card).not.toContain('The former nonstop service on this route has ended.');
     });
   });
@@ -240,8 +240,8 @@ describe('route-page PR D', () => {
       expect(current).toBeGreaterThan(15);
     });
 
-    it('the Trip.com pause stays on: no Trip.com text on any route page', async () => {
-      for (const route of routes) expect(await render(route.slug), route.slug).not.toMatch(/Trip\.com/);
+    it('the affiliate pause keeps tracking absent from every route page without suppressing public reference links', async () => {
+      for (const route of routes) expect(await render(route.slug), route.slug).not.toMatch(/Allianceid=|trip_sub3=/i);
     });
   });
 });

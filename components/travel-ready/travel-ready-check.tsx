@@ -14,9 +14,11 @@ import {
 } from '@/lib/travel-ready-check';
 import type { TravelReadySignal } from '@/lib/travel-intelligence-engine';
 import { getRouteByAirportAndDestination } from '@/data/routes';
-import { getTripComFlightHandoff, PROVIDER_REL, SERVICE_ENDED_CTA_LABEL, getTripComSearchCtaLabel, TRIPCOM_NO_FARE_SEARCH_NOTE } from '@/lib/booking-providers';
+import { getCustomerTripComFlightHandoff, getTripComFlightLinkRel, SERVICE_ENDED_CTA_LABEL, getTripComSearchCtaLabel, getTripComFlightSearchNote } from '@/lib/booking-providers';
 import { getBaggageAffiliateUrl, BAGGAGE_PROVIDER_REL } from '@/lib/baggage-affiliate-link';
 import { AffiliateLinkDisclosure } from '@/components/ui/affiliate-link-disclosure';
+import { TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
+import { isPublicTripComFlightUrl } from '@/lib/tripcom-public-flight-routes';
 import { RouteWatchForm } from '@/components/route/route-watch-form';
 import { TravelReadyDisclosure } from '@/components/travel-ready/travel-ready-disclosure';
 import { track } from '@/lib/analytics';
@@ -215,13 +217,13 @@ export function TravelReadyCheck({
   // partner link "is not currently verified for this route." Travel Ready
   // and the route page must use the SAME approved handoff policy — never a
   // second one here — so this now calls the identical
-  // getTripComFlightHandoff() resolver every other surface uses, and reuses
+  // getCustomerTripComFlightHandoff() resolver every other surface uses, and reuses
   // its `kind` to pick the same non-nonstop-implying wording
   // (SERVICE_ENDED_CTA_LABEL) the route page and DealCard use for a
   // service-ended route with a verified connecting search available.
   const matchedRoute =
     airportSlugForCta && destinationSlug ? getRouteByAirportAndDestination(airportSlugForCta, destinationSlug) : undefined;
-  const bookingHandoff = matchedRoute ? getTripComFlightHandoff(matchedRoute.slug, airportSlugForCta, destinationSlug) : null;
+  const bookingHandoff = matchedRoute ? getCustomerTripComFlightHandoff(matchedRoute.slug, airportSlugForCta, destinationSlug) : null;
   const bookingUrl = bookingHandoff?.url ?? null;
   const bookingCtaLabel = bookingHandoff?.kind === 'service-ended-connecting' ? SERVICE_ENDED_CTA_LABEL : getTripComSearchCtaLabel(matchedRoute?.slug);
 
@@ -578,16 +580,16 @@ export function TravelReadyCheck({
                   <a
                     href={bookingUrl}
                     target="_blank"
-                    rel={PROVIDER_REL}
+                    rel={getTripComFlightLinkRel(bookingUrl)}
                     data-analytics="ready-check-book-cta"
-                    onClick={() => track('ready_check_book_cta_click', { destination: destinationSlug })}
+                    onClick={isPublicTripComFlightUrl(bookingUrl) ? undefined : () => track('ready_check_book_cta_click', { destination: destinationSlug })}
                     className="inline-flex h-12 items-center justify-center gap-1.5 rounded-sm bg-brass px-6 text-sm font-semibold text-ink-900 transition-all hover:bg-brass-400 hover:shadow-brass-glow active:scale-[0.985]"
                   >
                     {bookingCtaLabel}
                     <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
                   </a>
-                  <AffiliateLinkDisclosure providerName="Trip.com" className="text-ink-400" />
-                  <p className="text-xs text-ink-400">{TRIPCOM_NO_FARE_SEARCH_NOTE}</p>
+                  <TripComFlightDisclosure href={bookingUrl} className="text-ink-400" />
+                  <p className="text-xs text-ink-400">{getTripComFlightSearchNote(bookingUrl, false)}</p>
                 </div>
               ) : (
                 // Fail-closed, deliberately understated — no CTA, no generic Trip.com link.

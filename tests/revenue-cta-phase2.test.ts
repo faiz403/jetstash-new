@@ -18,7 +18,7 @@ describe('Phase 2 public CTA clarity', () => {
     // Trip.com is named, disclosure/analytics/layout are unchanged — still
     // holds.
     expect(fareSignalSrc).toContain('getTripComSearchCtaLabel');
-    expect(fareSignalSrc).toContain('providerName="Trip.com"');
+    expect(fareSignalSrc).toContain('<TripComFlightDisclosure href={href}');
     expect(fareSignalSrc).toContain("source: standout ? 'fare-signal-standout' : 'fare-signal'");
     expect(fareSignalSrc).toContain('flex flex-col');
   });

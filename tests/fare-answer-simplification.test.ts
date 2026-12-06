@@ -113,14 +113,15 @@ describe('3. Live rendered output — MAN-ISB, MAN-DXB, MAN-Mumbai, and a no-han
     expect(html).not.toContain('Search Manchester to Mumbai flights on Trip.com');
   });
 
-  it('london-heathrow-jeddah (no safe Trip.com handoff): still renders no Trip.com CTA anywhere — this pass invents no new CTA', async () => {
+  it('london-heathrow-jeddah now renders the exact public handoff without activating old tracking', async () => {
     const slug = 'london-heathrow-jeddah';
     const route = getRouteBySlug(slug)!;
     expect(getSafeTripComFlightHandoffUrl(slug, route.airportSlug, route.destinationSlug)).toBeNull();
     const element = await RoutePage({ params: Promise.resolve({ slug }) });
     const html = renderToStaticMarkup(element);
     expect(html).not.toContain('Compare flights on Trip.com');
-    expect(html).not.toMatch(/Search [^<>]*flights on Trip\.com/);
+    expect(html).toMatch(/href="https:\/\/(?:uk|www)\.trip\.com\/flights\/[^"?]*lhr-jed\/"/);
+    expect(html).not.toMatch(/Allianceid=/i);
   });
 });
 

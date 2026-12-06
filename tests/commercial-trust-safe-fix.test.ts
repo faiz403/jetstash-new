@@ -44,14 +44,14 @@ describe('shared compensated-link disclosure', () => {
 
   it.each(disclosureCallsites)('%s uses the shared disclosure at every commercial CTA position', (_name, path, expectedCount) => {
     const value = source(path);
-    expect(value).toContain('AffiliateLinkDisclosure');
-    expect(occurrenceCount(value, /<AffiliateLinkDisclosure\b/g)).toBe(expectedCount);
+    expect(value).toMatch(/(?:TripComFlight|AffiliateLink)Disclosure/);
+    expect(occurrenceCount(value, /<(?:TripComFlight|AffiliateLink)Disclosure\b/g)).toBe(expectedCount);
   });
 
   it('Business Class inherits the covered DealCard CTA rather than creating a second commercial pattern', () => {
     const business = source('app/business-class/page.tsx');
     expect(business).toContain('<DealCard');
-    expect(source('components/ui/deal-card.tsx')).toContain('<AffiliateLinkDisclosure');
+    expect(source('components/ui/deal-card.tsx')).toContain('<TripComFlightDisclosure');
   });
 
   it('removes the old ambiguous label from public source while retaining provider/open-tab detail in the shared component', () => {
@@ -74,9 +74,9 @@ describe('shared compensated-link disclosure', () => {
       expect(value, path).toContain('Check the itinerary, baggage allowance and booking terms before paying.');
     }
 
-    expect(source('components/sections/tracked-fares-explorer.tsx')).toContain('TRIPCOM_FRESH_SEARCH_NOTE');
-    expect(source('components/route/fare-signal.tsx')).toContain('TRIPCOM_FRESH_SEARCH_NOTE');
-    expect(source('components/route/journey-choice.tsx')).toContain('TRIPCOM_FRESH_SEARCH_NOTE');
+    expect(source('components/sections/tracked-fares-explorer.tsx')).toContain('getTripComFlightSearchNote');
+    expect(source('components/route/fare-signal.tsx')).toContain('getTripComFlightSearchNote');
+    expect(source('components/route/journey-choice.tsx')).toContain('getTripComFlightSearchNote');
     expect(source('components/destination/destination-flight-guides.tsx')).toContain(
       'Check the itinerary, dates and booking terms before paying.'
     );

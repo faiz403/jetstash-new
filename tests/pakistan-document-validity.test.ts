@@ -300,7 +300,7 @@ describe('17. Missing validity answer triggers the existing form-error behaviour
 
 describe('18. No Trip.com/CTA changes', () => {
   it('the booking-CTA/Trip.com handoff block of the component is untouched by this fix', () => {
-    expect(componentSrc).toContain('getTripComFlightHandoff(matchedRoute.slug, airportSlugForCta, destinationSlug)');
+    expect(componentSrc).toContain('getCustomerTripComFlightHandoff(matchedRoute.slug, airportSlugForCta, destinationSlug)');
     expect(componentSrc).toContain('SERVICE_ENDED_CTA_LABEL');
     expect(componentSrc).toContain('getTripComSearchCtaLabel');
   });

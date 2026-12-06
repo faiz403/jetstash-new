@@ -1,17 +1,16 @@
+import { TripComFlightLink, TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import Link from 'next/link';
 import { Deal, DealCabin, formatChecked, getDealFareDirectnessLabel, getDealAirlineLabel, isBundledProductDeal } from '@/data/deals';
 import { getRouteByAirportAndDestination } from '@/data/routes';
 import { routeStatusEvents } from '@/data/route-status-events';
 import { getEffectiveRoutePresentation } from '@/lib/route-status-copy';
 import { getFareRangeSummary, getObservationsByRouteAndCabin } from '@/data/fare-observations';
-import { getSafeTripComFlightHandoffUrl, SERVICE_ENDED_CTA_LABEL, getTripComSearchCtaLabel, TRIPCOM_FRESH_SEARCH_NOTE, TRIPCOM_NO_FARE_SEARCH_NOTE, PROVIDER_REL } from '@/lib/booking-providers';
+import { getCustomerTripComFlightHandoffUrl, SERVICE_ENDED_CTA_LABEL, getTripComSearchCtaLabel, getTripComFlightSearchNote } from '@/lib/booking-providers';
 import { getFareFreshnessState, daysBetweenIso, OBSERVATION_STALE_DAYS } from '@/lib/freshness-thresholds';
 import { toTravellerFareNote } from '@/lib/fare-note-display';
 import { Plane, ArrowUpRight, AlertTriangle } from 'lucide-react';
 import { Badge } from './badge';
 import { DestinationVisual } from './destination-visual';
-import { TrackedOutboundLink } from './tracked-outbound-link';
-import { AffiliateLinkDisclosure } from './affiliate-link-disclosure';
 
 /**
  * Bad-fare prominence / journey-consequence fix (5 Sept 2026,
@@ -137,7 +136,7 @@ export function DealCard({
     : null;
   // Fail-closed by construction: null for any route not in booking-providers.ts's
   // dashboard-verified map — never a generic Trip.com fallback.
-  const tripComUrl = matchedRoute ? getSafeTripComFlightHandoffUrl(matchedRoute.slug) : null;
+  const tripComUrl = matchedRoute ? getCustomerTripComFlightHandoffUrl(matchedRoute.slug) : null;
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-md border border-ink-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
@@ -306,7 +305,7 @@ export function DealCard({
                 // observations became unpublishable the moment the route's
                 // effective status became 'service-ended', per
                 // isObservationPublishable in data/fare-observations.ts)
-                // getSafeTripComFlightHandoffUrl() returns null, so the card
+                // getCustomerTripComFlightHandoffUrl() returns null, so the card
                 // promised a live-price check immediately above a fail-closed
                 // "Direct flight comparison is not available for this
                 // airport yet" message. Gated on the same tripComUrl this
@@ -377,21 +376,19 @@ export function DealCard({
 
         {tripComUrl ? (
           <>
-            <TrackedOutboundLink
+            <TripComFlightLink
               event="tripcom_click"
               properties={{ route: matchedRoute!.slug, source: 'deal-card' }}
               href={tripComUrl}
-              target="_blank"
-              rel={PROVIDER_REL}
               className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-sm bg-ink-900 px-4 py-3 text-sm font-semibold text-sand-50 transition-all duration-200 hover:bg-brass-700 active:scale-[0.985]"
             >
               {presentation?.status === 'service-ended' ? SERVICE_ENDED_CTA_LABEL : getTripComSearchCtaLabel(matchedRoute?.slug)}
               <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-            </TrackedOutboundLink>
-            <AffiliateLinkDisclosure providerName="Trip.com" className="mt-2 text-center text-ink-400">
+            </TripComFlightLink>
+            <TripComFlightDisclosure href={tripComUrl} className="mt-2 text-center text-ink-400">
               Check the itinerary, baggage allowance and booking terms before paying.
-            </AffiliateLinkDisclosure>
-            <p className="mt-1.5 text-center text-xs text-ink-400">{range ? TRIPCOM_FRESH_SEARCH_NOTE : TRIPCOM_NO_FARE_SEARCH_NOTE}</p>
+            </TripComFlightDisclosure>
+            <p className="mt-1.5 text-center text-xs text-ink-400">{getTripComFlightSearchNote(tripComUrl, Boolean(range))}</p>
           </>
         ) : (
           // Fail-closed, deliberately understated — no CTA, no generic Trip.com link.

@@ -49,7 +49,7 @@ describe('deal card no longer carries Madinah-specific CTA-caption logic', () =>
     // the underlying itinerary/baggage/booking warning remains unchanged.
     const normalised = dealCardSrc.replace(/\s+/g, ' ');
     expect(normalised).toContain('getTripComSearchCtaLabel');
-    expect(normalised).toContain('AffiliateLinkDisclosure');
+    expect(normalised).toContain('TripComFlightDisclosure');
     expect(normalised).toContain('Check the itinerary, baggage allowance and booking terms before paying.');
   });
 });

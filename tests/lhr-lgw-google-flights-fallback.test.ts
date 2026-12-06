@@ -195,12 +195,13 @@ describe('19-20. widget/CTA remains usable at 390px, no horizontal overflow (str
 });
 
 describe('shared condition renders correctly on the full route page (not just the FareSignal unit)', () => {
-  it('london-heathrow-jeddah route page renders the fallback in the Fare Check section, once only', () => {
+  it('london-heathrow-jeddah route page resolves the exact public link, not the generic fallback', () => {
     const element = RoutePage({ params: Promise.resolve({ slug: 'london-heathrow-jeddah' }) });
     return element.then((el) => {
       const html = renderToStaticMarkup(el);
       const occurrences = html.split('Search flights on Google Flights').length - 1;
-      expect(occurrences).toBe(1);
+      expect(occurrences).toBe(0);
+      expect(html).toMatch(/href="https:\/\/(?:uk|www)\.trip\.com\/flights\/[^"?]*lhr-jed\/"/);
     });
   });
 

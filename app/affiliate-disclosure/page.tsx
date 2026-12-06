@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 const sections: { title: string; body: React.ReactNode }[] = [
   {
     title: 'How JetStash is funded',
-    body: 'JetStash earns a commission on some bookings made through links on this site, typically when you click through to an airline, travel agent or booking platform and complete a purchase. This is how JetStash is funded.',
+    body: 'JetStash may earn a commission when someone completes an eligible purchase through a link labelled as an affiliate link. Plain flight search links are not affiliate links.',
   },
   {
     title: 'Who you book with',
     body: isTripComAffiliatePaused()
-      ? 'JetStash does not sell flights, take payment or make bookings. When you click through and book, you book with the third-party provider, and your contract is with that provider, not with JetStash. JetStash is not currently showing flight booking links that earn it a commission. Any flight search link shown goes to Google Flights, which pays JetStash nothing.'
-      : 'JetStash does not sell flights, take payment or make bookings. When you click through and book, you book with the third-party provider, and your contract is with that provider, not with JetStash. Trip.com is currently our flight-booking partner where a flight link is shown.',
+      ? 'JetStash does not sell flights, take payment or make bookings. When you click through and book, you book with the third-party provider, and your contract is with that provider, not with JetStash. JetStash is not currently showing flight booking links that earn it a commission. Flight search links go to public Trip.com or Google Flights pages and do not pay JetStash a commission.'
+      : 'JetStash does not sell flights, take payment or make bookings. When you click through and book, you book with the third-party provider, and your contract is with that provider, not with JetStash. Eligible Trip.com affiliate links are clearly labelled. Other flight search links do not pay JetStash a commission.',
   },
   {
     title: 'It never changes your price',

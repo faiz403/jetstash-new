@@ -5,8 +5,8 @@ import { hasAnyObservationAmongRoutes } from '@/data/fare-observations';
 import { airportShortName, getFareCardEmptyStateLabel } from '@/lib/route-card-fare';
 import { RouteCardFare } from '@/components/route/route-card-fare';
 import { getDestinationFlightGuideEntries, type DestinationFlightGuideEntry } from '@/lib/destination-flight-guides';
-import { getTripComDestinationHandoffUrl, PROVIDER_REL, getTripComSearchCtaLabel, TRIPCOM_NO_FARE_SEARCH_NOTE } from '@/lib/booking-providers';
-import { AffiliateLinkDisclosure } from '@/components/ui/affiliate-link-disclosure';
+import { getCustomerTripComDestinationHandoffUrl, getTripComFlightLinkRel, getTripComSearchCtaLabel, getTripComFlightSearchNote } from '@/lib/booking-providers';
+import { TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import { formatRouteStatusDate } from '@/lib/route-status-copy';
 
 // B1 route re-verification (19 Oct 2026): 'connecting' was always labelled
@@ -47,9 +47,9 @@ export function DestinationFlightGuides({ destination, nowIso }: DestinationFlig
   const guides = entries.filter((entry) => entry.href);
   const unavailable = entries.filter((entry) => !entry.href);
   const handoffs = unavailable
-    .map((entry) => ({ entry, href: getTripComDestinationHandoffUrl(entry.airport.slug, destination.slug) }))
+    .map((entry) => ({ entry, href: getCustomerTripComDestinationHandoffUrl(entry.airport.slug, destination.slug) }))
     .filter((item): item is { entry: DestinationFlightGuideEntry; href: string } => item.href !== null);
-  const blocked = unavailable.filter((entry) => !getTripComDestinationHandoffUrl(entry.airport.slug, destination.slug));
+  const blocked = unavailable.filter((entry) => !getCustomerTripComDestinationHandoffUrl(entry.airport.slug, destination.slug));
 
   return (
     <section aria-labelledby="destination-flight-guides-heading">
@@ -124,16 +124,16 @@ export function DestinationFlightGuides({ destination, nowIso }: DestinationFlig
               <a
                 href={href}
                 target="_blank"
-                rel={PROVIDER_REL}
+                rel={getTripComFlightLinkRel(href)}
                 className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-ink-900 px-4 py-2.5 text-sm font-semibold text-sand-50 transition-colors hover:bg-brass-700"
               >
                 {getTripComSearchCtaLabel(undefined, { origin: entry.airport.city, destination: destination.city })}
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
               </a>
-              <AffiliateLinkDisclosure providerName="Trip.com" className="mt-2 text-ink-500">
+              <TripComFlightDisclosure href={href} className="mt-2 text-ink-500">
                 Check the itinerary, dates and booking terms before paying.
-              </AffiliateLinkDisclosure>
-              <p className="mt-1.5 text-xs text-ink-500">{TRIPCOM_NO_FARE_SEARCH_NOTE}</p>
+              </TripComFlightDisclosure>
+              <p className="mt-1.5 text-xs text-ink-500">{getTripComFlightSearchNote(href, false)}</p>
             </article>
           ))}
         </div>

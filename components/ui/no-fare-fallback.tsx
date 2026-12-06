@@ -1,7 +1,7 @@
 import { SearchX, ArrowUpRight } from 'lucide-react';
-import { getSafeTripComFlightHandoffUrl, PROVIDER_REL, getTripComSearchCtaLabel, TRIPCOM_NO_FARE_SEARCH_NOTE } from '@/lib/booking-providers';
-import { TrackedOutboundLink } from './tracked-outbound-link';
-import { AffiliateLinkDisclosure } from './affiliate-link-disclosure';
+import { getCustomerTripComFlightHandoffUrl, getTripComSearchCtaLabel, getTripComFlightSearchNote } from '@/lib/booking-providers';
+
+import { TripComFlightLink, TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 
 /**
  * Shown wherever a destination/route/cabin combination has no fare
@@ -39,7 +39,7 @@ import { AffiliateLinkDisclosure } from './affiliate-link-disclosure';
  * guide passes the same raw-archive test it uses for its own wording.
  */
 export function NoFareFallback({ cityLabel, routeSlug, hasFareSignalElsewhere = false, hasCheckedFaresBefore = false }: { cityLabel: string; routeSlug?: string; hasFareSignalElsewhere?: boolean; hasCheckedFaresBefore?: boolean }) {
-  const tripComUrl = routeSlug ? getSafeTripComFlightHandoffUrl(routeSlug) : null;
+  const tripComUrl = routeSlug ? getCustomerTripComFlightHandoffUrl(routeSlug) : null;
   const searchHint = tripComUrl ? ' Search flights on Trip.com to see options.' : '';
   return (
     <div className="flex flex-col items-center rounded-md border border-dashed border-ink-200 bg-white px-6 py-12 text-center">
@@ -55,21 +55,19 @@ export function NoFareFallback({ cityLabel, routeSlug, hasFareSignalElsewhere = 
       </p>
       {tripComUrl ? (
         <>
-          <TrackedOutboundLink
+          <TripComFlightLink
             event="tripcom_click"
             properties={{ route: routeSlug!, source: 'no-fare-fallback' }}
             href={tripComUrl}
-            target="_blank"
-            rel={PROVIDER_REL}
             className="mt-5 inline-flex items-center gap-1.5 rounded-sm bg-ink-900 px-5 py-3 text-sm font-semibold text-sand-50 transition-all hover:bg-brass-700 active:scale-[0.985]"
           >
             {getTripComSearchCtaLabel(routeSlug)}
             <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-          </TrackedOutboundLink>
-          <AffiliateLinkDisclosure providerName="Trip.com" className="mt-3 text-ink-400">
+          </TripComFlightLink>
+          <TripComFlightDisclosure href={tripComUrl} className="mt-3 text-ink-400">
             Check the itinerary, baggage allowance and booking terms before paying.
-          </AffiliateLinkDisclosure>
-          <p className="mt-1.5 text-xs text-ink-400">{TRIPCOM_NO_FARE_SEARCH_NOTE}</p>
+          </TripComFlightDisclosure>
+          <p className="mt-1.5 text-xs text-ink-400">{getTripComFlightSearchNote(tripComUrl, false)}</p>
         </>
       ) : (
         <p className="mt-3 text-xs text-ink-400">Direct flight comparison is not available for this airport yet.</p>

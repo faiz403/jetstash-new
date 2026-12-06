@@ -136,7 +136,7 @@ describe('3. Safe CTA proximity and fail-closed behaviour — unchanged by this 
     }
   });
 
-  it('a route with no safe Trip.com handoff never renders a Trip.com CTA anywhere on the page — no CTA is invented by this hierarchy change', async () => {
+  it('a route without a verified affiliate handoff can surface an exact public Trip.com page', async () => {
     const slug = 'london-heathrow-jeddah';
     const route = getRouteBySlug(slug);
     expect(route, `expected ${slug} to exist as a route`).toBeDefined();
@@ -144,7 +144,8 @@ describe('3. Safe CTA proximity and fail-closed behaviour — unchanged by this 
     expect(url, `expected ${slug} to have no safe Trip.com handoff for this test to be meaningful`).toBeNull();
     const element = await RoutePage({ params: Promise.resolve({ slug }) });
     const html = renderToStaticMarkup(element);
-    expect(html).not.toMatch(/Search [^<>]*flights on Trip\.com/);
+    expect(html).toMatch(/href="https:\/\/(?:uk|www)\.trip\.com\/flights\/[^"?]*lhr-jed\/"/);
+    expect(html).not.toMatch(/Allianceid=/i);
   });
 
   it('manchester-mumbai: service-ended status is unchanged by this hierarchy PR (the current-connecting Trip.com handoff is a separate, later, founder-approved policy change — see tests/service-ended-commercial-funnel.test.ts)', async () => {

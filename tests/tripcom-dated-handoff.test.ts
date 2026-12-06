@@ -180,7 +180,7 @@ describe('Strict scope: no other route or surface is affected', () => {
   it('Fare Signal\'s own CTA source is untouched — still the plain generic handoff and TRIPCOM_FRESH_SEARCH_NOTE, no import of the dated-handoff module', () => {
     const src = readFileSync(join(process.cwd(), 'components/route/fare-signal.tsx'), 'utf8');
     expect(src).not.toContain('tripcom-dated-handoff');
-    expect(src).toContain('TRIPCOM_FRESH_SEARCH_NOTE');
+    expect(src).toContain('getTripComFlightSearchNote');
   });
 
   it('Book-By is untouched — no import of the dated-handoff module', () => {

@@ -130,7 +130,7 @@ describe('A. badge, price qualifier and callout on rendered pages', () => {
     expect(getRouteHeroBadgeLabel('direct', 'Something else')).toBe('Something else');
   });
 
-  it('every rendered page: the qualifier sits on the first-screen price line and the explanation follows it exactly once; the old callout sentence is gone; no Trip.com text remains', async () => {
+  it('every rendered page: the qualifier sits on the first-screen price line and the explanation follows it exactly once; the old callout sentence is gone; no Trip.com affiliate parameters remain', async () => {
     // Route-page PR D: the separate pill no longer sits under the first-screen price, and the fare section's card below no longer repeats the
     // explanatory sentence, so the sentence appears exactly once per page (it keeps its own pill, covered in the PR D test file).
     let withQualifier = 0;
@@ -149,7 +149,7 @@ describe('A. badge, price qualifier and callout on rendered pages', () => {
         expect(html, route.slug).not.toContain(NEW_CALLOUT);
       }
       expect(html, route.slug).not.toContain(OLD_CALLOUT);
-      expect(html, route.slug).not.toMatch(/Trip\.com/);
+      expect(html, route.slug).not.toMatch(/Allianceid=|trip_sub3=/i);
       const p = getEffectiveRoutePresentation(route, routeStatusEvents, TODAY);
       if (p.status === 'direct') {
         directBadgePages.push(route.slug);
@@ -195,7 +195,7 @@ describe('B. ended-service alternatives (Trip.com pause on)', () => {
   });
   const fareCard = (html: string) => html.slice(html.indexOf('id="fare-signal-heading"'), html.indexOf('</section>', html.indexOf('id="fare-signal-heading"')));
 
-  it.each(['manchester-delhi', 'manchester-mumbai'])('%s: the first screen offers a labelled Google Flights search, says the nonstop service has ended and promises nothing it cannot support', async (slug) => {
+  it.each(['manchester-delhi', 'manchester-mumbai'])('%s: the first screen offers a labelled exact public Trip.com search, says the nonstop service has ended and promises nothing it cannot support', async (slug) => {
     const html = await render(slug);
     const card = fareCard(html);
     expect(card).toContain('Find connecting alternatives');
@@ -203,9 +203,9 @@ describe('B. ended-service alternatives (Trip.com pause on)', () => {
     // what the results may show); it says only what the card adds.
     expect(card).not.toContain('The former nonstop service on this route has ended.');
     expect(card).toContain('JetStash has not checked live availability for connecting flights.');
-    expect(card).toContain(ENDED_SERVICE_FLIGHT_SEARCH_CTA_LABEL);
-    expect(card).toContain('Search connecting flights on Google Flights');
-    expect(card).toContain(ENDED_SERVICE_FLIGHT_SEARCH_NOTE.replace("'", '&#x27;'));
+    expect(card).toContain('Search connecting flights on Trip.com');
+    expect(card).toContain('JetStash does not earn commission from this link.');
+    expect(card).not.toContain(ENDED_SERVICE_FLIGHT_SEARCH_CTA_LABEL);
     // no dead end any more
     expect(card).not.toContain('No current fare tracked');
     expect(card).not.toContain('Exact partner booking link is not currently verified');
@@ -215,20 +215,19 @@ describe('B. ended-service alternatives (Trip.com pause on)', () => {
     expect(html).toMatch(/>Direct service ended</);
     expect(html).not.toMatch(/>Direct service</);
     expect(html).not.toContain('Direct flights available');
-    expect(html).not.toMatch(/Trip\.com/);
+    expect(html).not.toMatch(/Allianceid=|trip_sub3=/i);
   });
 
-  it('the link is the plain Google Flights URL: no query string, no routing API, no tracking, no affiliate parameters', async () => {
+  it('the link is an exact public Trip.com URL: no query string, routing API, tracking, or affiliate parameters', async () => {
     const card = fareCard(await render('manchester-delhi'));
-    const href = card.match(/<a href="([^"]+)"[^>]*>\s*Search connecting flights on Google Flights/)?.[1];
-    expect(href).toBe(GENERIC_FLIGHT_SEARCH_URL);
+    const href = card.match(/href="(https:\/\/(?:uk|www)\.trip\.com\/flights\/[^"?]*man-del\/)"/)?.[1];
+    expect(href).toBeTruthy();
     const url = new URL(href!);
-    expect(url.origin).toBe('https://www.google.com');
-    expect(url.pathname).toBe('/travel/flights');
+    expect(url.pathname).toMatch(/man-del\/$/);
     expect(url.search).toBe('');
     expect(card).toContain(`rel="${GENERIC_FLIGHT_SEARCH_REL}"`);
     expect(GENERIC_FLIGHT_SEARCH_REL).not.toMatch(/sponsored/);
-    expect(card).not.toMatch(/data-analytics|tripcom|Allianceid|maps\.googleapis|routes\.googleapis/i);
+    expect(card).not.toMatch(/data-analytics|Allianceid|maps\.googleapis|routes\.googleapis/i);
     expect(card).toContain('target="_blank"');
   });
 
@@ -254,9 +253,9 @@ describe('B. ended-service alternatives (Trip.com pause on)', () => {
     expect(withEvidence).toContain('Find connecting alternatives');
   });
 
-  it('ordinary no-fare routes keep the ordinary Google Flights wording; connecting routes keep their own lead', async () => {
+  it('ordinary no-fare routes show the exact provider link; connecting routes keep their own lead', async () => {
     const doha = fareCard(await render('manchester-doha'));
-    expect(doha).toContain('Search flights on Google Flights');
+    expect(doha).toContain('Search Manchester to Doha flights on Trip.com');
     expect(doha).not.toContain('Search connecting flights on Google Flights');
     const amritsar = fareCard(await render('manchester-amritsar'));
     expect(amritsar).toContain('Connecting flights available');

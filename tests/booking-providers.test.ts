@@ -376,7 +376,7 @@ describe('Trip.com CTA is primary, singular, and correctly wired on Fare Signal'
   const fareSignalSrc = readFileSync(join(process.cwd(), 'components/route/fare-signal.tsx'), 'utf8');
 
   it('the route page computes the status-safe GBP flight handoff and hands it to Fare Signal', () => {
-    expect(routePageSrc).toContain('getSafeTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug)');
+    expect(routePageSrc).toContain('getCustomerTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug)');
     expect(routePageSrc).toMatch(/<FareSignal[\s\S]*?tripComUrl=\{tripComUrl\}/);
   });
 
@@ -422,7 +422,8 @@ describe('Trip.com CTA is primary, singular, and correctly wired on Fare Signal'
   });
 
   it('preserves the correct external-link security attributes', () => {
-    expect(fareSignalSrc).toContain('PROVIDER_REL');
+    expect(fareSignalSrc).toContain('<TripComFlightLink');
+    expect(readFileSync(join(process.cwd(), 'components/ui/tripcom-flight-link.tsx'), 'utf8')).toContain('getTripComFlightLinkRel(href)');
     const bookingProvidersSrc = readFileSync(join(process.cwd(), 'lib/booking-providers.ts'), 'utf8');
     expect(bookingProvidersSrc).toContain("PROVIDER_REL = 'nofollow sponsored noopener noreferrer'");
   });

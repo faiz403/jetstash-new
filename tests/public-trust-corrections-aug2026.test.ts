@@ -129,20 +129,20 @@ describe('Fix 1 — specialist homepage links remain public and safe', () => {
 
 describe('Fix 2 — every customer-facing Trip.com CTA keeps visible commercial wording', () => {
   it('DealCard uses the shared affiliate disclosure', () => {
-    expect(dealCardSrc).toContain('AffiliateLinkDisclosure');
+    expect(dealCardSrc).toContain('TripComFlightDisclosure');
   });
 
   it('NoFareFallback uses the shared affiliate disclosure', () => {
-    expect(noFareFallbackSrc).toContain('AffiliateLinkDisclosure');
+    expect(noFareFallbackSrc).toContain('TripComFlightDisclosure');
   });
 
   it('Travel Ready Check\'s booking CTA uses the shared affiliate disclosure', () => {
-    expect(travelReadyCheckSrc).toContain('AffiliateLinkDisclosure');
+    expect(travelReadyCheckSrc).toContain('TripComFlightDisclosure');
   });
 
   it('Fare Signal (the route page\'s one remaining CTA, since 21 Aug 2026) and Book-By Countdown CTA already had it, and still do (regression guard)', () => {
-    expect(fareSignalSrc).toContain('AffiliateLinkDisclosure');
-    expect(bookByCountdownSrc).toContain('AffiliateLinkDisclosure');
+    expect(fareSignalSrc).toContain('TripComFlightDisclosure');
+    expect(bookByCountdownSrc).toContain('TripComFlightDisclosure');
   });
 });
 
@@ -155,7 +155,7 @@ describe('Unrelated behaviour is unchanged — URLs, rel, analytics, fail-closed
     // legitimately has an unrelated official-source citation link with its own
     // rel="noopener noreferrer" that has nothing to do with the Trip.com CTA.
     for (const [name, src] of Object.entries({ dealCard: dealCardSrc, noFareFallback: noFareFallbackSrc, travelReadyCheck: travelReadyCheckSrc })) {
-      expect(src, `${name} does not bind rel={PROVIDER_REL}`).toContain('rel={PROVIDER_REL}');
+      expect(src, name).toMatch(/<TripComFlightLink\b|rel=\{getTripComFlightLinkRel\(/);
     }
   });
 
@@ -192,10 +192,10 @@ describe('Unrelated behaviour is unchanged — URLs, rel, analytics, fail-closed
 
   it('public route-specific Trip.com handoffs use the status-safe shared provider helper', () => {
     for (const src of [dealCardSrc, noFareFallbackSrc, routePageSrc]) {
-      expect(src).toContain('getSafeTripComFlightHandoffUrl');
+      expect(src).toContain('getCustomerTripComFlightHandoffUrl');
     }
     // Travel Ready is intentionally outside the First Revenue Sprint scope.
-    expect(travelReadyCheckSrc).toContain('getTripComFlightHandoffUrl');
+    expect(travelReadyCheckSrc).toContain('getCustomerTripComFlightHandoff(matchedRoute.slug');
   });
 });
 

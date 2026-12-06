@@ -33,7 +33,7 @@ import { buildAtlasAirports, computeRouteIntelligenceLevel } from '@/lib/atlas-n
 const NOW_ISO = '2026-11-03';
 
 describe('Every data/routes.ts entry has a tracked Atlas Route Intelligence state', () => {
-  const airports = buildAtlasAirports();
+  const airports = buildAtlasAirports(NOW_ISO);
   const trackedBySlug = new Map<string, { intelligenceLevel: string; routeHref: string | null }>();
   for (const airport of airports) {
     for (const country of airport.countries) {
@@ -107,7 +107,7 @@ describe('Every data/routes.ts entry has a tracked Atlas Route Intelligence stat
 
 describe('Every airport with at least one real route guide has an Atlas build function', () => {
   it('Bristol — 6 real routes.ts entries, previously absent from buildAtlasAirports() entirely — now present', () => {
-    const airports = buildAtlasAirports();
+    const airports = buildAtlasAirports(NOW_ISO);
     const bristol = airports.find((a) => a.airportSlug === 'bristol');
     expect(bristol, 'Bristol has no Atlas network at all').toBeDefined();
     const bristolRouteCount = routes.filter((r) => r.airportSlug === 'bristol').length;
@@ -116,7 +116,7 @@ describe('Every airport with at least one real route guide has an Atlas build fu
   });
 
   it('every distinct airportSlug in data/routes.ts has a matching AirportNetworkData entry in buildAtlasAirports()', () => {
-    const airports = buildAtlasAirports();
+    const airports = buildAtlasAirports(NOW_ISO);
     const airportSlugs = new Set(airports.map((a) => a.airportSlug));
     const routeAirportSlugs = new Set(routes.map((r) => r.airportSlug));
     const missingAirports = [...routeAirportSlugs].filter((slug) => !airportSlugs.has(slug));

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ArriveByShell } from '@/components/arrive-by-shell';
+import { ArriveByDohaExample } from '@/components/arrive-by-doha-example';
 import { getShellAirportLookup } from '@/lib/arrive-by-shared/airport-capability';
 import { getArrivalAirportOptions, getDepartureAirportOptions } from '@/lib/arrive-by-journey/airport-options';
 import { getPublicJourneyRoutePairs } from '@/lib/arrive-by-journey/public-route-pairs';
@@ -41,14 +42,17 @@ export default async function ArriveByPage({ searchParams }: { searchParams: Pro
     && departureAirports.some((option) => option.code === requestedDeparture)
     && arrivalAirports.some((option) => option.code === requestedArrival));
 
-  return <Suspense fallback={null}>
-    <ArriveByShell
-      lookup={lookup}
-      departureAirports={departureAirports}
-      arrivalAirports={arrivalAirports}
-      initialAirportPair={hasValidPair ? { departureAirport: requestedDeparture!, arrivalAirport: requestedArrival! } : undefined}
-      prefillNotice={hasPairRequest && !hasValidPair ? 'That airport pair is not available in Arrive By yet. Choose from the supported airports below.' : undefined}
-      routePairs={getPublicJourneyRoutePairs()}
-    />
-  </Suspense>;
+  return <>
+    <Suspense fallback={null}>
+      <ArriveByShell
+        lookup={lookup}
+        departureAirports={departureAirports}
+        arrivalAirports={arrivalAirports}
+        initialAirportPair={hasValidPair ? { departureAirport: requestedDeparture!, arrivalAirport: requestedArrival! } : undefined}
+        prefillNotice={hasPairRequest && !hasValidPair ? 'That airport pair is not available in Arrive By yet. Choose from the supported airports below.' : undefined}
+        routePairs={getPublicJourneyRoutePairs()}
+      />
+    </Suspense>
+    <ArriveByDohaExample />
+  </>;
 }
