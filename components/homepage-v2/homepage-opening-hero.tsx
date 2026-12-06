@@ -121,6 +121,15 @@ export function HomepageOpeningHero({
           <div className="sm:mt-3">
             <JourneyCheckForm origins={journeyCheck.origins} destinations={journeyCheck.destinations} routeIndex={journeyCheck.routeIndex} />
           </div>
+          <div className="mt-3 border-t border-sand-200 pt-2 sm:hidden">
+            <Link
+              href="/destinations/doha#doha-journey-example"
+              className="inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-sm text-sm font-semibold text-ink-900 underline decoration-brass-600 underline-offset-4 hover:text-brass-800"
+            >
+              Explore the Doha journey
+              <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         {/* text-ink-300, not the site's usual ink-400 for this kind of small print — still
@@ -148,7 +157,7 @@ export function HomepageOpeningHero({
 
       <aside
         aria-labelledby="homepage-doha"
-        className="order-2 mt-5 max-w-2xl rounded-lg border border-white/15 bg-ink-900/85 p-4 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:order-3 sm:p-5 xl:col-start-2 xl:row-start-2 xl:mt-0 xl:self-start"
+        className="order-2 mt-5 hidden max-w-2xl rounded-lg border border-white/15 bg-ink-900/85 p-4 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:order-3 sm:block sm:p-5 xl:col-start-2 xl:row-start-2 xl:mt-0 xl:self-start"
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass-200">Worked journey example</p>
         <h2 id="homepage-doha" className="mt-1.5 font-display text-2xl text-sand-50">Manchester to Doha</h2>
