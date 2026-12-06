@@ -1351,11 +1351,11 @@ export const routes: Route[] = [
     isDirect: true,
     verification: {
       status: 'verified',
-      sourceName: 'Qatar Airways official London Heathrow–Doha route page',
-      sourceUrl: 'https://www.qatarairways.com/en-gb/destinations/flights-to-doha/from-london.html/',
-      verifiedDate: '2026-10-04',
-      reviewDueDate: '2026-11-03',
-      note: 'Portfolio truth review (4 October 2026): Qatar Airways\' current official route page explicitly identifies London Heathrow (LHR) to Doha (DOH), states that the flights regularly take just under seven hours, and says Qatar Airways operates direct flights to Doha. It directs travellers to the live timetable for frequency, so no numeric frequency is asserted. Kept on a 30-day review cadence because the earlier 2026 disruption history makes a longer administrative assumption inappropriate.',
+      sourceName: 'Qatar Airways published winter timetable',
+      sourceUrl: 'https://www.qatarairways.com/press-releases/en-WW/270452-qatar-airways-expands-global-network-to-over-170-destinations-this-winter-season/',
+      verifiedDate: '2026-12-06',
+      reviewDueDate: '2027-01-05',
+      note: '6 December 2026: Qatar Airways’ published winter 2026–27 schedule identifies direct services between Heathrow and Doha from 25 October. Heathrow Airport independently listed the Qatar Airways-operated QR006 (codeshare VA6183) as departed from LHR to DOH on 4 December, and its Qatar Airways terminal listing names Doha. See https://www.heathrow.com/departures/terminal-4/flight-details/VA6183. Keep a 30-day review cycle given this route’s earlier disruption history. No fixed frequency, flight time, or additional carrier is inferred from the check.',
     },
     // SEO Domination Batch 1B (23 Aug 2026): re-targets "business class to
     // doha from uk" / "business class flights to doha" now that the
