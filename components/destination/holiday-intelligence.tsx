@@ -1,6 +1,7 @@
+import { TripComFlightLink, TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import { ArrowUpRight, Plane } from 'lucide-react';
 import type { Destination } from '@/data/destinations';
-import { getTripComSearchCtaLabel, TRIPCOM_NO_FARE_SEARCH_NOTE } from '@/lib/booking-providers';
+import { getTripComSearchCtaLabel, getTripComFlightSearchNote } from '@/lib/booking-providers';
 import { formatRouteStatusDate } from '@/lib/route-status-copy';
 import {
   getHolidayFlightHandoffStatuses,
@@ -82,21 +83,19 @@ export function HolidayIntelligence({ destination, nowIso }: HolidayIntelligence
                 {flightHandoffs.map((handoff) => (
                   <article key={handoff.airportSlug} className="min-w-0 rounded-sm border border-ink-200 bg-white p-4">
                     <p className="text-sm font-semibold text-ink-900">{handoff.airportName} → {destination.city}</p>
-                    <TrackedOutboundLink
+                    <TripComFlightLink
                       event="tripcom_click"
                       properties={{ route: `${handoff.airportSlug}-${destination.slug}`, source: analyticsSource }}
                       href={handoff.href}
-                      target="_blank"
-                      rel="nofollow sponsored noopener noreferrer"
                       className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-ink-900 px-4 py-2.5 text-sm font-semibold text-sand-50 transition-colors hover:bg-brass-700"
                     >
                       {getTripComSearchCtaLabel(undefined, { origin: handoff.airportName, destination: destination.city })}
                       <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-                    </TrackedOutboundLink>
-                    <AffiliateLinkDisclosure providerName="Trip.com" className="mt-2 text-ink-500">
+                    </TripComFlightLink>
+                    <TripComFlightDisclosure href={handoff.href} className="mt-2 text-ink-500">
                       Check the itinerary, dates and booking terms before paying.
-                    </AffiliateLinkDisclosure>
-                    <p className="mt-1.5 text-xs text-ink-500">{TRIPCOM_NO_FARE_SEARCH_NOTE}</p>
+                    </TripComFlightDisclosure>
+                    <p className="mt-1.5 text-xs text-ink-500">{getTripComFlightSearchNote(handoff.href, false)}</p>
                   </article>
                 ))}
               </div>

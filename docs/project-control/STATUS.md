@@ -1,5 +1,9 @@
 # JetStash Current Status
 
+## 6 December 2026: Qatar visitor journey and public flight handoff candidate
+
+Prepared as a review candidate, not a Production release. Plain Trip.com consumer links are distinct from the affiliate links paused in November. The candidate adds the Doha proof path and does not imply live routing, a current Doha fare or affiliate income. See [scope and acceptance checks](qatar-review-tripcom-public-2026-12-06.md).
+
 **Latest release reconciliation:** 14 November 2026, through PR #375 (`eb753d0`). The older dated programme/count snapshots below are historical.
 
 PRs merged and Production-deployed since the 6 November reconciliation below: #372 (`850ff63`, 7 November; homepage consent banner in normal flow), #373

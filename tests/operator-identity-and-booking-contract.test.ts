@@ -33,17 +33,17 @@ describe('affiliate disclosure states where the booking contract sits', () => {
 
   it('says the contract is with the third-party provider and names Trip.com as the current flight partner when links are live', () => {
     expect(affiliateProse).toMatch(/your contract is with that provider, not with JetStash/);
-    expect(affiliateProse).toMatch(/Trip\.com is currently our flight-booking partner where a flight link is shown/);
+    expect(affiliateProse).toMatch(/Eligible Trip\.com affiliate links are clearly labelled/);
   });
 
   it('does not name Trip.com as a current partner while the affiliate pause is on, and says Google Flights earns nothing', () => {
     expect(affiliateProse).toMatch(/isTripComAffiliatePaused\(\) \?/);
     expect(affiliateProse).toMatch(/JetStash is not currently showing flight booking links that earn it a commission/);
-    expect(affiliateProse).toMatch(/Any flight search link shown goes to Google Flights, which pays JetStash nothing/);
+    expect(affiliateProse).toMatch(/Flight search links go to public Trip\.com or Google Flights pages and do not pay JetStash a commission/);
     const start = affiliateProse.indexOf('isTripComAffiliatePaused() ?');
     const pausedBranch = affiliateProse.slice(start, affiliateProse.indexOf(": 'JetStash does not sell", start));
     expect(pausedBranch.length).toBeGreaterThan(100);
-    expect(pausedBranch).not.toMatch(/Trip\.com/);
+    expect(pausedBranch).not.toMatch(/Trip\.com is currently our|flight-booking partner/);
   });
 
   it('the privacy policy describes external booking links without naming Trip.com as a partner', () => {

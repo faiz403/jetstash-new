@@ -183,7 +183,7 @@ describe('Stage 2 deal-card scanning order (nothing removed)', () => {
     expect(joined).toContain('rel="');
     for (const { deal, html } of withFare) {
       if (html.includes('href="https://')) {
-        expect(html, deal.id).toMatch(/Ad · Affiliate link|Affiliate link/);
+        expect(html, deal.id).toMatch(/Ad · Affiliate link|JetStash does not earn commission from this link/);
       }
     }
     const src = read('components/ui/deal-card.tsx');

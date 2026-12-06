@@ -52,6 +52,27 @@ export default function AboutPage() {
         description="JetStash was built because journeys to South Asia, the Gulf and Saudi Arabia were too often treated as an edge case. We apply that same standard of care wherever we publish travel intelligence."
       />
 
+      <section aria-labelledby="about-qatar" className="bg-sand-50 py-12 sm:py-16">
+        <div className="mx-auto max-w-content px-5 sm:px-8">
+          <h2 id="about-qatar" className="font-display text-2xl text-ink-900 sm:text-3xl">JetStash today and a possible Qatar pilot</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 className="font-semibold text-ink-900">Live today</h3>
+              <p className="mt-2 max-w-prose leading-relaxed text-ink-600">
+                JetStash is a UK travel planning site. Travellers can compare published route evidence, see dated fare observations where available, and check UK passport and entry guidance for supported destinations. The limited Arrive By beta helps with onward planning on supported routes.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-ink-900">Proposed next step</h3>
+              <p className="mt-2 max-w-prose leading-relaxed text-ink-600">
+                We would start with a small pilot for people travelling from the UK to Doha, including family and business travellers. We would test whether they can complete a journey check, find the right price search, and spot a problem with their plan before booking. This is a proposal, not an operating pilot.
+              </p>
+            </div>
+          </div>
+          <LinkButton href="/destinations/doha" variant="dark" size="md" className="mt-6">See how the Doha journey works</LinkButton>
+        </div>
+      </section>
+
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-content px-5 sm:px-8">
           <span className="text-xs font-semibold uppercase tracking-wide text-terracotta-600">Editorial standards</span>
@@ -109,8 +130,8 @@ export default function AboutPage() {
                 <p className="leading-relaxed">
                   JetStash is organised around how people actually travel on these routes, family visits, Umrah,
                   business trips, holidays, rather than generic destination pages. Every airport-to-destination
-                  pairing gets its own guide, with booking windows, peak-period warnings and fare history specific
-                  to that route.
+                  pairing gets its own guide. We show booking timing, peak-period notes and fare history where the
+                  evidence supports them.
                 </p>
                 <p className="leading-relaxed">
                   The longer we track a route, the more useful its guide becomes. That&apos;s the whole model: depth

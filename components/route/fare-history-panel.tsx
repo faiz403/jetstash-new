@@ -91,8 +91,7 @@ export function FareHistoryPanel({ observations }: { observations: FareObservati
               </div>
             </details>
             <p className="border-t border-ink-100 px-6 py-3 text-xs text-ink-400">
-              Every figure above is a fare checked and recorded on the date shown, not a live price feed. Use
-              the partner link below to check live prices.
+              Every figure above is a fare checked and recorded on the date shown, not a live price feed. Use the flight search on this route page to check live prices.
             </p>
           </div>
         );

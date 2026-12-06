@@ -29,7 +29,7 @@ import { WhatsAppShareButton } from '@/components/route/whatsapp-share-button';
 import { RouteReadinessProvider, BookByPanel, TravelReadySlot } from '@/components/route/route-readiness-panel';
 import { JsonLd, breadcrumbSchema } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/site-config';
-import { getSafeTripComFlightHandoffUrl } from '@/lib/booking-providers';
+import { getCustomerTripComFlightHandoffUrl } from '@/lib/booking-providers';
 import { computeBookBySnapshot } from '@/lib/booking-intelligence';
 import { computeReadiness } from '@/lib/travel-intelligence-engine';
 import { TRAVEL_READY_SUPPORTED_COUNTRIES } from '@/lib/travel-ready-check';
@@ -224,10 +224,9 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   // booking-window guidance (e.g. Manchester–Lahore, Manchester–Islamabad) — for every other
   // route this section remains the primary "when to book" content, not a restated duplicate.
   const evidenceReframe = Boolean(bookBySnapshot) && bookingWindows.length > 0;
-  // Fail-closed by construction: null for any route not in booking-providers.ts's
-  // dashboard-verified map (the 9 London-origin routes today) — never a generic
-  // Trip.com fallback. See getTripComFlightHandoffUrl's doc comment.
-  const tripComUrl = getSafeTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug);
+  // Use only an exact airport-pair handoff: an enabled dashboard link or
+  // an independently verified public route. Never broaden Heathrow or Gatwick.
+  const tripComUrl = getCustomerTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug);
   // Journey Choice dated Trip.com handoff pilot (24 Aug 2026, founder-
   // approved, manchester-islamabad only — see lib/tripcom-dated-handoff.ts's
   // own doc comment for the two-part commercial evidence this pilot rests

@@ -81,14 +81,15 @@ describe('7. Doha ukAirports includes London Gatwick', () => {
 });
 
 describe('8. Existing sibling Doha routes are unchanged', () => {
-  it('london-heathrow-doha and birmingham-doha are untouched; manchester-doha carries only its 21 Oct 2026 truth correction', () => {
+  it('london-heathrow-doha and birmingham-doha are untouched; manchester-doha remains sourced to the airport after its December recheck', () => {
     const lhr = getRouteByAirportAndDestination('london-heathrow', 'doha')!;
     const man = getRouteByAirportAndDestination('manchester', 'doha')!;
     const bhx = getRouteByAirportAndDestination('birmingham', 'doha')!;
     expect(lhr.flightTime).toBe('Direct; duration varies by schedule');
     expect(lhr.verification?.verifiedDate).toBe('2026-10-04');
     expect(man.flightTime).toBe('Direct service listed by Manchester Airport; check the exact flight for duration');
-    expect(man.verification?.verifiedDate).toBe('2026-10-21');
+    expect(man.verification?.verifiedDate).toBe('2026-12-06');
+    expect(man.verification?.sourceUrl).toBe('https://www.manchesterairport.co.uk/flight-operators/qatar-airways/');
     expect(man.isDirect).toBe(true);
     expect(bhx.isDirect).toBe(true);
   });

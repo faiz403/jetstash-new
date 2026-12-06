@@ -184,7 +184,7 @@ describe('11. Travel Ready uses the same safe handoff policy as the route page',
     const source = readFileSync(join(process.cwd(), 'components/travel-ready/travel-ready-check.tsx'), 'utf8');
     const importLine = source.split('\n').find((line) => line.includes("from '@/lib/booking-providers'"))!;
     expect(importLine).not.toContain('getTripComFlightHandoffUrl');
-    expect(importLine).toContain('getTripComFlightHandoff');
+    expect(importLine).toContain('getCustomerTripComFlightHandoff');
   });
 
   it('Travel Ready and the route page resolve to the identical handoff for manchester-delhi and manchester-mumbai', () => {

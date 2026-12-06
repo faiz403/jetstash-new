@@ -149,6 +149,13 @@ export function HomepageOpeningHero({
             Explore the Route Atlas
             <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
           </Link>
+          <Link
+            href="/destinations/doha"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brass-300 underline decoration-brass-300/40 underline-offset-4 hover:text-brass-200"
+          >
+            See a UK to Doha example
+            <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+          </Link>
         </div>
       </div>
       {/* Stage 2 (23 Oct 2026): one evidenced example beside (wide) or below (narrow) the console. Omitted entirely when nothing eligible exists. */}

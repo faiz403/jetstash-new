@@ -1,7 +1,7 @@
 import { routes as defaultRoutes, getRouteAirport, getRouteDestination, type Route } from '@/data/routes';
 import { airports as defaultAirports, type Airport } from '@/data/airports';
 import { getFareSignalForRoute, type FareSignalObservation } from '@/lib/fare-signal';
-import { getSafeTripComFlightHandoffUrl } from '@/lib/booking-providers';
+import { getCustomerTripComFlightHandoffUrl } from '@/lib/booking-providers';
 import { OBSERVATION_FRESH_DAYS } from '@/lib/freshness-thresholds';
 
 /**
@@ -76,17 +76,9 @@ export function buildTrackedFareAirportGroups(
       destCity: dest.city,
       destCountry: dest.country,
       observation: signal.observation,
-      // Handoff parity fix (PR #141, August 2026): must pass the same
-      // three arguments the route guide itself passes
-      // (app/routes/[slug]/page.tsx's own tripComUrl line) — route-slug
-      // alone only checks TRIPCOM_ROUTE_URLS and silently skips the
-      // exact-pair TRIPCOM_DESTINATION_URLS fallback getTripComFlightHandoffUrl
-      // already supports, which is exactly as verified/dashboard-generated
-      // as the primary map (see lib/booking-providers.ts's own doc
-      // comment) — never a broadened "LON" aggregate. Omitting these two
-      // arguments here silently lost 16 already-approved handoffs that
-      // the corresponding route guide correctly showed all along.
-      tripComUrl: getSafeTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug),
+      // Same route-aware resolver as the route guide. Never let the
+      // tracked fare card show a different airport pair or an unverified CTA.
+      tripComUrl: getCustomerTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug),
       searchIndex: `${dest.city} ${dest.country} ${airport.city} ${airport.name}`.toLowerCase(),
     };
 

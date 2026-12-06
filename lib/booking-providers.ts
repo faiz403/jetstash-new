@@ -36,10 +36,13 @@
  * hand — every booking CTA in the app reads its outbound URL from here.
  */
 
-import { getRouteBySlug, getRouteAirport, getRouteDestination } from '@/data/routes';
+import { getRouteBySlug, getRouteAirport, getRouteDestination, getRouteByAirportAndDestination } from '@/data/routes';
 import { routeStatusEvents } from '@/data/route-status-events';
 import { getEffectiveRoutePresentation } from '@/lib/route-status-copy';
 import { isTripComAffiliatePaused } from '@/lib/tripcom-affiliate-pause';
+import { getAirportBySlug } from '@/data/airports';
+import { getDestinationBySlug } from '@/data/destinations';
+import { getPublicTripComAirportPairUrl, isPublicTripComFlightUrl } from '@/lib/tripcom-public-flight-routes';
 
 export const PROVIDER_NAME = 'Trip.com';
 
@@ -562,4 +565,60 @@ export function getTripComDestinationHandoffUrl(originSlug: string, destinationS
 export function hasTripComRoute(routeSlug: string): boolean {
   if (isTripComAffiliatePaused()) return false;
   return routeSlug in TRIPCOM_ROUTE_URLS;
+}
+
+
+/** Customer-facing handoff. Affiliate URLs and the affiliate pause are unchanged;
+ * a plain consumer route is independently eligible only for a verified airport pair. */
+export function getCustomerTripComFlightHandoff(
+  routeSlug: string,
+  originSlug?: string,
+  destinationSlug?: string,
+  nowIso = new Date().toISOString().slice(0, 10),
+): TripComFlightHandoff | null {
+  const route = getRouteBySlug(routeSlug);
+  if (!route) return null;
+  const airport = getRouteAirport(route);
+  const destination = getRouteDestination(route);
+  if (!airport || !destination) return null;
+  if ((originSlug && airport.slug !== originSlug) || (destinationSlug && destination.slug !== destinationSlug)) return null;
+
+  const affiliate = getTripComFlightHandoff(routeSlug, airport.slug, destination.slug, nowIso);
+  if (affiliate) return affiliate;
+  const ended = getEffectiveRoutePresentation(route, routeStatusEvents, nowIso).status === 'service-ended';
+  if (ended && !route.connectingAlternative) return null;
+  const url = getPublicTripComAirportPairUrl(airport.code, destination.iataCode);
+  return url ? { url, kind: ended ? 'service-ended-connecting' : 'exact-route' } : null;
+}
+
+export function getCustomerTripComFlightHandoffUrl(
+  routeSlug: string,
+  originSlug?: string,
+  destinationSlug?: string,
+  nowIso?: string,
+): string | null {
+  return getCustomerTripComFlightHandoff(routeSlug, originSlug, destinationSlug, nowIso)?.url ?? null;
+}
+
+export function getCustomerTripComDestinationHandoffUrl(originSlug: string, destinationSlug: string): string | null {
+  const route = getRouteByAirportAndDestination(originSlug, destinationSlug);
+  if (route) return getCustomerTripComFlightHandoffUrl(route.slug, originSlug, destinationSlug);
+  const affiliate = getTripComDestinationHandoffUrl(originSlug, destinationSlug);
+  if (affiliate) return affiliate;
+  const airport = getAirportBySlug(originSlug);
+  const destination = getDestinationBySlug(destinationSlug);
+  return airport && destination ? getPublicTripComAirportPairUrl(airport.code, destination.iataCode) : null;
+}
+
+export function getTripComFlightLinkRel(href: string): string {
+  return isPublicTripComFlightUrl(href) ? GENERIC_FLIGHT_SEARCH_REL : PROVIDER_REL;
+}
+
+export function getTripComFlightSearchNote(href: string, hasDisplayedFare: boolean): string {
+  if (!isPublicTripComFlightUrl(href)) {
+    return hasDisplayedFare ? TRIPCOM_FRESH_SEARCH_NOTE : TRIPCOM_NO_FARE_SEARCH_NOTE;
+  }
+  return hasDisplayedFare
+    ? 'This opens the airport pair on Trip.com, not the fare shown here. Choose your trip type and enter your travel dates there.'
+    : 'This opens the airport pair on Trip.com. Choose your trip type and enter your travel dates there.';
 }

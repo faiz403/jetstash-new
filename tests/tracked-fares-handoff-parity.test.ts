@@ -3,7 +3,8 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { routes, getRouteAirport, getRouteDestination } from '@/data/routes';
 import { getFareSignalForRoute } from '@/lib/fare-signal';
-import { getSafeTripComFlightHandoffUrl } from '@/lib/booking-providers';
+import { getCustomerTripComFlightHandoffUrl } from '@/lib/booking-providers';
+import { isPublicTripComFlightUrl } from '@/lib/tripcom-public-flight-routes';
 import { buildTrackedFareAirportGroups } from '@/lib/tracked-fare-groups';
 import { FARE_EVIDENCE_DATE, pinClockToFareEvidenceDate } from './fare-evidence-clock';
 
@@ -41,22 +42,22 @@ function routeGuideHandoffUrl(routeSlug: string): string | null {
   const route = routes.find((r) => r.slug === routeSlug)!;
   const airport = getRouteAirport(route)!;
   const dest = getRouteDestination(route)!;
-  return getSafeTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug, nowIso);
+  return getCustomerTripComFlightHandoffUrl(route.slug, airport.slug, dest.slug, nowIso);
 }
 
 describe('Source-level parity: /tracked-fares calls the resolver with the same arguments the route guide does', () => {
   it('app/routes/[slug]/page.tsx passes route.slug, airport.slug and dest.slug', () => {
-    expect(routeGuideSrc).toMatch(/getSafeTripComFlightHandoffUrl\(route\.slug, airport\.slug, dest\.slug\)/);
+    expect(routeGuideSrc).toMatch(/getCustomerTripComFlightHandoffUrl\(route\.slug, airport\.slug, dest\.slug\)/);
   });
 
   it('lib/tracked-fare-groups.ts now passes the same three arguments, not route.slug alone', () => {
-    expect(groupsSrc).toMatch(/getSafeTripComFlightHandoffUrl\(route\.slug, airport\.slug, dest\.slug\)/);
-    expect(groupsSrc).not.toMatch(/getSafeTripComFlightHandoffUrl\(route\.slug\)/);
+    expect(groupsSrc).toMatch(/getCustomerTripComFlightHandoffUrl\(route\.slug, airport\.slug, dest\.slug\)/);
+    expect(groupsSrc).not.toMatch(/getCustomerTripComFlightHandoffUrl\(route\.slug\)/);
   });
 
   it('uses the shared status-safe resolver without a local fallback tier or manual URL', () => {
     expect(groupsSrc).not.toMatch(/https?:\/\//);
-    expect(groupsSrc).toContain("import { getSafeTripComFlightHandoffUrl } from '@/lib/booking-providers'");
+    expect(groupsSrc).toContain("import { getCustomerTripComFlightHandoffUrl } from '@/lib/booking-providers'");
   });
 });
 
@@ -102,24 +103,15 @@ describe('Semantic parity: every current tracked-fare entry resolves identically
     expect(entry?.tripComUrl).toBe(routeGuideHandoffUrl('manchester-barcelona'));
   });
 
-  it('a genuine no-handoff route (London-origin, no aggregate broadening) correctly fails closed on both surfaces', () => {
-    // Current-state invariant: find a live example rather than hardcoding
-    // one route slug — a route that was a no-handoff example when this test
-    // was written (london-heathrow-delhi) can legitimately drop out of
-    // tracked-fares entirely once its own independent verification expires
-    // (see london-heathrow-delhi's British Airways verification, due
-    // 2026-08-28) and fails closed even harder than "tracked with no
-    // handoff". The property this test protects — a tracked London-origin
-    // entry with no aggregate-broadened handoff fails closed identically on
-    // both surfaces — still needs at least one live example to be
-    // meaningful. See the route verification test determinism batch, 29 Aug
-    // 2026.
-    const noHandoffEntry = allEntries.find(
-      (e) => e.tripComUrl === null && ['london-heathrow', 'london-gatwick'].includes(getRouteAirport(routes.find((r) => r.slug === e.routeSlug)!)!.slug)
-    );
-    expect(noHandoffEntry, 'expected at least one currently-tracked London-origin no-handoff entry to exist').toBeDefined();
-    expect(noHandoffEntry!.tripComUrl).toBeNull();
-    expect(routeGuideHandoffUrl(noHandoffEntry!.routeSlug)).toBeNull();
+  it('tracked London entries preserve Heathrow or Gatwick instead of broadening to LON', () => {
+    const londonEntries = allEntries.filter((entry) => entry.routeSlug.startsWith('london-'));
+    expect(londonEntries.length).toBeGreaterThan(0);
+    for (const entry of londonEntries) {
+      const route = routes.find((candidate) => candidate.slug === entry.routeSlug)!;
+      const code = getRouteAirport(route)!.code;
+      expect(entry.tripComUrl).toMatch(new RegExp(code.toLowerCase() + '-', 'i'));
+      expect(entry.tripComUrl).toBe(routeGuideHandoffUrl(entry.routeSlug));
+    }
   });
 
   it('no handoff URL was broadened to a generic "LON" aggregate for any entry', () => {
@@ -166,18 +158,15 @@ describe('Current-dataset reconciliation (current-state invariant: recomputed in
     }
   });
 
-  it('every remaining no-handoff route is London-origin or an explicitly suppressed metropolitan-code handoff', () => {
-    // Structural invariant: the durable property is "no-handoff routes are
-    // always London-origin", not a specific count of them — that count
-    // moves as routes enter/leave current tracking, which is expected.
-    const airportGroups = buildTrackedFareAirportGroups(routes, undefined, nowIso);
-    const blocked = airportGroups.flatMap((g) => g.entries).filter((e) => e.tripComUrl === null);
-    expect(blocked.length).toBeGreaterThan(0);
-    for (const e of blocked) {
-      const route = routes.find((r) => r.slug === e.routeSlug)!;
-      const airport = getRouteAirport(route)!;
-      const exactAirportSuppression = ['manchester-izmir', 'manchester-rome', 'birmingham-rome', 'bristol-rome'];
-      expect(['london-heathrow', 'london-gatwick'].includes(airport.slug) || exactAirportSuppression.includes(e.routeSlug)).toBe(true);
+  it('each available public fallback is for the corresponding exact airport pair', () => {
+    const bySlug = new Map(routes.map((route) => [route.slug, route]));
+    for (const entry of buildTrackedFareAirportGroups(routes, undefined, nowIso).flatMap((group) => group.entries)) {
+      if (!entry.tripComUrl || !isPublicTripComFlightUrl(entry.tripComUrl)) continue;
+      const route = bySlug.get(entry.routeSlug)!;
+      const url = new URL(entry.tripComUrl);
+      const origin = getRouteAirport(route)!.code;
+      const destination = getRouteDestination(route)!.iataCode;
+      expect(url.pathname, entry.routeSlug).toMatch(new RegExp(origin + '-' + destination, 'i'));
     }
   });
 });

@@ -126,8 +126,8 @@ describe('9. MAN->Mumbai still uses the service-ended label', () => {
 describe('10. Google Flights fallback still reads "Search current flights"', () => {
   it('unaffected by this consolidation', async () => {
     const html = await renderRoutePage('london-heathrow-jeddah');
-    expect(html).toContain(GENERIC_FLIGHT_SEARCH_CTA_LABEL);
-    expect(html).not.toMatch(/Search [^<>]*flights on Trip\.com/);
+    expect(html).not.toContain(GENERIC_FLIGHT_SEARCH_CTA_LABEL);
+    expect(html).toMatch(/href="https:\/\/(?:uk|www)\.trip\.com\/flights\/[^"?]*lhr-jed\/"/);
     expect(html).not.toContain(SERVICE_ENDED_CTA_LABEL);
   });
 });

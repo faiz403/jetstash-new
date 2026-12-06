@@ -133,6 +133,21 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <div>
               {/* Consumer clarity pass (3 Oct 2026): "how do I get there from the UK?" is what a destination page
                   is for, so the flights block leads and the descriptive "About" copy follows it. */}
+              {dest.slug === 'doha' && (
+                <section aria-labelledby="doha-journey-example" className="mb-8 rounded-md border border-ink-100 bg-sand-50 p-5 sm:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-terracotta-600">A journey example</p>
+                  <h2 id="doha-journey-example" className="mt-2 font-display text-2xl text-ink-900">Manchester to Doha, from flight to final stop</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-600">
+                    Compare the route and baggage terms before booking, check your documents, then see how airport pickup and onward travel affect your arrival time.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <LinkButton href="/routes/manchester-doha" variant="dark" size="sm">Check the Manchester route</LinkButton>
+                    <LinkButton href="/travel-ready-check?destination=doha" variant="ghost" size="sm">Check Qatar entry requirements</LinkButton>
+                    <LinkButton href="/arrive-by?departure=MAN&arrival=DOH#doha-arrive-by-example" variant="ghost" size="sm">See a Doha arrival example</LinkButton>
+                  </div>
+                </section>
+              )}
+
               <DestinationFlightGuides destination={dest} nowIso={nowIsoForFareCheck} />
 
               <h2 className="mt-10 font-display text-2xl text-ink-900">About {dest.city}</h2>

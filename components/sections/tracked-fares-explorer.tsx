@@ -1,13 +1,12 @@
 'use client';
 
+import { TripComFlightLink, TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import { useEffect, useId, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ArrowUpRight, ChevronDown, Search, X } from 'lucide-react';
 import { formatChecked } from '@/data/deals';
-import { PROVIDER_REL, getTripComSearchCtaLabel, TRIPCOM_FRESH_SEARCH_NOTE } from '@/lib/booking-providers';
-import { TrackedOutboundLink } from '@/components/ui/tracked-outbound-link';
+import { getTripComSearchCtaLabel, getTripComFlightSearchNote } from '@/lib/booking-providers';
 import { SELF_TRANSFER_EXPLANATION } from '@/lib/fare-self-transfer';
-import { AffiliateLinkDisclosure } from '@/components/ui/affiliate-link-disclosure';
 import type { TrackedFareAirportGroup, TrackedFareEntry } from '@/lib/tracked-fare-groups';
 import { FareAgeWarning } from '@/components/route/fare-age-warning';
 import { formatFareLegDirectness } from '@/lib/fare-signal';
@@ -285,19 +284,17 @@ function TrackedFareCard({ airportCity, entry, nowIso }: { airportCity: string; 
       <div className="mt-4 flex flex-col gap-2">
         {tripComUrl ? (
           <>
-            <TrackedOutboundLink
+            <TripComFlightLink
               event="tripcom_click"
               properties={{ route: entry.routeSlug, source: 'tracked-fares-card' }}
               href={tripComUrl}
-              target="_blank"
-              rel={PROVIDER_REL}
               className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-ink-900 px-4 py-2.5 text-sm font-semibold text-sand-50 transition-all hover:bg-brass-700 active:scale-[0.985]"
             >
               {getTripComSearchCtaLabel(entry.routeSlug)}
               <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-            </TrackedOutboundLink>
-            <AffiliateLinkDisclosure providerName="Trip.com" className="text-ink-400" />
-            <p className="text-[11px] leading-snug text-ink-400">{TRIPCOM_FRESH_SEARCH_NOTE}</p>
+            </TripComFlightLink>
+            <TripComFlightDisclosure href={tripComUrl} className="text-ink-400" />
+            <p className="text-[11px] leading-snug text-ink-400">{getTripComFlightSearchNote(tripComUrl, true)}</p>
           </>
         ) : (
           <p className="text-xs text-ink-400">Direct flight comparison is not available for this airport yet.</p>

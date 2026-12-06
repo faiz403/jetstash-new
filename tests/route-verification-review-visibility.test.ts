@@ -117,8 +117,8 @@ describe('D. Sorting prioritises overdue, then nearest review date', () => {
 describe('E. A route with an expired verification still follows the existing fail-closed customer presentation (unchanged by this PR)', () => {
   const lahore = routes.find((r) => r.slug === 'manchester-lahore')!;
 
-  it('today, with its verification still current, the route presents as verified/direct', () => {
-    const nowIso = new Date().toISOString().slice(0, 10);
+  it('on its review due date, the still-current route presents as verified/direct', () => {
+    const nowIso = lahore.verification!.reviewDueDate;
     const presentation = getEffectiveRoutePresentation(lahore, routeStatusEvents, nowIso);
     expect(presentation.status).toBe('direct');
     expect(lahore.verification?.status).toBe('verified');
@@ -231,14 +231,30 @@ describe('H. Real current archive reconciliation matches the independently compu
   });
 
   it('the section stays concise: at most MAX_DUE_SOON_ITEMS_SHOWN individual due-soon rows plus one summary row when the backlog is large', () => {
-    const section = findSection(new Date());
+    // Choose a busy window from the dated catalogue instead of assuming
+    // the real day on which CI runs happens to have a crowded watch list.
+    const cap = 15;
+    const daysBetween = (from: string, to: string) =>
+      (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
+    const candidateDates = [...new Set(routes.flatMap((r) => r.verification ? [r.verification.reviewDueDate] : []))].sort();
+    const busyWindow = candidateDates.map((date) => ({
+      date,
+      dueSoon: routes.filter((r) => {
+        if (!r.verification || getRouteStatus(r, routeStatusEvents, date)?.status === 'service-ended') return false;
+        const days = daysBetween(date, r.verification.reviewDueDate);
+        return days >= 0 && days <= RULE_REVIEW_WATCH_DAYS;
+      }).length,
+    })).find(({ dueSoon }) => dueSoon > cap);
+    expect(busyWindow, 'the fixture must exercise overflow, not just the low-volume case').toBeDefined();
+    const { date, dueSoon } = busyWindow!;
+    const section = findSection(new Date(`${date}T00:00:00Z`));
     const dueSoonRows = section.items.filter((i) => /due in \d+ days?/.test(i.label));
-    const summaryRow = section.items.find((i) => i.label.startsWith('+ '));
-    // With the real current clustering (0 healthy, most within the watch
-    // window) this backlog is large, so a summary row must exist and the
-    // individually-listed rows must stay bounded.
-    expect(dueSoonRows.length).toBeLessThanOrEqual(15);
-    expect(summaryRow).toBeDefined();
+    const summaryRows = section.items.filter((i) => i.label.startsWith('+ '));
+    const hidden = dueSoon - cap;
+    expect(dueSoonRows).toHaveLength(cap);
+    expect(summaryRows.map((i) => i.label)).toEqual([
+      `+ ${hidden} more route${hidden === 1 ? '' : 's'} due within ${RULE_REVIEW_WATCH_DAYS} days`,
+    ]);
   });
 
   it('verified/unverified split: COV-001 (21 August 2026) moved 4 routes from unverified to verified, london-heathrow-jeddah later gained its first route-level record, and london-gatwick-doha was added as a genuinely verified canonical route', () => {

@@ -2,10 +2,11 @@ import { AlertTriangle, ArrowUpRight, CalendarDays, Info, Plane, Search, Sparkle
 import { formatFareLegDirectness, type FareSignal as FareSignalData, type FareSignalObservation } from '@/lib/fare-signal';
 import type { StandoutFarePresentation } from '@/lib/standout-fare';
 import { formatChecked } from '@/data/deals';
-import { NO_VERIFIED_PARTNER_LINK_NOTE, PROVIDER_REL, SERVICE_ENDED_CTA_LABEL, getTripComSearchCtaLabel, GENERIC_FLIGHT_SEARCH_URL, GENERIC_FLIGHT_SEARCH_CTA_LABEL, GENERIC_FLIGHT_SEARCH_REL, GENERIC_FLIGHT_SEARCH_NOTE, ENDED_SERVICE_FLIGHT_SEARCH_CTA_LABEL, ENDED_SERVICE_FLIGHT_SEARCH_NOTE, TRIPCOM_FRESH_SEARCH_NOTE, TRIPCOM_NO_FARE_SEARCH_NOTE, getTripComReturnDatesNote } from '@/lib/booking-providers';
+import { NO_VERIFIED_PARTNER_LINK_NOTE, SERVICE_ENDED_CTA_LABEL, getTripComSearchCtaLabel, GENERIC_FLIGHT_SEARCH_URL, GENERIC_FLIGHT_SEARCH_CTA_LABEL, GENERIC_FLIGHT_SEARCH_REL, GENERIC_FLIGHT_SEARCH_NOTE, ENDED_SERVICE_FLIGHT_SEARCH_CTA_LABEL, ENDED_SERVICE_FLIGHT_SEARCH_NOTE, getTripComFlightSearchNote, getTripComReturnDatesNote } from '@/lib/booking-providers';
 import { SELF_TRANSFER_LABEL, SELF_TRANSFER_EXPLANATION } from '@/lib/fare-self-transfer';
-import { TrackedOutboundLink } from '@/components/ui/tracked-outbound-link';
-import { AffiliateLinkDisclosure } from '@/components/ui/affiliate-link-disclosure';
+
+import { isPublicTripComFlightUrl } from '@/lib/tripcom-public-flight-routes';
+import { TripComFlightLink, TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import { FareAgeWarning } from '@/components/route/fare-age-warning';
 import { getFareAgeWarningText } from '@/lib/fare-age-warning';
 import { ENDED_SERVICE_FARE_CARD_LEAD } from '@/lib/route-first-screen-copy';
@@ -146,17 +147,15 @@ function SignalCta({ href, routeSlug, standout = false, label = getTripComSearch
   return (
     <div className="mt-3 sm:mt-5">
       <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <TrackedOutboundLink
+        <TripComFlightLink
           event="tripcom_click"
           properties={{ route: routeSlug, source: standout ? 'fare-signal-standout' : 'fare-signal' }}
           href={href}
-          target="_blank"
-          rel={PROVIDER_REL}
           className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-sm bg-ink-900 px-5 py-3 text-base font-semibold text-sand-50 transition-all hover:bg-brass-700 active:scale-[0.985]"
         >
           {label}
           <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-        </TrackedOutboundLink>
+        </TripComFlightLink>
         {/* Route Page Scanability fix (21 Aug 2026): this is now the one
             complete partner/trust caveat for the whole page -- the hero's
             former "Check the itinerary, baggage allowance and booking terms
@@ -166,11 +165,11 @@ function SignalCta({ href, routeSlug, standout = false, label = getTripComSearch
             -- it answers a different question (dates don't carry across,
             not "check terms before paying") and is a shared constant reused
             elsewhere, so it isn't merged into this sentence. */}
-        <AffiliateLinkDisclosure providerName="Trip.com">
+        <TripComFlightDisclosure href={href}>
           Check the itinerary, baggage allowance and booking terms before paying.
-        </AffiliateLinkDisclosure>
+        </TripComFlightDisclosure>
       </div>
-      <p className="mt-1.5 text-xs text-ink-400">{returnDatesNote ?? (hasDisplayedFare ? TRIPCOM_FRESH_SEARCH_NOTE : TRIPCOM_NO_FARE_SEARCH_NOTE)}</p>
+      <p className="mt-1.5 text-xs text-ink-400">{isPublicTripComFlightUrl(href) ? getTripComFlightSearchNote(href, hasDisplayedFare) : (returnDatesNote ?? getTripComFlightSearchNote(href, hasDisplayedFare))}</p>
     </div>
   );
 }

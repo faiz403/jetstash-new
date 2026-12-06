@@ -1,9 +1,8 @@
+import { TripComFlightLink, TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import { ArrowUpRight, Clock3, Info, Plane } from 'lucide-react';
 import type { JourneyChoice as JourneyChoiceData, JourneyChoiceOption } from '@/lib/journey-choice';
-import { PROVIDER_REL, getTripComSearchCtaLabel, TRIPCOM_DATED_CTA_LABEL, TRIPCOM_FRESH_SEARCH_NOTE } from '@/lib/booking-providers';
+import { getTripComSearchCtaLabel, TRIPCOM_DATED_CTA_LABEL, getTripComFlightSearchNote } from '@/lib/booking-providers';
 import { JOURNEY_CHOICE_DATED_HANDOFF_NOTE, type JourneyChoiceTripComHandoff } from '@/lib/tripcom-dated-handoff';
-import { TrackedOutboundLink } from '@/components/ui/tracked-outbound-link';
-import { AffiliateLinkDisclosure } from '@/components/ui/affiliate-link-disclosure';
 import { JourneyChoiceEvidenceDisclosure } from '@/components/route/journey-choice-evidence-disclosure';
 import { JourneyChoiceImpressionSection } from '@/components/route/journey-choice-impression-section';
 
@@ -275,23 +274,21 @@ export function JourneyChoice({
       {tripComHandoff ? (
         <div className="mt-5">
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
-            <TrackedOutboundLink
+            <TripComFlightLink
               event="journey_choice_cta_click"
               properties={{ route: routeSlug, source: tripComHandoff.datesPreserved ? 'journey-choice-dated' : 'journey-choice-fallback' }}
               href={tripComHandoff.url}
-              target="_blank"
-              rel={PROVIDER_REL}
               className="inline-flex items-center gap-1.5 rounded-sm bg-ink-900 px-4 py-2.5 text-sm font-semibold text-sand-50 transition-all hover:bg-brass-700 active:scale-[0.985]"
             >
               {tripComHandoff.datesPreserved ? TRIPCOM_DATED_CTA_LABEL : getTripComSearchCtaLabel(routeSlug)}
               <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-            </TrackedOutboundLink>
-            <AffiliateLinkDisclosure providerName="Trip.com">
+            </TripComFlightLink>
+            <TripComFlightDisclosure href={tripComHandoff.url}>
               Check the itinerary, baggage allowance and booking terms before paying.
-            </AffiliateLinkDisclosure>
+            </TripComFlightDisclosure>
           </div>
           <p className="mt-1.5 text-xs text-ink-400">
-            {tripComHandoff.datesPreserved ? JOURNEY_CHOICE_DATED_HANDOFF_NOTE : TRIPCOM_FRESH_SEARCH_NOTE}
+            {tripComHandoff.datesPreserved ? JOURNEY_CHOICE_DATED_HANDOFF_NOTE : getTripComFlightSearchNote(tripComHandoff.url, true)}
           </p>
         </div>
       ) : (

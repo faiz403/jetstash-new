@@ -35,8 +35,8 @@ export function Footer() {
               That standard is the product.
             </p>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-ink-300">
-              JetStash earns a commission on some bookings made through partner links. This never affects the price
-              you pay. See our{' '}
+              JetStash may earn a commission on eligible purchases through links marked as affiliate links.
+              See our{' '}
               <Link href="/affiliate-disclosure" className="underline hover:text-brass-300">
                 affiliate disclosure
               </Link>

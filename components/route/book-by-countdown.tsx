@@ -1,5 +1,7 @@
 'use client';
 
+import { isPublicTripComFlightUrl } from '@/lib/tripcom-public-flight-routes';
+
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, BellRing, CalendarClock, BadgeCheck } from 'lucide-react';
 import {
@@ -14,8 +16,8 @@ import {
 } from '@/lib/booking-intelligence';
 import { computeReadiness, VERDICT_COPY, type EngineSnapshot, type TravelReadySignal } from '@/lib/travel-intelligence-engine';
 import { getRouteBySlug, getRouteAirport, getRouteDestination } from '@/data/routes';
-import { getSafeTripComFlightHandoffUrl, NO_VERIFIED_PARTNER_LINK_NOTE, PROVIDER_REL, getTripComSearchCtaLabel, TRIPCOM_FRESH_SEARCH_NOTE, TRIPCOM_NO_FARE_SEARCH_NOTE } from '@/lib/booking-providers';
-import { AffiliateLinkDisclosure } from '@/components/ui/affiliate-link-disclosure';
+import { getCustomerTripComFlightHandoffUrl, NO_VERIFIED_PARTNER_LINK_NOTE, getTripComFlightLinkRel, getTripComSearchCtaLabel, getTripComFlightSearchNote } from '@/lib/booking-providers';
+import { TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import { WhatsAppShareButton } from '@/components/route/whatsapp-share-button';
 import { siteConfig } from '@/lib/site-config';
 import { OBSERVATION_FRESH_DAYS } from '@/lib/freshness-thresholds';
@@ -98,7 +100,7 @@ export function BookByCountdown({
   // Fail-closed by construction: null for any route not in booking-providers.ts's
   // dashboard-verified map (2 of the 5 Book-By priority routes — the Heathrow ones —
   // are unsupported today) — never a generic Trip.com fallback.
-  const bookingUrl = getSafeTripComFlightHandoffUrl(route.slug);
+  const bookingUrl = getCustomerTripComFlightHandoffUrl(route.slug);
 
   // ── Timeline geometry ──────────────────────────────────────────────────
   // Span: from the recommended window's opening (or 8 weeks before the
@@ -314,9 +316,9 @@ export function BookByCountdown({
               <a
                 href={bookingUrl}
                 target="_blank"
-                rel={PROVIDER_REL}
+                rel={getTripComFlightLinkRel(bookingUrl)}
                 data-analytics={`bookby-cta-${snapshot.state}`}
-                onClick={() => track('bookby_cta_click', { route: snapshot.routeSlug, state: snapshot.state })}
+                onClick={isPublicTripComFlightUrl(bookingUrl) ? undefined : () => track('bookby_cta_click', { route: snapshot.routeSlug, state: snapshot.state })}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-900 underline decoration-ink-300 underline-offset-4 transition-colors hover:text-brass-600 hover:decoration-brass-600"
               >
                 {bookLabel}
@@ -330,9 +332,9 @@ export function BookByCountdown({
               <a
                 href={bookingUrl}
                 target="_blank"
-                rel={PROVIDER_REL}
+                rel={getTripComFlightLinkRel(bookingUrl)}
                 data-analytics={`bookby-cta-${snapshot.state}`}
-                onClick={() => track('bookby_cta_click', { route: snapshot.routeSlug, state: snapshot.state })}
+                onClick={isPublicTripComFlightUrl(bookingUrl) ? undefined : () => track('bookby_cta_click', { route: snapshot.routeSlug, state: snapshot.state })}
                 className={
                   brassBook
                     ? 'inline-flex h-12 items-center justify-center gap-1.5 rounded-sm bg-brass px-6 text-sm font-semibold text-ink-900 transition-all hover:bg-brass-400 hover:shadow-brass-glow active:scale-[0.985]'
@@ -377,10 +379,10 @@ export function BookByCountdown({
       </div>
       {bookingUrl && (
         <>
-          <AffiliateLinkDisclosure providerName="Trip.com" className="mt-2.5 text-ink-400">
+          <TripComFlightDisclosure href={bookingUrl} className="mt-2.5 text-ink-400">
             Check the itinerary, baggage allowance and booking terms before paying.
-          </AffiliateLinkDisclosure>
-          <p className="mt-1.5 text-xs text-ink-400">{observation ? TRIPCOM_FRESH_SEARCH_NOTE : TRIPCOM_NO_FARE_SEARCH_NOTE}</p>
+          </TripComFlightDisclosure>
+          <p className="mt-1.5 text-xs text-ink-400">{getTripComFlightSearchNote(bookingUrl, Boolean(observation))}</p>
         </>
       )}
 

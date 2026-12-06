@@ -1,13 +1,13 @@
+import { TripComFlightLink, TripComFlightDisclosure } from '@/components/ui/tripcom-flight-link';
 import { ArrowUpRight, BellRing } from 'lucide-react';
 import type { RoutePresentation } from '@/data/routes';
 import type { JourneyChoice as JourneyChoiceData } from '@/lib/journey-choice';
 import type { FareSignal as FareSignalData } from '@/lib/fare-signal';
 import { formatDate, checkedDateRange, routeServiceNote } from '@/components/route/journey-choice';
 import { formatChecked } from '@/data/deals';
-import { PROVIDER_REL, getTripComSearchCtaLabel, TRIPCOM_DATED_CTA_LABEL, TRIPCOM_FRESH_SEARCH_NOTE } from '@/lib/booking-providers';
+import { getTripComSearchCtaLabel, TRIPCOM_DATED_CTA_LABEL, getTripComFlightSearchNote } from '@/lib/booking-providers';
 import { JOURNEY_CHOICE_DATED_HANDOFF_NOTE, type JourneyChoiceTripComHandoff } from '@/lib/tripcom-dated-handoff';
 import { TrackedOutboundLink } from '@/components/ui/tracked-outbound-link';
-import { AffiliateLinkDisclosure } from '@/components/ui/affiliate-link-disclosure';
 
 /**
  * MAN→ISB Flagship Verdict pilot, Phase 1 (September 2026, founder-approved
@@ -172,17 +172,15 @@ export function RouteVerdict({
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {tripComHandoff ? (
-          <TrackedOutboundLink
+          <TripComFlightLink
             event="journey_choice_cta_click"
             properties={{ route: routeSlug, source: 'journey-choice-verdict' }}
             href={tripComHandoff.url}
-            target="_blank"
-            rel={PROVIDER_REL}
             className="inline-flex h-12 items-center justify-center gap-1.5 rounded-sm bg-ink-900 px-6 text-sm font-semibold text-sand-50 transition-all hover:bg-brass-700 active:scale-[0.985]"
           >
             {tripComHandoff.datesPreserved ? TRIPCOM_DATED_CTA_LABEL : getTripComSearchCtaLabel(routeSlug)}
             <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-          </TrackedOutboundLink>
+          </TripComFlightLink>
         ) : null}
         {/* TrackedOutboundLink is a 'use client' leaf whose only job is
             "fire this analytics event on click" (see its own doc comment) —
@@ -203,12 +201,12 @@ export function RouteVerdict({
       {tripComHandoff && (
         <>
           <div className="mt-2">
-            <AffiliateLinkDisclosure providerName="Trip.com">
+            <TripComFlightDisclosure href={tripComHandoff.url}>
               Check the itinerary, baggage allowance and booking terms before paying.
-            </AffiliateLinkDisclosure>
+            </TripComFlightDisclosure>
           </div>
           <p className="mt-1.5 text-xs text-ink-400">
-            {tripComHandoff.datesPreserved ? JOURNEY_CHOICE_DATED_HANDOFF_NOTE : TRIPCOM_FRESH_SEARCH_NOTE}
+            {tripComHandoff.datesPreserved ? JOURNEY_CHOICE_DATED_HANDOFF_NOTE : getTripComFlightSearchNote(tripComHandoff.url, true)}
           </p>
         </>
       )}

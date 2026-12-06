@@ -5,7 +5,7 @@ import {
 } from '@/data/hotel-evidence-expansion';
 import { getStayAreaCopyForDestination, type DestinationStayAreaCopy } from '@/lib/hotel-stay-areas';
 import { getDestinationFlightGuideEntries } from '@/lib/destination-flight-guides';
-import { getTripComDestinationHandoffUrl } from '@/lib/booking-providers';
+import { getCustomerTripComDestinationHandoffUrl } from '@/lib/booking-providers';
 import { getTripComHotelUrl, HOTEL_PROVIDER_REL } from '@/lib/hotel-booking-links';
 import type { Destination } from '@/data/destinations';
 
@@ -188,7 +188,7 @@ export function getHolidayFlightHandoffStatuses(destination: Destination, nowIso
   return getDestinationFlightGuideEntries(destination, nowIso)
     .filter((entry) => entry.routeSlug === null)
     .map((entry) => {
-      const href = getTripComDestinationHandoffUrl(entry.airport.slug, destination.slug);
+      const href = getCustomerTripComDestinationHandoffUrl(entry.airport.slug, destination.slug);
       return { airportName: entry.airport.name, airportSlug: entry.airport.slug, status: href ? 'verified' : 'blocked', href } as HolidayFlightHandoffStatus;
     });
 }

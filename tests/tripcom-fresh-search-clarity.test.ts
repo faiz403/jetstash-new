@@ -4,7 +4,7 @@ import { join } from 'path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { routes, getRouteAirport, getRouteDestination } from '@/data/routes';
 import { getFareSignalForRoute } from '@/lib/fare-signal';
-import { getTripComFlightHandoffUrl, TRIPCOM_FRESH_SEARCH_NOTE } from '@/lib/booking-providers';
+import { getTripComFlightHandoffUrl, getCustomerTripComFlightHandoffUrl, TRIPCOM_FRESH_SEARCH_NOTE } from '@/lib/booking-providers';
 import { buildTrackedFareAirportGroups } from '@/lib/tracked-fare-groups';
 import { FareSignal } from '@/components/route/fare-signal';
 import { FARE_EVIDENCE_DATE, pinClockToFareEvidenceDate } from './fare-evidence-clock';
@@ -43,10 +43,10 @@ describe('1. one shared source of truth for the wording', () => {
   });
 
   it('fare-signal.tsx and tracked-fares-explorer.tsx both import the shared constant rather than hand-typing their own wording', () => {
-    expect(fareSignalSrc).toMatch(/import \{[^}]*TRIPCOM_FRESH_SEARCH_NOTE[^}]*\} from '@\/lib\/booking-providers'/);
-    expect(explorerSrc).toContain("TRIPCOM_FRESH_SEARCH_NOTE } from '@/lib/booking-providers'");
-    expect(fareSignalSrc).toContain('hasDisplayedFare ? TRIPCOM_FRESH_SEARCH_NOTE : TRIPCOM_NO_FARE_SEARCH_NOTE');
-    expect(explorerSrc).toContain('{TRIPCOM_FRESH_SEARCH_NOTE}');
+    expect(fareSignalSrc).toMatch(/import \{[^}]*getTripComFlightSearchNote[^}]*\} from '@\/lib\/booking-providers'/);
+    expect(explorerSrc).toContain("getTripComFlightSearchNote } from '@/lib/booking-providers'");
+    expect(fareSignalSrc).toContain('getTripComFlightSearchNote(href, hasDisplayedFare)');
+    expect(explorerSrc).toContain('{getTripComFlightSearchNote(tripComUrl, true)}');
   });
 });
 
@@ -99,30 +99,32 @@ describe('3. appears on the two intended Fare Signal → Trip.com handoff surfac
   });
 
   it('/tracked-fares TrackedFareCard: the note sits inside the same conditional branch as the Trip.com CTA (renders only when tripComUrl exists)', () => {
-    expect(explorerSrc).toMatch(/tripComUrl \? \(\s*<>[\s\S]*getTripComSearchCtaLabel[\s\S]*TRIPCOM_FRESH_SEARCH_NOTE[\s\S]*<\/>\s*\) : \(/);
+    expect(explorerSrc).toMatch(/tripComUrl \? \(\s*<>[\s\S]*getTripComSearchCtaLabel[\s\S]*getTripComFlightSearchNote[\s\S]*<\/>\s*\) : \(/);
   });
 
   it('/tracked-fares: every current entry with a real handoff carries the note, none of the no-handoff entries would (source-conditional, not per-entry duplicated text)', () => {
     const groups = buildTrackedFareAirportGroups(routes, undefined, nowIso);
     const entries = groups.flatMap((g) => g.entries);
     expect(entries.some((e) => e.tripComUrl !== null)).toBe(true);
-    expect(entries.some((e) => e.tripComUrl === null)).toBe(true);
+    expect(entries.filter((e) => e.tripComUrl === null).map((entry) => entry.routeSlug)).toEqual(
+      entries.filter((entry) => !getCustomerTripComFlightHandoffUrl(entry.routeSlug, undefined, undefined, nowIso)).map((entry) => entry.routeSlug)
+    );
   });
 });
 
 describe('4. not repeated excessively and not shown on unrelated links', () => {
   it('fare-signal.tsx defines the note exactly once (single render site inside SignalCta, shared by current and recent states)', () => {
-    const occurrences = (fareSignalSrc.match(/TRIPCOM_FRESH_SEARCH_NOTE/g) ?? []).length;
-    expect(occurrences).toBe(2); // 1 import + 1 usage
+    const occurrences = (fareSignalSrc.match(/<p[^>]*>\{[^\n]*getTripComFlightSearchNote/g) ?? []).length;
+    expect(occurrences).toBe(1); // one visible render site
   });
 
   it('tracked-fares-explorer.tsx defines the note exactly once (single render site inside TrackedFareCard)', () => {
-    const occurrences = (explorerSrc.match(/TRIPCOM_FRESH_SEARCH_NOTE/g) ?? []).length;
-    expect(occurrences).toBe(2); // 1 import + 1 usage
+    const occurrences = (explorerSrc.match(/<p[^>]*>\{[^\n]*getTripComFlightSearchNote/g) ?? []).length;
+    expect(occurrences).toBe(1); // one visible render site
   });
 
   it('DealCard explains the fresh search while retaining its itinerary and baggage warning', () => {
-    expect(dealCardSrc).toContain('range ? TRIPCOM_FRESH_SEARCH_NOTE : TRIPCOM_NO_FARE_SEARCH_NOTE');
+    expect(dealCardSrc).toContain('getTripComFlightSearchNote(tripComUrl, Boolean(range))');
     expect(dealCardSrc).toContain('Check the itinerary, baggage allowance and booking terms');
   });
 
@@ -151,7 +153,7 @@ describe('5. resolver, URLs and handoff state are untouched', () => {
       const route = routes.find((r) => r.slug === slug)!;
       const airport = getRouteAirport(route);
       const dest = getRouteDestination(route);
-      return getTripComFlightHandoffUrl(route.slug, airport?.slug, dest?.slug) !== null;
+      return getCustomerTripComFlightHandoffUrl(route.slug, airport?.slug, dest?.slug, nowIso) !== null;
     }).length;
     const expectedNoHandoff = currentlyTrackedSlugs.length - expectedWithHandoff;
 
