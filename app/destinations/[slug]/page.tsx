@@ -134,17 +134,17 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
               {/* Consumer clarity pass (3 Oct 2026): "how do I get there from the UK?" is what a destination page
                   is for, so the flights block leads and the descriptive "About" copy follows it. */}
               {dest.slug === 'doha' && (
-                <section aria-labelledby="doha-journey-example" className="mb-8 rounded-md border border-ink-100 bg-sand-50 p-5 sm:p-6">
+                <section aria-labelledby="doha-journey-title" className="mb-8 scroll-mt-24 rounded-md border border-ink-100 bg-sand-50 p-5 sm:p-6" id="doha-journey-example">
                   <p className="text-xs font-semibold uppercase tracking-wide text-terracotta-600">A journey example</p>
-                  <h2 id="doha-journey-example" className="mt-2 font-display text-2xl text-ink-900">Manchester to Doha, from flight to final stop</h2>
+                  <h2 id="doha-journey-title" className="mt-2 font-display text-2xl text-ink-900">Manchester to Doha, from flight to final stop</h2>
                   <p className="mt-3 text-sm leading-relaxed text-ink-600">
                     Compare the route and baggage terms before booking, check your documents, then see how airport pickup and onward travel affect your arrival time.
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <LinkButton href="/routes/manchester-doha" variant="dark" size="sm">Check the Manchester route</LinkButton>
-                    <LinkButton href="/travel-ready-check?destination=doha" variant="ghost" size="sm">Check Qatar entry requirements</LinkButton>
-                    <LinkButton href="/arrive-by?departure=MAN&arrival=DOH#doha-arrive-by-example" variant="ghost" size="sm">See a Doha arrival example</LinkButton>
-                  </div>
+                  <ol className="mt-4 grid gap-2 sm:grid-cols-3">
+                    <li><LinkButton href="/routes/manchester-doha" variant="dark" className="h-auto min-h-11 w-full whitespace-normal px-3 py-2 text-center text-sm">1. Check the flight</LinkButton></li>
+                    <li><LinkButton href="/travel-ready-check?destination=doha" variant="ghost" className="h-auto min-h-11 w-full whitespace-normal border border-ink-200 px-3 py-2 text-center text-sm">2. Check your documents</LinkButton></li>
+                    <li><LinkButton href="/arrive-by?departure=MAN&arrival=DOH#doha-arrive-by-example" variant="ghost" className="h-auto min-h-11 w-full whitespace-normal border border-ink-200 px-3 py-2 text-center text-sm">3. Try the arrival example</LinkButton></li>
+                  </ol>
                 </section>
               )}
 
@@ -212,26 +212,38 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         </section>
       )}
 
-      <section className="bg-sand-50 py-16 sm:py-20">
+      <section className={dest.slug === 'doha' ? 'bg-sand-50 py-8 sm:py-12' : 'bg-sand-50 py-16 sm:py-20'}>
         <div className="mx-auto max-w-content px-5 sm:px-8">
-          <h2 className="font-display text-2xl text-ink-900 sm:text-3xl">Fares we're tracking to {dest.city}</h2>
-          {dealsHere.length > 0 ? (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {dealsHere.map((deal) => (
-                <DealCard key={deal.id} deal={deal} />
-              ))}
-            </div>
+          {dest.slug === 'doha' ? (
+            <details className="rounded-md border border-ink-200 bg-white p-4 sm:p-6">
+              <summary className="cursor-pointer font-semibold text-ink-900">More Doha fare searches by cabin</summary>
+              <DestinationFareCards city={dest.city} deals={dealsHere} hasFareSignalElsewhere={destinationHasFareSignalElsewhere} hasCheckedFaresBefore={destinationHasCheckedFaresBefore} />
+            </details>
           ) : (
-            <div className="mt-8">
-              <NoFareFallback
-                cityLabel={dest.city}
-                hasFareSignalElsewhere={destinationHasFareSignalElsewhere}
-                hasCheckedFaresBefore={destinationHasCheckedFaresBefore}
-              />
-            </div>
+            <>
+              <h2 className="font-display text-2xl text-ink-900 sm:text-3xl">Fares we're tracking to {dest.city}</h2>
+              <DestinationFareCards city={dest.city} deals={dealsHere} hasFareSignalElsewhere={destinationHasFareSignalElsewhere} hasCheckedFaresBefore={destinationHasCheckedFaresBefore} />
+            </>
           )}
         </div>
       </section>
     </>
+  );
+}
+
+function DestinationFareCards({ city, deals, hasFareSignalElsewhere, hasCheckedFaresBefore }: {
+  city: string;
+  deals: ReturnType<typeof getDealsByDestination>;
+  hasFareSignalElsewhere: boolean;
+  hasCheckedFaresBefore: boolean;
+}) {
+  return deals.length > 0 ? (
+    <div className="mt-8 grid min-w-0 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {deals.map((deal) => <DealCard key={deal.id} deal={deal} />)}
+    </div>
+  ) : (
+    <div className="mt-8">
+      <NoFareFallback cityLabel={city} hasFareSignalElsewhere={hasFareSignalElsewhere} hasCheckedFaresBefore={hasCheckedFaresBefore} />
+    </div>
   );
 }

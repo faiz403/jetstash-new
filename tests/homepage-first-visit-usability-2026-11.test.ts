@@ -50,9 +50,9 @@ describe('console before description on a phone', () => {
     const console_ = hero.indexOf('<div id="your-journey"');
     expect(description).toBeGreaterThan(-1);
     expect(console_).toBeGreaterThan(description);
-    expect(hero).toMatch(/order-2 mt-6 max-w-xl[^"]*sm:order-1 sm:-mt-3 sm:mb-7/);
+    expect(hero).toMatch(/order-3 mt-6 max-w-xl[^"]*sm:order-1 sm:-mt-3 sm:mb-7/);
     expect(hero).toMatch(/id="your-journey" className="order-1 [^"]*sm:order-2/);
-    expect(hero).toMatch(/<div className="order-3">\s*<HomepageEvidenceExpiryGuard/);
+    expect(hero).toMatch(/aria-labelledby="homepage-doha"\s+className="order-2 [^"]*sm:order-3/);
   });
 
   it('still says the approved description verbatim and no longer passes it through PageHero', () => {

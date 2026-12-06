@@ -38,7 +38,7 @@ const standards = [
   {
     icon: Scale,
     title: 'How we make money, plainly',
-    body: 'JetStash earns a commission on some bookings made through partner links. This never changes the price you pay, and it never changes which routes we cover or what we say about them. The full detail is on our affiliate disclosure page.',
+    body: 'JetStash may receive a commission on eligible purchases through links marked as affiliate links. The ordinary Trip.com flight links are not commission links. Affiliate status never changes which routes we cover or what we say about them. The full detail is on our affiliate disclosure page.',
   },
 ];
 
@@ -54,22 +54,26 @@ export default function AboutPage() {
 
       <section aria-labelledby="about-qatar" className="bg-sand-50 py-12 sm:py-16">
         <div className="mx-auto max-w-content px-5 sm:px-8">
-          <h2 id="about-qatar" className="font-display text-2xl text-ink-900 sm:text-3xl">JetStash today and a possible Qatar pilot</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <div>
-              <h3 className="font-semibold text-ink-900">Live today</h3>
-              <p className="mt-2 max-w-prose leading-relaxed text-ink-600">
-                JetStash is a UK travel planning site. Travellers can compare published route evidence, see dated fare observations where available, and check UK passport and entry guidance for supported destinations. The limited Arrive By beta helps with onward planning on supported routes.
-              </p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-terracotta-600">Proposed pilot · not yet operating</p>
+          <h2 id="about-qatar" className="mt-2 font-display text-2xl text-ink-900 sm:text-3xl">Can more UK travellers turn a Doha connection into a stay?</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-ink-600">
+            A cheap flight doesn&apos;t tell you whether you can clear the airport, reach a hotel and get back in time for your next flight. We would start with a 90 day pilot for UK travellers considering a Doha stopover, beginning with Manchester and Heathrow.
+          </p>
+          <dl className="mt-6 grid gap-5 sm:grid-cols-3">
+            <div className="rounded-md border border-ink-100 bg-white p-5">
+              <dt className="font-semibold text-ink-900">What exists today</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-600">Dated flight evidence, entry guidance for British passport holders and an Arrive By beta for supported journeys. JetStash does not sell flights or hotels directly.</dd>
             </div>
-            <div>
-              <h3 className="font-semibold text-ink-900">Proposed next step</h3>
-              <p className="mt-2 max-w-prose leading-relaxed text-ink-600">
-                We would start with a small pilot for people travelling from the UK to Doha, including family and business travellers. We would test whether they can complete a journey check, find the right price search, and spot a problem with their plan before booking. This is a proposal, not an operating pilot.
-              </p>
+            <div className="rounded-md border border-ink-100 bg-white p-5">
+              <dt className="font-semibold text-ink-900">What we would test in Qatar</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-600">Work with a prospective local tourism partner to check airport pickup, hotel arrival and return to the airport, then test whether the guidance makes a stopover easier to plan. No partner is confirmed.</dd>
             </div>
-          </div>
-          <LinkButton href="/destinations/doha" variant="dark" size="md" className="mt-6">See how the Doha journey works</LinkButton>
+            <div className="rounded-md border border-ink-100 bg-white p-5">
+              <dt className="font-semibold text-ink-900">How we would measure it</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-600">Count how many participants finish the planning checks and open a booking provider, then ask whether they would choose to stay in Doha. A provider click is not a booking.</dd>
+            </div>
+          </dl>
+          <LinkButton href="/destinations/doha#doha-journey-example" variant="dark" size="md" className="mt-6 h-auto min-h-11 whitespace-normal py-2 text-center">See the Doha journey example</LinkButton>
         </div>
       </section>
 
