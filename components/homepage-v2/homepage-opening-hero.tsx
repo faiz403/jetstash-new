@@ -2,9 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/sections/page-hero';
 import { JourneyCheckForm, type JourneyCheckData } from '@/components/homepage-v2/journey-check-form';
-import { HomepageEvidenceCard } from '@/components/homepage-v2/homepage-evidence-card';
-import { HomepageEvidenceExpiryGuard } from '@/components/homepage-v2/homepage-evidence-expiry-guard';
-import type { HomepageEvidenceExample } from '@/lib/homepage-evidence';
+import { LinkButton } from '@/components/ui/button';
 
 /**
  * The homepage's opening hero — added above the Route Atlas so a new
@@ -71,12 +69,8 @@ const HERO_DESCRIPTION =
 
 export function HomepageOpeningHero({
   journeyCheck,
-  evidence = null,
-  evidenceExpiresOnIso = null,
 }: {
   journeyCheck: JourneyCheckData;
-  evidence?: HomepageEvidenceExample | null;
-  evidenceExpiresOnIso?: string | null;
 }) {
   return (
     <PageHero
@@ -113,14 +107,14 @@ export function HomepageOpeningHero({
           the standalone section this console replaces.
 
           The form is first on mobile and the explanatory copy follows; larger screens retain the approved desktop order. */}
-      <div className="flex flex-col xl:relative">
+      <div className="flex flex-col xl:grid xl:grid-cols-[minmax(0,42rem)_minmax(0,24rem)] xl:gap-x-8 xl:justify-between">
       {/* Concise scope-setting copy: JetStash provides dated route research, while booking providers confirm prices. */}
-      <div className="stagger-in stagger-3 order-2 mt-6 max-w-xl animate-fade-up sm:order-1 sm:-mt-3 sm:mb-7">
+      <div className="stagger-in stagger-3 order-3 mt-6 max-w-xl animate-fade-up sm:order-1 sm:-mt-3 sm:mb-7 xl:col-start-1 xl:row-start-1">
         {/* Who it is for. From sm up the eyebrow badge says this (above); on a phone the badge stays short and this line carries it. */}
         <p className="mb-2 text-base font-semibold text-sand-100 sm:hidden">{AUDIENCE_LINE}</p>
         <p className="text-lg leading-relaxed text-ink-300">{HERO_DESCRIPTION}</p>
       </div>
-      <div id="your-journey" className="order-1 -mt-3 max-w-2xl sm:order-2 sm:mt-0">
+      <div id="your-journey" className="order-1 -mt-3 max-w-2xl sm:order-2 sm:mt-0 xl:col-start-1 xl:row-start-2">
         {/* Ivory console: the solid sand surface keeps the first action distinct from the dark hero image. */}
         <div className="light-surface rounded-lg border border-sand-200/90 bg-sand-50 px-5 pb-5 pt-3 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.65)] sm:p-6">
           <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.22em] text-brass-800">Check your journey</p>
@@ -149,23 +143,23 @@ export function HomepageOpeningHero({
             Explore the Route Atlas
             <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
           </Link>
-          <Link
-            href="/destinations/doha"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brass-300 underline decoration-brass-300/40 underline-offset-4 hover:text-brass-200"
-          >
-            See a UK to Doha example
-            <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
-          </Link>
         </div>
       </div>
-      {/* Stage 2 (23 Oct 2026): one evidenced example beside (wide) or below (narrow) the console. Omitted entirely when nothing eligible exists. */}
-      {evidence ? (
-        <div className="order-3">
-          <HomepageEvidenceExpiryGuard expiresOnIso={evidenceExpiresOnIso}>
-            <HomepageEvidenceCard example={evidence} />
-          </HomepageEvidenceExpiryGuard>
-        </div>
-      ) : null}
+
+      <aside
+        aria-labelledby="homepage-doha"
+        className="order-2 mt-5 max-w-2xl rounded-lg border border-white/15 bg-ink-900/85 p-4 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:order-3 sm:p-5 xl:col-start-2 xl:row-start-2 xl:mt-0 xl:self-start"
+      >
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass-200">Worked journey example</p>
+        <h2 id="homepage-doha" className="mt-1.5 font-display text-2xl text-sand-50">Manchester to Doha</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-200">
+          Check the flight and your documents, then see whether you could get to your hotel on time.
+        </p>
+        <LinkButton href="/destinations/doha#doha-journey-example" className="mt-3">
+          Explore the Doha journey
+          <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+        </LinkButton>
+      </aside>
       </div>
     </PageHero>
   );

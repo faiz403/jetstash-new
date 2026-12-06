@@ -15,7 +15,9 @@ describe('Qatar review journey', () => {
 
   it('links the public homepage to the Doha guide and keeps both planner airport codes', () => {
     const homepage = readFileSync('components/homepage-v2/homepage-opening-hero.tsx', 'utf8');
-    expect(homepage).toContain('href="/destinations/doha"');
+    expect(homepage).toContain('href="/destinations/doha#doha-journey-example"');
+    expect(homepage).toContain('Worked journey example');
+    expect(homepage).not.toContain('<HomepageEvidenceCard');
     const destination = readFileSync('app/destinations/[slug]/page.tsx', 'utf8');
     expect(destination).toContain('href="/routes/manchester-doha"');
     expect(destination).toContain('href="/travel-ready-check?destination=doha"');

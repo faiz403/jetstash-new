@@ -119,10 +119,10 @@ describe('Stage 2 homepage evidence example', () => {
     expect(getHomepageEvidenceExample('2030-01-01')).toBeNull();
   });
 
-  it('the hero renders the card only when an example exists, and the homepage wires it from the helper', () => {
+  it('the price-free Doha example preserves the journey console and Atlas', () => {
     const hero = read('components/homepage-v2/homepage-opening-hero.tsx');
-    expect(hero).toContain('{evidence ? (');
-    expect(read('components/homepage-v2/journey-desk-home.tsx')).toContain('getHomepageEvidenceExample(');
+    expect(hero).toContain('Worked journey example');
+    expect(hero).not.toContain('getHomepageEvidenceExample(');
     // The Route Atlas, journey console and analytics wiring are still in place.
     expect(read('components/homepage-v2/journey-desk-home.tsx')).toContain('<AtlasFeelTest');
     expect(hero).toContain('<JourneyCheckForm origins={journeyCheck.origins}');
@@ -237,15 +237,12 @@ describe('Stage 2 evidence card safeguards on awkward fares (fixtures)', () => {
 });
 
 describe('Stage 2 evidence expiry guard (cached-page safety)', () => {
-  it('the expiry date is the first day the selection changes, and the guard is wired around the card', () => {
+  it('the research card expiry is the first day the selection changes', () => {
     expect(getHomepageEvidenceExpiryIso('2026-10-23')).toBe('2026-11-03');
     expect(getHomepageEvidenceExpiryIso('2026-11-03')).toBe('2026-12-04');
     expect(getHomepageEvidenceExpiryIso('2030-01-01')).toBeNull();
     // An example that never changes inside the horizon still gets a conservative re-check date, not unlimited validity.
     expect(getHomepageEvidenceExpiryIso('2026-10-23', 3)).toBe('2026-10-26');
-    const hero = read('components/homepage-v2/homepage-opening-hero.tsx');
-    expect(hero).toMatch(/<HomepageEvidenceExpiryGuard expiresOnIso=\{evidenceExpiresOnIso\}>\s*<HomepageEvidenceCard example=\{evidence\} \/>/);
-    expect(read('components/homepage-v2/journey-desk-home.tsx')).toContain('getHomepageEvidenceExpiryIso(evidenceNowIso)');
     const guard = read('components/homepage-v2/homepage-evidence-expiry-guard.tsx');
     // Re-checked on mount, on a timer, and when a suspended or restored tab returns.
     expect(guard).toContain("document.addEventListener('visibilitychange', check)");
