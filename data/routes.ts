@@ -79,6 +79,8 @@ export interface Route {
   serviceShape?: 'direct' | 'connecting' | 'unspecified';
   /** Optional until every route has one — see getDisplayDirectness()'s fallback behaviour for routes without it. */
   verification?: RouteVerification;
+  /** Earlier source checks retained when this route is evaluated at a past date. */
+  previousVerifications?: readonly RouteVerification[];
   /** Per-airline evidence, only where it differs from a single route-level claim — see AirlineVerification's doc comment. Optional; most routes have one uncontested operator and don't need this. */
   airlineVerifications?: AirlineVerification[];
   intro: string;
@@ -2024,14 +2026,22 @@ export const routes: Route[] = [
     isDirect: true,
     verification: {
       status: 'verified',
+      sourceName: 'Qatar Airways Gatwick to Doha booking guide',
+      sourceUrl: 'https://www.qatarairways.com/en-pl/destinations/flights-to-doha/from-london-gatwick.html',
+      verifiedDate: '2026-12-07',
+      reviewDueDate: '2027-01-06',
+      note: "7 December 2026: Qatar Airways names the exact Gatwick to Doha route in its direct-flights guide. Gatwick Airport names Doha in its route list and Qatar Airways in its North Terminal directory. The flight record for QR330 on 6 December corroborates operation on the exact pair. This is not evidence of a repeating frequency or a typical duration. Review after 30 days. Previous evidence: canonical route addition (7 September 2026): Qatar Airways' own dedicated \"Book flights to Doha (DOH) from London Gatwick (LGW)\" page is live, matching the identical from-<origin>.html pattern already used as primary evidence for this airline's Heathrow-Doha and Manchester-Doha sibling records. Independently corroborated the same session via Qatar Airways' own live Flight Status search (fs.qatarairways.com/flightstatus): flight QR330, Gatwick (LGW) to Doha (DOH), status SCHEDULED, checked for 7 September 2026 (the same day), departing 09:00 local London and arriving 17:40 local Doha. This is a single-day live-schedule observation, not a published multi-day frequency table, so no specific weekly frequency is asserted from it and this is classified RECENT/CHANGING (30-day window) rather than STABLE for this first verification, per the locked verification cadence policy — matching london-heathrow-doha's own current classification for the same reason (a newly-added record gets the cautious window; a longer verification history can earn STABLE later). Qatar Airways' generic 'flights to Doha from London' marketing page resolves to Heathrow only and does not mention Gatwick, so it was not used as evidence for this specific pairing.",
+    },
+    previousVerifications: [{
+      status: 'verified',
       sourceName: "Qatar Airways' own official Gatwick-Doha booking route, corroborated by the airline's own live Flight Status system",
       sourceUrl: 'https://www.qatarairways.com/en-gb/destinations/flights-to-doha/from-london-gatwick.html',
       verifiedDate: '2026-09-07',
       reviewDueDate: '2026-10-07',
       note: "Canonical route addition (7 September 2026): Qatar Airways' own dedicated \"Book flights to Doha (DOH) from London Gatwick (LGW)\" page is live, matching the identical from-<origin>.html pattern already used as primary evidence for this airline's Heathrow-Doha and Manchester-Doha sibling records. Independently corroborated the same session via Qatar Airways' own live Flight Status search (fs.qatarairways.com/flightstatus): flight QR330, Gatwick (LGW) to Doha (DOH), status SCHEDULED, checked for 7 September 2026 (the same day), departing 09:00 local London and arriving 17:40 local Doha. This is a single-day live-schedule observation, not a published multi-day frequency table, so no specific weekly frequency is asserted from it and this is classified RECENT/CHANGING (30-day window) rather than STABLE for this first verification, per the locked verification cadence policy — matching london-heathrow-doha's own current classification for the same reason (a newly-added record gets the cautious window; a longer verification history can earn STABLE later). Qatar Airways' generic 'flights to Doha from London' marketing page resolves to Heathrow only and does not mention Gatwick, so it was not used as evidence for this specific pairing.",
-    },
+    }],
     intro:
-      'Qatar Airways operates a direct Gatwick to Doha service, confirmed via the airline\'s own booking route and live flight-status system. Check the current schedule directly with Qatar Airways before booking.',
+      'Qatar Airways operates a direct Gatwick to Doha service, confirmed via the airline\'s route guide and a recent flight record. Check the current schedule directly with Qatar Airways before booking.',
     bookingWindowNote:
       'No route-specific demand pattern has been independently established yet for this pairing — compare fares and schedule for your own dates before booking.',
     peakPeriodIds: [],
@@ -2447,20 +2457,28 @@ export const routes: Route[] = [
     slug: 'birmingham-doha',
     airportSlug: 'birmingham',
     destinationSlug: 'doha',
-    flightTime: 'Approximately 6h 45m, per Birmingham Airport\'s own service announcement',
-    frequency: 'Daily from launch on 6 July 2023, per Birmingham Airport\'s own announcement; current frequency not independently confirmed beyond that launch figure',
+    flightTime: 'Direct; check the selected flight for its duration',
+    frequency: 'Qatar Airways direct service; check frequency and timings for your dates',
     airlineSlugs: ['qatar-airways'],
     isDirect: true,
     verification: {
+      status: 'verified',
+      sourceName: 'Qatar Airways booking guide and Birmingham Airport departure board',
+      sourceUrl: 'https://www.qatarairways.com/en-gb/destinations/flights-to-doha/from-birmingham.html',
+      verifiedDate: '2026-12-07',
+      reviewDueDate: '2027-03-07',
+      note: '7 December 2026: Qatar Airways identifies Birmingham to Doha under direct flights. Birmingham Airport listed Qatar Airways QR034 from Birmingham to Doha Hamad; its recent board also recorded a departure on this exact pair. The airport evidence corroborates the direct service, not frequency or a typical duration. Keep the established 90-day window and recheck early if the airline flags changes. Previous evidence: Route Intelligence Freshness rolling-review Batch 1 (3 September 2026): a genuine evidence upgrade over the prior check — Qatar Airways\' own current booking page for this exact pair was directly reachable this session (unlike the 18 August check, which found it returning 403), and confirms the route is live today, not just at its 2023 launch. No specific frequency figure is published on this marketing page, so the launch-era "daily" figure in frequency above remains the launch figure, not independently reconfirmed as current -- unchanged from before. Reclassified STABLE (90-day window) on the strength of the airline\'s own current-route confirmation.',
+    },
+    previousVerifications: [{
       status: 'verified',
       sourceName: "Qatar Airways' own current Birmingham–Doha booking page, corroborated by Birmingham Airport's 2023 launch announcement",
       sourceUrl: 'https://www.qatarairways.com/en-gb/destinations/flights-to-doha/from-birmingham.html',
       verifiedDate: '2026-09-03',
       reviewDueDate: '2026-12-02',
       note: 'Route Intelligence Freshness rolling-review Batch 1 (3 September 2026): a genuine evidence upgrade over the prior check — Qatar Airways\' own current booking page for this exact pair was directly reachable this session (unlike the 18 August check, which found it returning 403), and confirms the route is live today, not just at its 2023 launch. No specific frequency figure is published on this marketing page, so the launch-era "daily" figure in frequency above remains the launch figure, not independently reconfirmed as current -- unchanged from before. Reclassified STABLE (90-day window) on the strength of the airline\'s own current-route confirmation.',
-    },
+    }],
     intro:
-      'Qatar Airways resumed a direct Birmingham to Doha service on 6 July 2023 (confirmed via Birmingham Airport\'s own announcement), launched as a daily service via Hamad International Airport. Check Qatar Airways\' own booking system directly for the current schedule and fare.',
+      'Qatar Airways operates a direct Birmingham to Doha service, corroborated by Birmingham Airport. Check Qatar Airways for the current schedule and fare for your travel dates.',
     bookingWindowNote:
       'Less sensitive to booking window than the South Asia routes, though Ramadan and the wider Gulf-travel calendar can shift demand. Check the live schedule and fare conditions before booking.',
     peakPeriodIds: ['uk-summer-holidays', 'christmas-new-year', 'february-half-term', 'easter-holidays'],
@@ -2620,6 +2638,17 @@ export function isVerificationCurrent(v: { status: RouteVerificationStatus; revi
   return true;
 }
 
+/** Use the most recent route-level receipt that already existed on the evaluation date. */
+export function getRouteVerificationAt(route: Pick<Route, 'verification' | 'previousVerifications'>, nowIso: string): RouteVerification | undefined {
+  if (!route.previousVerifications) return route.verification;
+  // Before the oldest retained receipt, preserve the prior static-catalogue
+  // behaviour used by historical reports. Never use a newer receipt to fill
+  // a gap between two real checks.
+  return [route.verification, ...route.previousVerifications]
+    .filter((v): v is RouteVerification => v !== undefined && v.verifiedDate <= nowIso)
+    .sort((a, b) => b.verifiedDate.localeCompare(a.verifiedDate))[0] ?? route.previousVerifications[0];
+}
+
 /** Look up one airline's own verification record on a route, if one was recorded. */
 export function getAirlineVerification(route: Route, airlineSlug: string): AirlineVerification | undefined {
   return route.airlineVerifications?.find((v) => v.airlineSlug === airlineSlug);
@@ -2660,7 +2689,7 @@ export function getDealAirlineDisplayStatus(route: Route, airlineSlug: string, n
   if (isVerificationCurrent(getAirlineVerification(route, airlineSlug), nowIso)) return 'verified';
   const isSoleUnsplitAirline =
     !route.airlineVerifications && route.airlineSlugs.length === 1 && route.airlineSlugs[0] === airlineSlug;
-  if (isSoleUnsplitAirline && isVerificationCurrent(route.verification, nowIso)) return 'verified';
+  if (isSoleUnsplitAirline && isVerificationCurrent(getRouteVerificationAt(route, nowIso), nowIso)) return 'verified';
   return 'unverified';
 }
 
@@ -2683,10 +2712,11 @@ export function getDealAirlineDisplayStatus(route: Route, airlineSlug: string, n
  * back to 'direct', and never conflated with 'connecting' either.
  */
 export function getDisplayDirectness(route: Route, nowIso: string): DisplayDirectness {
-  const routeLevelCurrent = isVerificationCurrent(route.verification, nowIso);
+  const routeLevelCurrent = isVerificationCurrent(getRouteVerificationAt(route, nowIso), nowIso);
   const anyAirlineCurrent = (route.airlineVerifications ?? []).some((v) => isVerificationCurrent(v, nowIso));
   if (route.serviceShape === 'unspecified') {
-    const evidenceEffective = !route.verification?.verifiedDate || route.verification.verifiedDate <= nowIso;
+    const verifiedDate = getRouteVerificationAt(route, nowIso)?.verifiedDate;
+    const evidenceEffective = !verifiedDate || verifiedDate <= nowIso;
     return evidenceEffective && (routeLevelCurrent || anyAirlineCurrent) ? 'unspecified' : 'unverified';
   }
   if (route.serviceShape === 'connecting') return 'connecting';
@@ -3418,7 +3448,8 @@ function resolveServiceLifecycle(serviceEvents: RouteStatusEvent[], nowIso: stri
 
 /** Strict (non-inclusive) current-verification check — deliberately separate from isVerificationCurrent(), which is inclusive and must never drive a Route Status result. */
 function isRouteVerificationCurrentStrict(route: Route, nowIso: string): boolean {
-  return route.verification?.status === 'verified' && isCurrentClaimValid(route.verification.reviewDueDate, nowIso);
+  const v = getRouteVerificationAt(route, nowIso);
+  return v?.status === 'verified' && isCurrentClaimValid(v.reviewDueDate, nowIso);
 }
 
 /** Strict per-airline current-verification check. Only explicit, current AirlineVerification evidence counts — route-level verification on a multi-airline route never identifies which airline it is. */
@@ -3453,13 +3484,14 @@ function airlineBasis(route: Route, airlineSlug: string): VerifiedDirectBasis {
  */
 function buildVerifiedDirectBasis(route: Route, nowIso: string): VerifiedDirectBasis[] {
   const basis: VerifiedDirectBasis[] = [];
-  if (isRouteVerificationCurrentStrict(route, nowIso) && route.verification) {
+  const v = getRouteVerificationAt(route, nowIso);
+  if (isRouteVerificationCurrentStrict(route, nowIso) && v) {
     basis.push({
       kind: 'route',
-      sourceName: route.verification.sourceName,
-      sourceUrl: route.verification.sourceUrl,
-      verifiedDate: route.verification.verifiedDate,
-      reviewDueDate: route.verification.reviewDueDate,
+      sourceName: v.sourceName,
+      sourceUrl: v.sourceUrl,
+      verifiedDate: v.verifiedDate,
+      reviewDueDate: v.reviewDueDate,
     });
   }
   for (const airlineSlug of route.airlineSlugs) {

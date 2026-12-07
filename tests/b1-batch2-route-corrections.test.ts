@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { routes, getRouteBySlug, getDisplayDirectness, type Route } from '@/data/routes';
+import { routes, getRouteBySlug, getRouteVerificationAt, getDisplayDirectness, type Route } from '@/data/routes';
 import { routeStatusEvents } from '@/data/route-status-events';
 import { getEffectiveRoutePresentation } from '@/lib/route-status-copy';
 import { fareObservations, getPublishableObservationsByRoute, isMethodologyExcluded, isObservationPublishable } from '@/data/fare-observations';
@@ -230,9 +230,10 @@ describe('all 22 expired routes stay fail-closed: pending, not re-dated, no fare
     it(`${slug}: verification dates and status unchanged; presentation pending; no publishable fare or Fare Signal`, () => {
       const r = route(slug);
       const [verifiedDate, reviewDueDate, status] = BASELINE[slug];
-      expect(r.verification?.verifiedDate).toBe(verifiedDate);
-      expect(r.verification?.reviewDueDate).toBe(reviewDueDate);
-      expect(r.verification?.status).toBe(status);
+      const receipt = getRouteVerificationAt(r, NOW);
+      expect(receipt?.verifiedDate).toBe(verifiedDate);
+      expect(receipt?.reviewDueDate).toBe(reviewDueDate);
+      expect(receipt?.status).toBe(status);
       for (const v of r.airlineVerifications ?? []) expect(v.reviewDueDate < NOW, `${slug} ${v.airlineSlug}`).toBe(true);
       expect(getEffectiveRoutePresentation(r, routeStatusEvents, NOW).status).toBe('unverified');
       expect(getPublishableObservationsByRoute(slug, NOW)).toHaveLength(0);

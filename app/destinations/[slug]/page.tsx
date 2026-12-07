@@ -136,14 +136,14 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
               {dest.slug === 'doha' && (
                 <section aria-labelledby="doha-journey-title" className="mb-8 scroll-mt-24 rounded-md border border-ink-100 bg-sand-50 p-5 sm:p-6" id="doha-journey-example">
                   <p className="text-xs font-semibold uppercase tracking-wide text-terracotta-600">A journey example</p>
-                  <h2 id="doha-journey-title" className="mt-2 font-display text-2xl text-ink-900">Manchester to Doha, from flight to final stop</h2>
+                  <h2 id="doha-journey-title" className="mt-2 font-display text-2xl text-ink-900">Could you fit a Doha stopover into your trip?</h2>
                   <p className="mt-3 text-sm leading-relaxed text-ink-600">
-                    Compare the route and baggage terms before booking, check your documents, then see how airport pickup and onward travel affect your arrival time.
+                    Follow a dated Manchester to Mumbai example via Doha. Check the route and your documents, then see how much time you could actually spend in the city before returning to the airport.
                   </p>
                   <ol className="mt-4 grid gap-2 sm:grid-cols-3">
                     <li><LinkButton href="/routes/manchester-doha" variant="dark" className="h-auto min-h-11 w-full whitespace-normal px-3 py-2 text-center text-sm">1. Check the flight</LinkButton></li>
                     <li><LinkButton href="/travel-ready-check?destination=doha" variant="ghost" className="h-auto min-h-11 w-full whitespace-normal border border-ink-200 px-3 py-2 text-center text-sm">2. Check your documents</LinkButton></li>
-                    <li><LinkButton href="/arrive-by?departure=MAN&arrival=DOH#doha-arrive-by-example" variant="ghost" className="h-auto min-h-11 w-full whitespace-normal border border-ink-200 px-3 py-2 text-center text-sm">3. Try the arrival example</LinkButton></li>
+                    <li><LinkButton href="/arrive-by?departure=MAN&arrival=DOH#doha-arrive-by-example" variant="ghost" className="h-auto min-h-11 w-full whitespace-normal border border-ink-200 px-3 py-2 text-center text-sm">3. See the full stopover</LinkButton></li>
                   </ol>
                 </section>
               )}

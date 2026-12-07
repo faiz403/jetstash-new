@@ -1,4 +1,4 @@
-import { isVerificationCurrent, type Route } from '@/data/routes';
+import { getRouteVerificationAt, isVerificationCurrent, type Route } from '@/data/routes';
 
 /**
  * How much route-level confirmation a route's own `verification` record
@@ -25,8 +25,8 @@ export type RouteVerificationEvidence =
   | { state: 'historical'; lastConfirmedDate: string }
   | { state: 'none'; lastConfirmedDate: null };
 
-export function getRouteVerificationEvidence(route: Pick<Route, 'verification'>, nowIso: string): RouteVerificationEvidence {
-  const v = route.verification;
+export function getRouteVerificationEvidence(route: Pick<Route, 'verification' | 'previousVerifications'>, nowIso: string): RouteVerificationEvidence {
+  const v = getRouteVerificationAt(route, nowIso);
   if (!v || v.status !== 'verified') return { state: 'none', lastConfirmedDate: null };
   if (isVerificationCurrent(v, nowIso)) return { state: 'current', lastConfirmedDate: v.verifiedDate };
   return { state: 'historical', lastConfirmedDate: v.verifiedDate };

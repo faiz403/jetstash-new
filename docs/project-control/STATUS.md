@@ -1,5 +1,9 @@
 # JetStash Current Status
 
+## 7 December 2026: staged Doha evidence and operating checks
+
+The [six review actions](QATAR_REVIEW_ACTIONS_2026_12_07.md) record what was checked, what is in the local candidate and what remains externally dependent. The deployed site and its non-commission Trip.com handoff were not changed by this candidate.
+
 ## 6 December 2026: Qatar visitor journey and public flight handoff candidate
 
 Prepared as a review candidate, not a Production release. Plain Trip.com consumer links are distinct from the affiliate links paused in November. The candidate adds the Doha proof path and does not imply live routing, a current Doha fare or affiliate income. See [scope and acceptance checks](qatar-review-tripcom-public-2026-12-06.md).

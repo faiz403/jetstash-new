@@ -135,12 +135,12 @@ describe('same-city airport labels in Other UK airports', () => {
   });
 
   describe('what must not change', () => {
-    it('the H1 stays "London to Doha" on both London pages (an SEO decision, not part of this fix)', async () => {
+    it('the Qatar visitor revision names Heathrow on its Doha guide without altering the other London headings', async () => {
       for (const slug of ['london-heathrow-doha', 'london-gatwick-doha', 'london-heathrow-dubai', 'london-gatwick-dubai']) {
         const html = await render(slug);
         const h1 = strip((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1] ?? '');
         const dest = slug.endsWith('doha') ? 'Doha' : 'Dubai';
-        expect(h1, slug).toBe(`London to ${dest}`);
+        expect(h1, slug).toBe(slug === 'london-heathrow-doha' ? 'London Heathrow to Doha' : `London to ${dest}`);
       }
     });
 
