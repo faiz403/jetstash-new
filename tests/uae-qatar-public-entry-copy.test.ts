@@ -24,8 +24,8 @@ describe('Dubai public entry guidance', () => {
   it('replaces the stale 30-day UAE claim with the correctly scoped 90-in-180 rule', () => {
     expect(dubai.visaNote).toMatch(/full British Citizen passport/i);
     expect(dubai.visaNote).toMatch(/free on arrival/i);
-    expect(dubai.visaNote).toMatch(/90 days within a 180-day period/i);
-    expect(dubai.visaNote).toMatch(/continuous or split across multiple visits/i);
+    expect(dubai.visaNote).toMatch(/90 days within the 180-day period that starts on first entry/i);
+    expect(dubai.visaNote).toMatch(/one visit or across several visits/i);
     expect(dubai.visaNote).not.toMatch(/stays up to 30 days/i);
   });
 });
@@ -43,8 +43,8 @@ describe('Doha public entry guidance', () => {
 describe('/gulf public entry guidance', () => {
   it('states distinct UAE and Qatar rules rather than a shared 30-day allowance', () => {
     expect(gulfEntryCopy).toMatch(/UAE:/);
-    expect(gulfEntryCopy).toMatch(/90 days within a 180-day period/i);
-    expect(gulfEntryCopy).toMatch(/continuous or split across multiple visits/i);
+    expect(gulfEntryCopy).toMatch(/90 days within the 180-day period that starts on first entry/i);
+    expect(gulfEntryCopy).toMatch(/one visit or across several visits/i);
     expect(gulfEntryCopy).toMatch(/Qatar:/);
     expect(gulfEntryCopy).toMatch(/30 days initially/i);
     expect(gulfEntryCopy).toMatch(/extension through Qatar's Ministry of Interior before expiry/i);
@@ -53,9 +53,9 @@ describe('/gulf public entry guidance', () => {
 });
 
 describe('Canonical Travel Ready and LGW-to-DOH data remain aligned', () => {
-  it('leaves the verified UAE and Qatar Travel Ready rules untouched', () => {
+  it('aligns the UAE wording and preserves the Qatar rule and stay limits', () => {
     expect(uaeRule.requirement).toBe(
-      'A visitor visa is issued free of charge on arrival for up to 90 days within a 180-day period — no advance application is needed.'
+      'A visitor or tourist visa is issued free on arrival, with up to 90 days in the 180-day period starting on first entry. You can use the allowance across several visits. No advance application is needed for this route.'
     );
     expect(uaeRule.stayLimit).toEqual({ maxDays: 90, windowDays: 180 });
     expect(qatarRule.requirement).toBe(

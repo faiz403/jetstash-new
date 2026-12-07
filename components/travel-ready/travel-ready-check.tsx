@@ -1,5 +1,6 @@
 'use client';
 
+import { IndiaEntryGuidance } from '@/components/travel-ready/india-entry-guidance';
 import { useState, useRef, FormEvent } from 'react';
 import type { RefObject } from 'react';
 import { ShieldCheck, ArrowUpRight, BellRing, CheckCircle2, AlertTriangle, HelpCircle } from 'lucide-react';
@@ -351,7 +352,7 @@ export function TravelReadyCheck({
               >
                 <option value="none">None of these</option>
                 {country === 'Pakistan' && <option value="nicop-poc">NICOP or Pakistan Origin Card (POC)</option>}
-                {country === 'India' && <option value="oci">OCI card (Overseas Citizen of India)</option>}
+                {country === 'India' && <option value="oci">Valid OCI or e-OCI (Overseas Citizen of India)</option>}
                 {country === 'Bangladesh' && <option value="nvr">NVR endorsement (No Visa Required) in my British passport</option>}
                 <option value="visa-or-permit">I already hold a visa or entry permit for this trip</option>
               </select>
@@ -572,6 +573,7 @@ export function TravelReadyCheck({
           )}
 
           <p className="mt-4 text-sm font-medium text-ink-800">{result.nextAction}</p>
+          {country === 'India' && <IndiaEntryGuidance showVisaApplication />}
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {result.verdict === 'ready-to-continue' ? (

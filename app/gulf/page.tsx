@@ -26,7 +26,7 @@ export default function GulfHubPage() {
       airportsServed={['London Heathrow', 'Manchester', 'Birmingham', 'London Gatwick', 'Glasgow', 'Leeds Bradford']}
       quoteRegion="gulf"
       heroKey="gulf"
-      visaNote="UAE: Current GOV.UK guidance says travellers using a full British Citizen passport can receive visitor or tourist permission free on arrival for up to 90 days within a 180-day period. The allowance may be continuous or split across multiple visits. Qatar: For tourism, travellers using a full British Citizen passport can receive free visitor permission on arrival for up to 30 days initially. Longer stays need an extension through Qatar's Ministry of Interior before expiry. Check the current official requirements for your passport, trip and supporting documents."
+      visaNote="UAE: Current GOV.UK guidance says travellers using a full British Citizen passport can receive visitor or tourist permission free on arrival for up to 90 days within the 180-day period that starts on first entry, either in one visit or across several visits. Qatar: For tourism, travellers using a full British Citizen passport can receive free visitor permission on arrival for up to 30 days initially. Longer stays need an extension through Qatar's Ministry of Interior before expiry. Check the current official requirements for your passport, trip and supporting documents."
       practicalNotes={[
         {
           title: 'Winter is the Gulf\'s most comfortable season',

@@ -1,3 +1,4 @@
+import { IndiaEntryGuidance } from '@/components/travel-ready/india-entry-guidance';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -161,6 +162,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
                 <h3 className="font-display text-lg text-ink-900">Visa & entry</h3>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-ink-600">{dest.visaNote}</p>
+              {dest.country === 'India' && <IndiaEntryGuidance />}
               {visaLink && (
                 <div className="mt-5">
                   <a
