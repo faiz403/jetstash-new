@@ -69,15 +69,17 @@ describe('1. one shared coverage count', () => {
   });
 
   it('the pages stay static: no client clock and no dynamic rendering for the stamp', () => {
-    for (const file of ['components/homepage-v2/homepage-sections.tsx', 'app/deals/page.tsx', 'app/tracked-fares/page.tsx']) {
+    for (const file of ['components/homepage-v2/homepage-sections.tsx', 'app/tracked-fares/page.tsx']) {
       expect(read(file)).not.toMatch(/setInterval|useEffect|force-dynamic/);
     }
+    expect(read('app/standout-fares/page.tsx')).toMatch(/force-dynamic/);
+    expect(read('app/standout-fares/page.tsx')).not.toMatch(/setInterval|useEffect/);
     expect(read('app/tracked-fares/page.tsx')).not.toContain('toISOString().slice(0, 10)');
   });
 
   it('the homepage, /deals and /tracked-fares all use that one helper and show an "as of" date', () => {
     const home = read('components/homepage-v2/homepage-sections.tsx');
-    const deals = read('app/deals/page.tsx');
+    const deals = read('app/standout-fares/page.tsx');
     const tracked = read('app/tracked-fares/page.tsx');
     for (const src of [home, deals, tracked]) {
       expect(src).toContain('getTrackedFareCoverage');
@@ -261,23 +263,18 @@ describe('6. one honest flight-search CTA vocabulary (labels only; no URL touche
   });
 });
 
-describe('7. /deals and /tracked-fares naming is deliberately unchanged in this batch', () => {
-  // Founder ruling 10 Oct 2026: renaming the indexed /deals page ("Curated fare cards") is a separate
-  // SEO / product-naming decision, not part of a copy-consistency batch.
-  it('the nav and footer labels are exactly as before', () => {
+describe('7. Fare discovery consolidation preserves separate page purposes', () => {
+  it('the footer links to one Standout Fares entry and the exhaustive Tracked Fares page', () => {
     expect(mainNav.find((item) => item.label === 'Tracked Fares')?.href).toBe('/tracked-fares');
     expect(footerNav.specialist.find((item) => item.label === 'Tracked Fares')?.href).toBe('/tracked-fares');
-    expect(footerNav.specialist.find((item) => item.label === 'Deals')?.href).toBe('/deals');
-    expect(footerNav.specialist.map((item) => item.label)).not.toContain('Curated fare cards');
+    expect(footerNav.specialist.find((item) => item.label === 'Standout Fares')?.href).toBe('/standout-fares');
+    expect(footerNav.specialist.some((item) => item.href === '/deals')).toBe(false);
   });
 
-  it('the /deals title, heading and eyebrow keep their existing wording', () => {
-    const src = read('app/deals/page.tsx');
-    expect(src).toContain("title: 'Tracked Fares from UK Airports'");
-    expect(src).toContain('title="Fares we\'re tracking"');
-    expect(src).toContain('eyebrow="Tracked fares"');
-    expect(src).not.toContain('Curated fare cards');
-    expect(read('app/tracked-fares/page.tsx')).not.toContain('curated fare cards');
+  it('the Standout Fares page preserves a separate section for tracked highlights', () => {
+    const src = read('app/standout-fares/page.tsx');
+    expect(src).toContain('title="Standout Fares"');
+    expect(src).toContain('heading="Fare highlights on routes we track"');
   });
 });
 

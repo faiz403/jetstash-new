@@ -18,7 +18,7 @@ const PUBLIC_STATIC_PATHS = new Set([
   '/airports',
   '/business-class',
   '/contact',
-  '/deals',
+  '/standout-fares',
   '/destinations',
   '/family-holidays',
   '/gulf',

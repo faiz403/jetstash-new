@@ -653,10 +653,10 @@ function staleContent(): FounderSection {
   // unlike the single "current price" this label used to be derived from.
   const newest = fareObservations.reduce((max, o) => (o.observedDate > max ? o.observedDate : max), fareObservations[0].observedDate);
   items.push({
-    label: 'Homepage & /deals: "Most recent check" label',
+    label: 'Homepage & Standout Fares: "Most recent check" label',
     detail: `The freshest fare observation logged is ${formatShortDate(newest)}, from ${fareObservations.length} observations logged in total. Purely informational — no deadline attached.`,
     status: 'ok',
-    href: '/deals',
+    href: '/standout-fares#tracked-highlights',
   });
 
   items.push({

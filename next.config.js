@@ -23,6 +23,11 @@ const nextConfig = {
   // No remote image hosts: all destination imagery is rendered locally by
   // <DestinationMark />. Add remotePatterns back when real photography lands.
   eslint: { ignoreDuringBuilds: true },
+  async redirects() {
+    return [
+      { source: '/deals', destination: '/standout-fares', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

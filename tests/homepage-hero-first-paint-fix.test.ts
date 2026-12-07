@@ -87,7 +87,7 @@ describe('site-wide PageHero behaviour is otherwise unchanged', () => {
       'app/affiliate-disclosure/page.tsx',
       'app/airports/page.tsx',
       'app/contact/page.tsx',
-      'app/deals/page.tsx',
+      'app/standout-fares/page.tsx',
       'app/destinations/page.tsx',
       'app/guides/page.tsx',
       'app/privacy-policy/page.tsx',

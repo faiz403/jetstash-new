@@ -241,9 +241,9 @@ describe('10. the page itself — live stat, terminology, cross-link, no fabrica
     }
   });
 
-  it('has exactly one restrained cross-link to /deals, framed as curated highlights — not a second Tracked Fares label', () => {
-    const dealsLinkCount = (html.match(/href="\/deals"/g) ?? []).length;
-    expect(dealsLinkCount).toBeGreaterThanOrEqual(1);
+  it('has exactly one restrained cross-link to /standout-fares, framed as curated highlights — not a second Tracked Fares label', () => {
+    const dealsLinkCount = (html.match(/href="\/standout-fares"/g) ?? []).length;
+    expect(dealsLinkCount).toBe(1);
     expect(html).toMatch(/curated/i);
   });
 
@@ -274,6 +274,6 @@ describe('12. navigation — Option B: no second primary-nav item for /deals', (
   });
 
   it('/deals is still reachable via the footer', () => {
-    expect(footerNav.specialist.some((i) => i.href === '/deals')).toBe(true);
+    expect(footerNav.specialist.some((i) => i.href === '/standout-fares')).toBe(true);
   });
 });

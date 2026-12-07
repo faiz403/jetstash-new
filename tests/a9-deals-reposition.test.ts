@@ -30,7 +30,7 @@ import { mainNav, footerNav } from '@/lib/site-config';
 const siteConfigSrc = readFileSync(join(process.cwd(), 'lib/site-config.ts'), 'utf8');
 const dealsExplorerSrc = readFileSync(join(process.cwd(), 'components/sections/deals-explorer.tsx'), 'utf8');
 const dealCardSrc = readFileSync(join(process.cwd(), 'components/ui/deal-card.tsx'), 'utf8');
-const dealsPageSrc = readFileSync(join(process.cwd(), 'app/deals/page.tsx'), 'utf8');
+const dealsPageSrc = readFileSync(join(process.cwd(), 'app/standout-fares/page.tsx'), 'utf8');
 
 describe('Main and footer navigation no longer say "Deals"', () => {
   it('mainNav labels "Tracked Fares", not "Deals"', () => {
@@ -60,8 +60,8 @@ describe('Main and footer navigation no longer say "Deals"', () => {
 
   it('/deals stays reachable via a dedicated footer entry (Option B: no second primary-nav item)', () => {
     expect(mainNav.map((item) => item.label)).not.toContain('Deals');
-    const entry = footerNav.specialist.find((item) => item.label === 'Deals');
-    expect(entry?.href).toBe('/deals');
+    const entry = footerNav.specialist.find((item) => item.label === 'Standout Fares');
+    expect(entry?.href).toBe('/standout-fares');
   });
 
   it('no other nav or footer entry was touched by this change', () => {
@@ -86,15 +86,15 @@ describe('/deals page filter pill no longer says "All deals"', () => {
   });
 });
 
-describe('The /deals route keeps its URL while clarifying curated card scope', () => {
-  it('the /deals route keeps its URL and distinguishes route coverage from curated cards', () => {
-    expect(dealsPageSrc).toContain("title: 'Tracked Fares from UK Airports'");
-    expect(dealsPageSrc).toContain('alternates: { canonical: `${siteConfig.url}/deals` }');
-    expect(dealsPageSrc).toContain('curated selection of routes and categories');
+describe('The Standout Fares page preserves curated card scope', () => {
+  it('the canonical page distinguishes route coverage from curated cards', () => {
+    expect(dealsPageSrc).toContain("title: 'Standout Fares");
+    expect(dealsPageSrc).toContain('alternates: { canonical: `${siteConfig.url}/standout-fares` }');
+    expect(dealsPageSrc).toContain('Fare highlights on routes we track');
     // Fare Answer Simplification (10-11 Sept 2026): this sentence used to
     // name two internal product labels ("Fare Signal", "Deal card") to
     // explain the distinction to visitors -- rewritten in plain terms.
-    expect(dealsPageSrc).toContain('not shown as one of the cards here');
+    expect(dealsPageSrc).toContain('separate from the short-lived finds above');
     expect(dealsPageSrc).not.toContain('tracked Fare Signal');
   });
 

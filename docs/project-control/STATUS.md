@@ -1,5 +1,9 @@
 # JetStash Current Status
 
+## 7 December 2026: Standout Fares candidate
+
+Separate editorial shelf for unusually low, exact-date UK departures, including airport pairs outside the route catalogue. It does not change the 89-route inventory or its comparable fare ledger. Each listing has a separate fare source, exact plain Trip.com comparison link, dated fare evidence, bag terms and a short review deadline. Two Ryanair economy examples are airline-published snapshots, not checkout totals. Premium cash fares need a quote and cabin evidence on every flight segment; mixed itineraries are not listed as business or first. No percentage discounts are published without like-for-like evidence. Consolidates the old /deals URL into a permanent redirect to /standout-fares while preserving its curated filters, cards and coverage context as a secondary section. /tracked-fares and /travel-club retain their own purposes and URLs. Candidate only; no public release or automated fare feed.
+
 ## 7 December 2026: staged Doha evidence and operating checks
 
 The [six review actions](QATAR_REVIEW_ACTIONS_2026_12_07.md) record what was checked, what is in the local candidate and what remains externally dependent. The deployed site and its non-commission Trip.com handoff were not changed by this candidate.
