@@ -61,8 +61,9 @@ describe('1. DealCard — context-aware heading level, not a global tag swap', (
     expect(dealCardSrc).not.toMatch(/<h3[^>]*>\s*<Plane/);
   });
 
-  it('/deals — the one call site with no section heading of its own — explicitly requests h2', () => {
-    expect(dealsExplorerSrc).toContain('<DealCard key={deal.id} deal={deal} headingLevel="h2" />');
+  it('/deals — now preserved under a real section H2 — each card stays H3', () => {
+    expect(dealsExplorerSrc).toContain('<h2 id="tracked-highlights-heading"');
+    expect(dealsExplorerSrc).toContain('<DealCard key={deal.id} deal={deal} />');
   });
 
   it('every other call site (route/destination/airport pages, region hubs, business-class, umrah, family-holidays) is left on the default h3 — none of them pass headingLevel', () => {

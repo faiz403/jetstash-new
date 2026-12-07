@@ -14,12 +14,10 @@ import { siteConfig } from '@/lib/site-config';
  * a visitor genuinely could not answer anywhere on the site. Deliberately
  * NOT derived from data/deals.ts: every entry here comes from a current,
  * publicly-safe Fare Signal (lib/tracked-fare-groups.ts), independent of
- * whether a curated Deal card exists for the same route. /deals remains
- * the separate, smaller, hand-curated selection — this page cross-links to
- * it once, restrained, rather than duplicating it or absorbing it.
+ * whether a curated card exists for the same route. Standout Fares preserves
+ * that smaller selection separately from its short-lived UK fare finds.
  *
- * Pure ISR, matching /deals and /routes — every entry here must regenerate
- * without a deploy once a fare observation or route status changes.
+ * Pure ISR, matching /routes: entries regenerate as evidence changes.
  */
 export const revalidate = 21600;
 
@@ -52,11 +50,7 @@ export default function TrackedFaresPage() {
         description={
           <>
             As of {formatCoverageAsOf(coverage.generatedAtIso)}, {trackedRouteCount} of our {routes.length} routes have a checked, dated fare from the last {coverage.freshDays} days — every one shown
-            below, grouped by UK departure airport. This is the exhaustive list, independent of{' '}
-            <Link href="/deals" className="font-medium text-brass-300 underline underline-offset-2 hover:text-brass-200">
-              our curated Deal selection
-            </Link>
-            . Never a live price feed — always confirm the final price before booking.
+            below, grouped by UK departure airport. This is the exhaustive list. Never a live price feed — always confirm the final price before booking.
           </>
         }
         stats={[
@@ -70,11 +64,12 @@ export default function TrackedFaresPage() {
       <section className="border-t border-ink-100 bg-sand-50 py-10 sm:py-12">
         <div className="mx-auto max-w-content px-5 sm:px-8">
           <p className="text-sm text-ink-600">
-            Looking for a smaller, hand-picked selection instead?{' '}
-            <Link href="/deals" className="font-semibold text-ink-900 underline decoration-brass-400 decoration-2 underline-offset-4 hover:text-terracotta-600">
-              See curated fare highlights
-              <ArrowUpRight className="ml-1 inline h-3.5 w-3.5" strokeWidth={2.25} />
+            Flexible about where you fly?{' '}
+            <Link href="/standout-fares" className="font-semibold text-ink-900 underline decoration-brass-400 decoration-2 underline-offset-4 hover:text-terracotta-600">
+              Browse Standout Fares
+              <ArrowUpRight className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" strokeWidth={2.25} />
             </Link>
+            , including destinations outside our route guides and a curated selection of fare highlights.
           </p>
         </div>
       </section>

@@ -73,7 +73,7 @@ describe('page is absent from sitemap/public navigation', () => {
   });
 
   it('is absent from the homepage, Routes, Deals and search UI specifically', () => {
-    for (const file of ['app/page.tsx', 'app/routes/page.tsx', 'app/deals/page.tsx']) {
+    for (const file of ['app/page.tsx', 'app/routes/page.tsx', 'app/standout-fares/page.tsx']) {
       const src = readFileSync(join(process.cwd(), file), 'utf8');
       expect(src, file).not.toMatch(/arrive-by/);
     }

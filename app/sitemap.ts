@@ -23,7 +23,7 @@ function latestObservedDate(routeSlugs: string[]): Date | undefined {
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     '',
-    '/deals',
+    '/standout-fares',
     '/tracked-fares',
     '/destinations',
     '/airports',

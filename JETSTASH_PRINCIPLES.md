@@ -202,8 +202,14 @@ lead-capture, not data sources for pages).
 - **Dynamic pages** — `app/destinations/[slug]`, `app/routes/[slug]`, `app/airports/[slug]`,
   `app/guides/[slug]` — use `generateStaticParams` against the matching `/data` array. Each also
   has an `opengraph-image.tsx` (Satori/edge runtime — see §9.2).
-- **`/deals`** is the one page with client-side interactivity (`DealsExplorer`) for filtering the
-  full fare list.
+- **`/standout-fares`** pairs time-limited exact-date UK flight finds with the preserved curated
+  route-card catalogue (`DealsExplorer`). The legacy `/deals` URL permanently redirects here;
+  `/tracked-fares` remains the exhaustive route-level coverage view, not a second deals page.
+  Short-lived offers come from the separate, append-only `data/standout-fare-observations.ts`
+  receipts and never count towards coverage or route-price history. They expire on the server
+  after no more than 48 hours. Each is a dated cash price for one adult with source, trip type,
+  bags and direct, untracked Trip.com comparison separate from the fare evidence. Premium claims
+  require checkout-quote evidence and cabin verification on every leg; mixed cabins are labelled.
 - **`/founder`** is the private command centre (§10) — not linked from any nav, `noindex`'d via
   `robots.ts` regardless.
 - **`app/sitemap.ts`** — dynamic, includes real `lastModified` derived from the newest

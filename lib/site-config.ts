@@ -46,15 +46,7 @@ export const mainNav = [
   // A9 reposition (August 2026): was 'Deals', which implies JetStash has
   // proven a price is unusually good against historical data — it hasn't.
   // Exhaustive Tracked Fares (PR #140, August 2026): this entry now points
-  // at /tracked-fares, not /deals — the label finally leads to what it
-  // promises, every current display-ready Fare Signal (79 of 88 routes
-  // today), not the smaller curated Deal selection. Deliberately not a
-  // second primary-nav item for /deals (Option B, founder decision,
-  // 17 August 2026): two adjacent "fare" concepts in primary nav would
-  // read as unexplained duplication and push the product back toward a
-  // generic deals-site feel. /deals remains real and valuable — reachable
-  // via footerNav.specialist below and a restrained cross-link from
-  // /tracked-fares itself, never removed.
+  // at /tracked-fares; Standout Fares remains a separate discovery link in the footer.
   { label: 'Tracked Fares', href: '/tracked-fares' },
 ];
 
@@ -79,10 +71,7 @@ export const footerNav = {
     // comment for why. Exhaustive Tracked Fares (PR #140): now points at
     // /tracked-fares, matching mainNav's own repointing.
     { label: 'Tracked Fares', href: '/tracked-fares' },
-    // Exhaustive Tracked Fares (PR #140, August 2026): /deals stays
-    // reachable — deliberately footer-only, not primary nav (Option B) —
-    // now that "Tracked Fares" itself points elsewhere.
-    { label: 'Deals', href: '/deals' },
+    { label: 'Standout Fares', href: '/standout-fares' },
   ],
   company: [
     { label: 'About JetStash', href: '/about' },

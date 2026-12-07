@@ -41,7 +41,7 @@ function listTsxFiles(dir: string, out: string[] = []): string[] {
  *    used visible partner wording. The later commercial-trust remediation
  *    centralised that disclosure in AffiliateLinkDisclosure.
  * 3. "A member of our team" (implying paid staff JetStash doesn't have —
- *    it's founder-led) appeared in app/deals/page.tsx, app/about/page.tsx and
+ *    it's founder-led) appeared in app/standout-fares/page.tsx, app/about/page.tsx and
  *    fare-history-panel.tsx; "JetStash hands you a live-fare check" (implying
  *    JetStash itself supplies live fares, not Trip.com) appeared in the same
  *    homepage Economy card as fix 1. All four corrected.
@@ -64,7 +64,7 @@ const bookByCountdownSrc = readFileSync(join(process.cwd(), 'components/route/bo
 // fareSignalSrc is the new file for that specific check.
 const routePageSrc = readFileSync(join(process.cwd(), 'app/routes/[slug]/page.tsx'), 'utf8');
 const fareSignalSrc = readFileSync(join(process.cwd(), 'components/route/fare-signal.tsx'), 'utf8');
-const dealsPageSrc = readFileSync(join(process.cwd(), 'app/deals/page.tsx'), 'utf8');
+const dealsPageSrc = readFileSync(join(process.cwd(), 'app/standout-fares/page.tsx'), 'utf8');
 const aboutPageSrc = readFileSync(join(process.cwd(), 'app/about/page.tsx'), 'utf8');
 const fareHistoryPanelSrc = readFileSync(join(process.cwd(), 'components/route/fare-history-panel.tsx'), 'utf8');
 const footerSrc = readFileSync(join(process.cwd(), 'components/layout/footer.tsx'), 'utf8');
@@ -202,7 +202,7 @@ describe('Unrelated behaviour is unchanged — URLs, rel, analytics, fail-closed
 describe('Fix 3 — credibility wording corrected: no invented team, no JetStash-supplies-live-fares claim', () => {
   it('"a member of our team" / "our team" is gone from every affected customer-facing surface', () => {
     for (const [name, src] of Object.entries({
-      'app/deals/page.tsx': dealsPageSrc,
+      'app/standout-fares/page.tsx': dealsPageSrc,
       'app/about/page.tsx': aboutPageSrc,
       'components/route/fare-history-panel.tsx': fareHistoryPanelSrc,
       'components/homepage-v2/homepage-sections.tsx': homepageSectionsSrc,

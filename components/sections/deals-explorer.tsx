@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type ReactNode } from 'react';
 import { DealCard } from '@/components/ui/deal-card';
 import { deals, DealCategory, hasTrackedFare } from '@/data/deals';
 import { cn } from '@/lib/utils';
@@ -44,7 +44,7 @@ export function getVisibleFilters(nowIso: string): typeof filters {
   });
 }
 
-export function DealsExplorer({ scopeNote }: { scopeNote?: string }) {
+export function DealsExplorer({ heading, methodology, scopeNote }: { heading: string; methodology?: ReactNode; scopeNote?: string }) {
   const [active, setActive] = useState<DealCategory | 'all'>('all');
 
   const filtered = useMemo(() => {
@@ -62,8 +62,9 @@ export function DealsExplorer({ scopeNote }: { scopeNote?: string }) {
   const visibleFilters = useMemo(() => getVisibleFilters(nowIso), [nowIso]);
 
   return (
-    <section className="bg-white py-12 sm:py-16">
+    <section id="tracked-highlights" aria-labelledby="tracked-highlights-heading" className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-content px-5 sm:px-8">
+        <h2 id="tracked-highlights-heading" className="mb-6 font-display text-3xl text-ink-900">{heading}</h2>
         <div className="flex flex-wrap gap-2 border-b border-ink-100 pb-6" role="group" aria-label="Filter fares by category">
           {visibleFilters.map((f) => {
             const scoped = f.value === 'all' ? deals : deals.filter((d) => d.category === f.value);
@@ -93,17 +94,11 @@ export function DealsExplorer({ scopeNote }: { scopeNote?: string }) {
             : `Showing ${trackedCount} tracked fare${trackedCount === 1 ? '' : 's'}${searchOnlyCount > 0 ? ` and ${searchOnlyCount} route search card${searchOnlyCount === 1 ? '' : 's'}` : ''}.`}
         </p>
 
-        {scopeNote ? <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-500">{scopeNote}</p> : null}
+        {scopeNote ? <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-500">{scopeNote}{methodology && <> {methodology}.</>}</p> : null}
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Heading-structure fix (6 Sept 2026, full-site crawl finding):
-              /deals is a flat filterable grid with no section heading of
-              its own — each card's route label is the first heading-level
-              content after the page's H1, so it must be H2 here, not
-              DealCard's usual H3 (correct at every other call site, where
-              a real section H2 already precedes it). */}
           {filtered.map((deal) => (
-            <DealCard key={deal.id} deal={deal} headingLevel="h2" />
+            <DealCard key={deal.id} deal={deal} />
           ))}
         </div>
       </div>

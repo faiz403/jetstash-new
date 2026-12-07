@@ -129,21 +129,19 @@ describe('Stage 2 homepage evidence example', () => {
   });
 });
 
-describe('Stage 2 /deals hero', () => {
-  const src = read('app/deals/page.tsx');
-  it('is two short sentences with a methodology link, keeping coverage stats and the curated-cards distinction', () => {
-    const hero = src.slice(src.indexOf('description={'), src.indexOf('stats={['));
-    const words = hero.replace(/<[^>]+>|\{[^}]*\}|description=|[()]/g, ' ').split(/\s+/).filter(Boolean);
-    expect(words.length).toBeLessThan(45);
-    expect(hero).toContain('Dated fare observations, not live prices');
-    expect(hero).toContain('Every fare is tied to its recorded date');
-    expect(hero).toContain('confirm the final price before booking');
-    expect(hero).toContain('How we track fares');
-    expect(hero).toContain('href="/about"');
-    expect(src).toContain('stats={[');
-    expect(src).toContain('Fare checks logged');
-    expect(src).toContain('curated selection of routes and categories');
-    expect(src).toContain('not shown as one of the cards here');
+describe('Standout Fares hero and preserved tracked highlights', () => {
+  const src = read('app/standout-fares/page.tsx');
+  it('keeps the hero concise and preserves methodology, coverage and the distinction below', () => {
+    const hero = src.match(/description="([^"]+)"/)?.[1];
+    expect(hero?.split(/\s+/).length).toBeLessThan(45);
+    expect(hero).toContain('not a live feed');
+    expect(src).toContain('Dated fare observations, not live prices');
+    expect(src).toContain('tied to its recorded date');
+    expect(src).toContain('confirm the current total');
+    expect(src).toContain('How we track fares');
+    expect(src).toContain('href="/about"');
+    expect(src).toContain('checks logged');
+    expect(src).toContain('separate from the short-lived finds above');
   });
 });
 

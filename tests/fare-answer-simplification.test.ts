@@ -23,7 +23,7 @@ import { getRouteBySlug } from '@/data/routes';
  *     page's other plain, sentence-case eyebrows: "Tracked fares", "Worth
  *     comparing", "Route history"). The `id="fare-signal-heading"`,
  *     component name and file are unchanged.
- *  2. app/deals/page.tsx — a hero sentence and a stat label that named
+ *  2. app/standout-fares/page.tsx — a hero sentence and a stat label that named
  *     both "Fare Signal" and "Deal card" as internal taxonomy to explain
  *     their difference to visitors, rewritten in plain terms.
  *  3. app/tracked-fares/page.tsx — the `<title>` metadata combined "Tracked
@@ -35,7 +35,7 @@ import { getRouteBySlug } from '@/data/routes';
  */
 
 const fareSignalSrc = readFileSync(join(process.cwd(), 'components/route/fare-signal.tsx'), 'utf8');
-const dealsPageSrc = readFileSync(join(process.cwd(), 'app/deals/page.tsx'), 'utf8');
+const dealsPageSrc = readFileSync(join(process.cwd(), 'app/standout-fares/page.tsx'), 'utf8');
 const trackedFaresPageSrc = readFileSync(join(process.cwd(), 'app/tracked-fares/page.tsx'), 'utf8');
 
 describe('1. "Fare Signal" is no longer public-facing text anywhere it was found', () => {
@@ -50,7 +50,7 @@ describe('1. "Fare Signal" is no longer public-facing text anywhere it was found
     // what must be gone is the literal combined public-facing phrase.
     expect(dealsPageSrc).not.toContain('tracked Fare Signal');
     expect(dealsPageSrc).not.toContain("label: 'Routes with tracked Fare Signals'");
-    expect(dealsPageSrc).toContain('label: `Routes with a tracked fare, as of ${formatCoverageAsOf(coverage.generatedAtIso)}`');
+    expect(dealsPageSrc).toContain('Routes counted as of ${formatCoverageAsOf(coverage.generatedAtIso)}');
   });
 
   it('the /tracked-fares metadata title no longer combines "Tracked Fares" with "Fare Signal"', () => {
