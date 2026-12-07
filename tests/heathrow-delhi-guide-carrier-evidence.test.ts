@@ -134,7 +134,8 @@ describe('5. No unrelated guide content changed', () => {
     expect(guides).toHaveLength(9);
     const visaGuide = getGuideBySlug('visa-processing-booking-date')!;
     const baggageGuide = getGuideBySlug('checked-baggage-allowances')!;
-    expect(visaGuide.summary).toContain('Pakistan and India e-Visas often take 4 to 7 days');
+    // Updated alongside the official 7 December visa/entry audit: a deadline is not a turnaround claim.
+    expect(visaGuide.summary).toBe('Apply early for Pakistan, India and Saudi Arabia entry permission. For India, the e-Visa application deadline is not a processing time.');
     expect(baggageGuide.paragraphs[0]).toContain('PIA, Air India and Saudia all have different standard checked baggage allowances');
   });
 

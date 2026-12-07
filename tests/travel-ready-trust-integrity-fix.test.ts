@@ -223,7 +223,7 @@ describe('Trust Integrity fix — visa-free/on-arrival stay-length limits', () =
     expect(result.verdict).toBe('visa-or-entry-permission-needed');
   });
 
-  it('UAE (rolling 90/180, visa-on-arrival): an over-limit trip fails rather than passing as "nothing to arrange"', () => {
+  it('UAE (first-entry 90/180, visa-on-arrival): an over-limit trip fails rather than passing as "nothing to arrange"', () => {
     const result = evaluateTravelReadiness(
       {
         destinationSlug: 'dubai',
@@ -240,8 +240,8 @@ describe('Trust Integrity fix — visa-free/on-arrival stay-length limits', () =
     expect(result.checks.find((c) => c.id === 'visa-requirement')?.status).toBe('fail');
   });
 
-  it('UAE: an ordinary short trip is honestly unconfirmed (rolling window), not a false ready — and does NOT reintroduce the TR-016 "start your application" false-friction bug', () => {
-    // UAE is a rolling-window rule like Turkey, so — per the founder's own
+  it('UAE: an ordinary short trip is honestly unconfirmed (first-entry allowance), not a false ready — and does NOT reintroduce the TR-016 "start your application" false-friction bug', () => {
+    // UAE requires checking other visits, like Turkey, so — per the founder's own
     // instruction — even a short trip can never be proven compliant without
     // the traveller's other visits in the window; it must not collapse to a
     // flat "ready". This is a deliberate, correct change from the original
@@ -257,6 +257,7 @@ describe('Trust Integrity fix — visa-free/on-arrival stay-length limits', () =
     );
     expect(result.verdict).toBe('stay-length-unconfirmed');
     expect(result.nextAction).not.toMatch(/start your application/i);
+    expect(result.checks.find((check) => check.id === 'visa-requirement')?.detail).toMatch(/period starts on first entry/);
     expect(result.checks.find((c) => c.id === 'visa-requirement')?.detail).not.toMatch(/start your application|haven.t told us you hold one/i);
   });
 

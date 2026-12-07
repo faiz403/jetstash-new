@@ -637,7 +637,7 @@ export function evaluateTravelReadiness(input: TravelReadyCheckInput, now: Date)
           id: 'visa-requirement',
           label: 'Visa or entry permission',
           status: 'fail',
-          detail: `${visaRule.requirement}${visaRule.caveat ? ` ${visaRule.caveat}` : ''} Your entered dates are ${stayLimitResult.tripLengthDays} days — longer than the ${visaRule.stayLimit!.maxDays}-day allowance${visaRule.stayLimit!.windowDays ? ` within any ${visaRule.stayLimit!.windowDays}-day period` : ''}. You'll need to check current entry requirements before booking. ${STAY_LIMIT_COUNTING_CAVEAT}`,
+          detail: `${visaRule.requirement}${visaRule.caveat ? ` ${visaRule.caveat}` : ''} Your entered dates are ${stayLimitResult.tripLengthDays} days — longer than the ${visaRule.stayLimit!.maxDays}-day allowance${visaRule.stayLimit!.windowDays ? (visaRule.country === 'United Arab Emirates' ? ' within the 180-day period starting on first entry' : ` within any ${visaRule.stayLimit!.windowDays}-day period`) : ''}. You'll need to check current entry requirements before booking. ${STAY_LIMIT_COUNTING_CAVEAT}`,
           officialSource: visaRule.officialSource,
           lastVerifiedDate: visaRule.lastVerifiedDate,
           reviewDueDate: visaRule.reviewDueDate,
@@ -648,7 +648,7 @@ export function evaluateTravelReadiness(input: TravelReadyCheckInput, now: Date)
           id: 'visa-requirement',
           label: 'Visa or entry permission',
           status: 'caution',
-          detail: `${visaRule.requirement}${visaRule.caveat ? ` ${visaRule.caveat}` : ''} Your entered dates are ${stayLimitResult.tripLengthDays} days, within the ${visaRule.stayLimit!.maxDays}-day limit on their own — but that's a rolling ${visaRule.stayLimit!.windowDays}-day allowance, and JetStash doesn't know about any other visits you've made within that window. We can't confirm you're within the allowance from this trip alone — check your own recent travel history against the official rule before booking. ${STAY_LIMIT_COUNTING_CAVEAT}`,
+          detail: `${visaRule.requirement}${visaRule.caveat ? ` ${visaRule.caveat}` : ''} Your entered dates are ${stayLimitResult.tripLengthDays} days, within the ${visaRule.stayLimit!.maxDays}-day limit on their own — but ${visaRule.country === 'United Arab Emirates' ? 'the 180-day period starts on first entry' : `that's a rolling ${visaRule.stayLimit!.windowDays}-day allowance`}, and JetStash doesn't know about any other visits you've made within that window. We can't confirm you're within the allowance from this trip alone — check your own recent travel history against the official rule before booking. ${STAY_LIMIT_COUNTING_CAVEAT}`,
           officialSource: visaRule.officialSource,
           lastVerifiedDate: visaRule.lastVerifiedDate,
           reviewDueDate: visaRule.reviewDueDate,
@@ -723,7 +723,7 @@ export function evaluateTravelReadiness(input: TravelReadyCheckInput, now: Date)
     'invalid-date-range': 'Your return date is before your departure date — check your dates before continuing.',
     'invalid-departure-date': 'Your departure date is in the past — check your dates before continuing.',
     'invalid-arrival-date': 'Your arrival date doesn’t fit within your departure and return dates — check your dates before continuing.',
-    'stay-length-unconfirmed': 'Your trip length works on its own, but JetStash can’t confirm you’re within a rolling visa-free allowance without your other visits — check before booking.',
+    'stay-length-unconfirmed': 'Your trip length works on its own, but JetStash can’t confirm you’re within the allowance without your other visits — check before booking.',
     'document-validity-not-confirmed': 'Check your NICOP/POC position before booking — an expired, lost or renewing document isn’t treated the same as a valid one.',
   };
 
@@ -737,7 +737,7 @@ export function evaluateTravelReadiness(input: TravelReadyCheckInput, now: Date)
     'invalid-date-range': 'Re-enter your departure and return dates so the return date falls on or after the departure date, then check again.',
     'invalid-departure-date': 'Re-enter a departure date that hasn’t already passed, then check again.',
     'invalid-arrival-date': 'Re-enter your arrival date so it falls between your departure and return dates, then check again.',
-    'stay-length-unconfirmed': 'Check the official source below for exactly how the rolling window is calculated, and count any other visits within that window before booking a non-refundable fare.',
+    'stay-length-unconfirmed': 'Check the official source below for exactly when your allowance period starts and ends, and count any other visits within that window before booking a non-refundable fare.',
     'document-validity-not-confirmed': 'Get a NADRA renewal slip if you can, or confirm the current landing-permit position with FIA/NADRA and your airline before booking a non-refundable fare.',
   };
 

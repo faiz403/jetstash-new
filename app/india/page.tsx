@@ -1,3 +1,4 @@
+import { INDIA_VISA_NOTE } from '@/data/india-entry';
 import type { Metadata } from 'next';
 import { RegionHubPage } from '@/components/sections/region-hub-page';
 import { getDestinationsByRegion } from '@/data/destinations';
@@ -36,7 +37,7 @@ export default function IndiaHubPage() {
       showFamilyVisitCallout
       quoteRegion="india"
       heroKey="india"
-      visaNote="UK passport holders require a visa for India. The e-Visa (tourist or business) is processed online and should be applied for at least 4 days before travel, though earlier is recommended during busy periods. Overseas Citizen of India (OCI) cardholders do not require a separate visa."
+      visaNote={INDIA_VISA_NOTE}
       practicalNotes={[
         {
           title: 'Plan around Diwali and the December–January window',

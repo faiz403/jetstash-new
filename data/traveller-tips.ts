@@ -1,3 +1,4 @@
+import { INDIA_ARRIVAL_NOTE, INDIA_VISA_NOTE } from '@/data/india-entry';
 export type TravellerTipCategory = 'documents' | 'baggage' | 'money' | 'culture' | 'logistics';
 
 export interface TravellerTipScope {
@@ -36,8 +37,8 @@ export const travellerTips: TravellerTip[] = [
     id: 'lahore-nicop',
     scope: { destinationSlug: 'lahore' },
     category: 'documents',
-    title: 'NICOP holders typically skip the separate visa',
-    body: 'NICOP holders (Pakistan-origin UK nationals with a National Identity Card for Overseas Pakistanis) typically do not need a separate visa. Confirm current requirements with NADRA or your nearest Pakistani consulate before booking, as policy specifics change.',
+    title: 'Valid NICOP, SNICOP or POC allows visa-free entry',
+    body: 'A valid NICOP or SNICOP allows visa-free entry as a Pakistani citizen. A valid Pakistan Origin Card (POC) also allows visa-free entry for the card’s period of validity. Check with NADRA and your airline before booking if your card is expired, lost or being renewed.',
   },
   {
     id: 'islamabad-onward-travel-time',
@@ -57,8 +58,8 @@ export const travellerTips: TravellerTip[] = [
     id: 'delhi-oci-evisa',
     scope: { destinationSlug: 'delhi' },
     category: 'documents',
-    title: 'OCI cardholders skip the e-Visa; others should apply early',
-    body: 'OCI (Overseas Citizen of India) cardholders do not require a separate visa. Other UK passport holders need the standard e-Tourist or e-Business visa: apply at least 4 days ahead, earlier still during Diwali or December.',
+    title: 'Check your visa or OCI and complete the arrival card',
+    body: `${INDIA_VISA_NOTE} ${INDIA_ARRIVAL_NOTE}`,
   },
   {
     id: 'delhi-domestic-baggage',
@@ -105,8 +106,8 @@ export const travellerTips: TravellerTip[] = [
     id: 'ahmedabad-evisa-timing',
     scope: { destinationSlug: 'ahmedabad' },
     category: 'documents',
-    title: 'Book the e-Visa alongside flights, not closer to departure',
-    body: 'Other UK passport holders need the standard e-Visa, applied for at least 4 days ahead. Book it alongside flights rather than leaving it until closer to departure, especially around Navratri and Diwali.',
+    title: 'Check Indian entry documents before buying a non-refundable fare',
+    body: `${INDIA_VISA_NOTE} ${INDIA_ARRIVAL_NOTE}`,
   },
   {
     // Route refresh (30 Sept 2026): keep this travel tip subordinate to the

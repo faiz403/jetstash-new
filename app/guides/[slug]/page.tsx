@@ -1,3 +1,4 @@
+import { INDIA_ENTRY_SOURCE, INDIA_EVISA_ELIGIBILITY_SOURCE, INDIA_OCI_SOURCE, INDIA_ARRIVAL_SOURCE } from '@/data/india-entry';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -73,6 +74,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 {p}
               </p>
             ))}
+            {guide.slug === 'visa-processing-booking-date' && (
+              <ul className="space-y-1 text-sm text-ink-700" aria-label="Official India entry sources">
+                {[INDIA_ENTRY_SOURCE, INDIA_EVISA_ELIGIBILITY_SOURCE, INDIA_OCI_SOURCE, INDIA_ARRIVAL_SOURCE].map(({ title, url }) => (
+                  <li key={url}><a href={url} className="underline underline-offset-2">{title}</a></li>
+                ))}
+              </ul>
+            )}
           </article>
 
           <div className="mt-10 flex flex-col gap-4 rounded-md border border-ink-100 bg-sand-50 p-6 sm:flex-row sm:items-center sm:justify-between">

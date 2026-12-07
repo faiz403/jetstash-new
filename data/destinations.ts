@@ -1,3 +1,4 @@
+import { INDIA_VISA_NOTE } from '@/data/india-entry';
 export type RegionGroup = 'pakistan' | 'india' | 'bangladesh' | 'gulf' | 'mediterranean' | 'north-africa';
 
 export interface FamilyVisitContent {
@@ -35,6 +36,13 @@ export interface Destination {
 export const SAUDI_ENTRY_NOTE =
   "British passport holders need valid Saudi entry permission. The right route depends on the purpose and length of the trip and each route's conditions. Current official guidance lists electronic options including an ETA, tourist eVisa and electronic visa waiver; where their conditions apply, these can cover Umrah outside the Hajj season. Hajj requires a separate Hajj visa. Check the current official requirements for your journey before travel.";
 
+// Rechecked 7 Dec 2026 against the GOV.UK country entry pages linked on each guide.
+const PAKISTAN_ENTRY_NOTE = 'Travellers with a full British citizen passport must arrange a visa before travel unless they hold a valid NICOP, SNICOP or Pakistan Origin Card (POC). Check the official portal for your visa category and allow time for approval.';
+const BANGLADESH_ENTRY_NOTE = 'A full British citizen passport generally requires a visa unless it has a valid No Visa Required (NVR) endorsement. Foreign nationals may also need electronic arrival and departure cards; check Bangladesh Immigration’s current instructions.';
+const TURKEY_ENTRY_NOTE = 'With a full British citizen passport, no visa is needed for business or tourism for up to 90 days in any 180-day period. Your passport must expire at least 150 days after arrival and have a blank page.';
+const MOROCCO_ENTRY_NOTE = 'With a full British citizen passport, no visa is needed for tourism for up to 90 days. Your passport must expire at least three months after your arrival and be undamaged.';
+const SCHENGEN_ENTRY_NOTE = 'With a full British citizen passport, eligible short visits are visa-free for up to 90 days in any 180-day period across the entire Schengen area. Your passport must have been issued less than 10 years before you arrive and expire at least three months after you plan to leave the Schengen area. Check current border registration requirements before you travel.';
+
 export const destinations: Destination[] = [
   // Pakistan
   {
@@ -49,12 +57,12 @@ export const destinations: Destination[] = [
     bestFor: ['Family visits', 'Heritage travel', 'Food'],
     flightTimeFromUK: '8h direct from Manchester',
     ukAirports: ['manchester', 'birmingham', 'london-heathrow'],
-    visaNote: 'e-Visa required for UK passport holders, typically processed within 7 days.',
+    visaNote: PAKISTAN_ENTRY_NOTE,
     familyVisitContent: {
       travelPattern:
         'Most Lahore-bound UK travellers are visiting relatives rather than holidaying. Trips run longer, with two to four weeks common, bookings cluster around Eid and weddings, and most people stay with family rather than in hotels.',
       documentNote:
-        'NICOP holders (Pakistan-origin UK nationals with a National Identity Card for Overseas Pakistanis) typically do not need a separate visa. Confirm current requirements with NADRA or your nearest Pakistani consulate before booking, as this is not guaranteed and policy specifics change.',
+        'Valid NICOP or SNICOP permits visa-free entry as a Pakistani citizen. A valid POC also permits visa-free entry for the card’s period of validity. If your document is expired, lost or being renewed, check with the relevant authorities and airline before booking.',
       packingNote:
         'Excess baggage is the single most underestimated cost on this route, because gifts and shopping for the return leg routinely exceed standard allowances. Pre-purchasing extra baggage online at the time of booking is consistently cheaper than paying at the airport.',
       peakPeriodIds: ['eid-al-fitr', 'eid-al-adha', 'wedding-season', 'uk-summer-holidays'],
@@ -73,12 +81,12 @@ export const destinations: Destination[] = [
     // 3 November 2026: no current primary schedule supports a fixed duration.
     flightTimeFromUK: 'Direct from Manchester; check the scheduled duration',
     ukAirports: ['manchester', 'birmingham'],
-    visaNote: 'e-Visa required for UK passport holders, typically processed within 7 days.',
+    visaNote: PAKISTAN_ENTRY_NOTE,
     familyVisitContent: {
       travelPattern:
         'Islamabad is frequently the arrival point for families with onward journeys into Khyber Pakhtunkhwa or northern Punjab, so the transfer logistics for that final leg matter as much as the flight itself.',
       documentNote:
-        'NICOP holders typically do not require a separate visa. Always confirm current requirements directly with NADRA or your nearest consulate, as policy specifics change and shouldn\'t be assumed from prior trips.',
+        'Valid NICOP or SNICOP permits visa-free entry as a Pakistani citizen. A valid POC also permits visa-free entry for the card’s period of validity. If your document is expired, lost or being renewed, check with the relevant authorities and airline before booking.',
       packingNote:
         'If continuing on to northern areas, factor road travel time honestly. Onward journeys can add a full day, which affects how tight a return flight booking should be.',
       peakPeriodIds: ['eid-al-fitr', 'eid-al-adha', 'uk-summer-holidays'],
@@ -96,12 +104,12 @@ export const destinations: Destination[] = [
     bestFor: ['Business travel', 'Family visits'],
     flightTimeFromUK: '8h 30m direct from London Heathrow',
     ukAirports: ['london-heathrow', 'manchester'],
-    visaNote: 'e-Visa required for UK passport holders, typically processed within 7 days.',
+    visaNote: PAKISTAN_ENTRY_NOTE,
     familyVisitContent: {
       travelPattern:
         'Karachi sees a mix of family-visit and business travel. Unlike Lahore or Islamabad, a meaningful share of UK travellers here come for commercial rather than purely family reasons, which shortens the typical trip.',
       documentNote:
-        'NICOP holders typically do not require a separate visa. Confirm directly with NADRA or your nearest consulate, as requirements can change.',
+        'Valid NICOP or SNICOP permits visa-free entry as a Pakistani citizen. A valid POC also permits visa-free entry for the card’s period of validity. If your document is expired, lost or being renewed, check with the relevant authorities and airline before booking.',
       packingNote:
         'Karachi\'s longer flight time from most UK airports (often via a connection) makes layover comfort and luggage transfer reliability worth factoring into the airline choice, not just the headline fare.',
       peakPeriodIds: ['eid-al-fitr', 'eid-al-adha'],
@@ -120,12 +128,12 @@ export const destinations: Destination[] = [
     bestFor: ['Heritage travel', 'Family visits', 'Onward travel'],
     flightTimeFromUK: '8h 45m direct from London Heathrow; former Manchester direct service ended',
     ukAirports: ['london-heathrow', 'birmingham', 'manchester'],
-    visaNote: 'e-Visa required for UK passport holders, apply at least 4 days before travel.',
+    visaNote: INDIA_VISA_NOTE,
     familyVisitContent: {
       travelPattern:
         'Delhi is most often a connecting point for UK family travel rather than the final destination. Onward trains or domestic flights to Punjab, Uttar Pradesh or Rajasthan are common, and should be priced and booked separately rather than assumed to be simple.',
       documentNote:
-        'OCI (Overseas Citizen of India) cardholders do not require a separate visa. Standard e-Tourist or e-Business visas apply to other UK passport holders; apply at least 4 days ahead, and earlier still during Diwali or December.',
+        INDIA_VISA_NOTE,
       packingNote:
         'If your onward journey involves a domestic Indian flight, check the often stricter domestic baggage allowance separately from your international one. The two are frequently different, and it catches travellers out.',
       peakPeriodIds: ['diwali', 'christmas-new-year', 'uk-summer-holidays'],
@@ -143,12 +151,12 @@ export const destinations: Destination[] = [
     bestFor: ['Business travel', 'City breaks', 'Family visits'],
     flightTimeFromUK: '9h direct from London Heathrow; Manchester options vary by route',
     ukAirports: ['london-heathrow', 'manchester', 'birmingham'],
-    visaNote: 'e-Visa required for UK passport holders, apply at least 4 days before travel.',
+    visaNote: INDIA_VISA_NOTE,
     familyVisitContent: {
       travelPattern:
         'Mumbai is an important family-visit destination for North West-based travellers, not just a business or stopover city. IndiGo launched a Manchester–Mumbai service in July 2025 with the region\'s large Indian diaspora among the intended audiences.',
       documentNote:
-        'OCI (Overseas Citizen of India) cardholders do not require a separate visa. Standard e-Tourist or e-Business visas apply to other UK passport holders; apply at least 4 days ahead, and earlier still during Diwali or December.',
+        INDIA_VISA_NOTE,
       packingNote:
         'For any itinerary from Manchester, check the current baggage allowance directly with the operating airline rather than assuming it matches a full-service carrier\'s standard. Allowances and any extra-baggage charges can differ from the Heathrow route\'s operators.',
       peakPeriodIds: ['diwali', 'christmas-new-year', 'uk-summer-holidays'],
@@ -179,12 +187,12 @@ export const destinations: Destination[] = [
     // named here.
     flightTimeFromUK: 'Direct from Birmingham; Air India nonstop on selected days, check the live schedule for exact duration',
     ukAirports: ['birmingham', 'london-gatwick', 'manchester'],
-    visaNote: 'e-Visa required for UK passport holders, apply at least 4 days before travel.',
+    visaNote: INDIA_VISA_NOTE,
     familyVisitContent: {
       travelPattern:
         'Amritsar is the most direct route for the UK\'s Punjabi diaspora visiting family or attending religious occasions. Trips often combine a family stay with a Golden Temple visit, and timing around Baisakhi or Diwali is common.',
       documentNote:
-        'OCI cardholders do not require a separate visa; other UK passport holders need the standard e-Visa, applied for at least 4 days ahead.',
+        INDIA_VISA_NOTE,
       packingNote:
         'A non-stop from Birmingham, where its route guide shows one as verified, does not operate daily, so confirm specific flight days before assuming a non-stop option exists on your preferred date, and check whether a departure from another UK airport would mean a connecting itinerary instead.',
       peakPeriodIds: ['baisakhi', 'diwali', 'uk-summer-holidays'],
@@ -212,12 +220,12 @@ export const destinations: Destination[] = [
     // which was already worded honestly.
     flightTimeFromUK: 'Air India\'s Ahmedabad service has a genuine, unresolved conflict over which London airport it uses — check the exact flight before booking',
     ukAirports: ['london-gatwick', 'manchester', 'birmingham'],
-    visaNote: 'e-Visa required for UK passport holders, apply at least 4 days before travel.',
+    visaNote: INDIA_VISA_NOTE,
     familyVisitContent: {
       travelPattern:
         'Most UK Gujarati family travel to Ahmedabad is timed around Navratri and Diwali, both major festival periods in the Gujarati and wider Hindu calendars. Trips often stretch to cover the festival and a longer family stay together.',
       documentNote:
-        'OCI cardholders do not require a separate visa. Other UK passport holders need the standard e-Visa, applied for at least 4 days ahead; sort it alongside the flights rather than leaving it until closer to departure.',
+        INDIA_VISA_NOTE,
       // Freshness verification batch (28 Aug 2026): was "runs 3 times a
       // week, not daily" — the london-gatwick-ahmedabad route itself is
       // verification.status: 'unverified' with a genuine, currently
@@ -244,7 +252,7 @@ export const destinations: Destination[] = [
     bestFor: ['Business travel', 'Tech industry', 'City breaks'],
     flightTimeFromUK: '10h direct from London Heathrow',
     ukAirports: ['london-heathrow'],
-    visaNote: 'e-Visa required for UK passport holders, apply at least 4 days before travel.',
+    visaNote: INDIA_VISA_NOTE,
   },
   // Bangladesh
   {
@@ -259,12 +267,12 @@ export const destinations: Destination[] = [
     bestFor: ['Family visits', 'Business travel', 'Heritage travel'],
     flightTimeFromUK: 'No current UK service can be confirmed as nonstop — see the route guide for the honest stop pattern.',
     ukAirports: ['london-heathrow', 'manchester'],
-    visaNote: 'Visa required for UK passport holders unless you hold a Bangladeshi NVR (No Visa Required) endorsement; limited visa-on-arrival exists at Dhaka only, at immigration officers\' discretion.',
+    visaNote: BANGLADESH_ENTRY_NOTE,
     familyVisitContent: {
       travelPattern:
         'Most UK-Dhaka travel is family-visit driven, often combined with business in the capital. Trips can run long, and it is common for a Dhaka arrival to be the first leg of a wider visit elsewhere in the country.',
       documentNote:
-        'British nationals of Bangladeshi origin (and qualifying spouses/children) may hold an NVR endorsement in their British passport, applied for in advance through the Bangladesh High Commission — it is not something arranged at the airport. Everyone else needs a visa arranged before travel; a limited, discretionary visa-on-arrival exists at Dhaka only, and should not be relied on as a plan.',
+        'British nationals of Bangladeshi origin (and qualifying spouses/children) may hold an NVR endorsement in their British passport, applied for in advance through the Bangladesh High Commission — it is not something arranged at the airport. Everyone else needs a visa arranged before travel; official UK guidance describes a discretionary visa on arrival at Dhaka, but it is not guaranteed.',
       packingNote:
         'Check the current baggage allowance directly with whichever airline and fare you actually book — this route\'s UK service has changed shape more than once in recent years, and an allowance from an old booking should not be assumed to still apply.',
       peakPeriodIds: ['eid-al-fitr', 'eid-al-adha', 'uk-summer-holidays'],
@@ -282,12 +290,12 @@ export const destinations: Destination[] = [
     bestFor: ['Family visits', 'Heritage travel'],
     flightTimeFromUK: 'No current UK service can be confirmed as nonstop — see the route guide for the honest stop pattern.',
     ukAirports: ['manchester', 'london-heathrow'],
-    visaNote: 'Visa required for UK passport holders unless you hold a Bangladeshi NVR (No Visa Required) endorsement; limited visa-on-arrival exists at Dhaka only, at immigration officers\' discretion — Sylhet itself has no visa-on-arrival service.',
+    visaNote: BANGLADESH_ENTRY_NOTE,
     familyVisitContent: {
       travelPattern:
         'This is the single most VFR (visit-friends-and-relatives)-driven route JetStash covers from the UK: the large British-Bangladeshi communities across Greater Manchester and the North overwhelmingly trace their family roots to Sylhet, and trips are timed around family occasions rather than general holiday planning.',
       documentNote:
-        'British nationals of Bangladeshi origin (and qualifying spouses/children) may hold an NVR endorsement in their British passport, applied for in advance through the Bangladesh High Commission — it is not something arranged at the airport. Everyone else needs a visa arranged before travel; Sylhet itself has no visa-on-arrival service, unlike Dhaka.',
+        'British nationals of Bangladeshi origin (and qualifying spouses/children) may hold an NVR endorsement in their British passport, applied for in advance through the Bangladesh High Commission — it is not something arranged at the airport. Everyone else needs a visa arranged before travel; do not rely on getting a visa on arrival at Sylhet; check with Bangladesh Immigration and your airline before booking.',
       packingNote:
         'Check the current baggage allowance directly with whichever airline and fare you actually book — this route\'s UK service has changed shape more than once in recent years, and an allowance from an old booking should not be assumed to still apply.',
       peakPeriodIds: ['eid-al-fitr', 'eid-al-adha', 'uk-summer-holidays'],
@@ -307,7 +315,7 @@ export const destinations: Destination[] = [
     flightTimeFromUK: '7h direct from most UK airports',
     ukAirports: ['manchester', 'glasgow', 'edinburgh', 'newcastle', 'london-heathrow', 'birmingham', 'london-gatwick'],
     visaNote:
-      'Current GOV.UK guidance says travellers using a full British Citizen passport can receive visitor or tourist permission free on arrival for up to 90 days within a 180-day period. The allowance may be continuous or split across multiple visits. Check the current official requirements for your circumstances before travel.',
+      'Current GOV.UK guidance says travellers using a full British Citizen passport can receive visitor or tourist permission free on arrival for up to 90 days within the 180-day period that starts on first entry, either in one visit or across several visits. Check the current official requirements for your circumstances before travel.',
   },
   {
     slug: 'doha',
@@ -330,7 +338,7 @@ export const destinations: Destination[] = [
     // figure remains independently accurate on its own terms.
     ukAirports: ['london-heathrow', 'london-gatwick', 'manchester', 'birmingham'],
     visaNote:
-      'For tourism, travellers using a full British Citizen passport can receive free visitor permission on arrival for up to 30 days initially. Longer stays need an extension before expiry. Check the current official requirements for your circumstances before travel.',
+      'For tourism, travellers using a full British Citizen passport can receive free visitor permission on arrival for up to 30 days initially. Longer stays need an extension before expiry and health insurance from a registered provider. Check the current official requirements for your circumstances before travel.',
   },
   {
     slug: 'jeddah',
@@ -373,7 +381,7 @@ export const destinations: Destination[] = [
     bestFor: ['City breaks', 'Heritage travel'],
     flightTimeFromUK: 'Manchester Airport publishes around 4h 30m; exact flight time varies',
     ukAirports: ['manchester', 'birmingham', 'london-gatwick', 'leeds-bradford'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: TURKEY_ENTRY_NOTE,
   },
   {
     slug: 'antalya',
@@ -387,7 +395,7 @@ export const destinations: Destination[] = [
     bestFor: ['Family holidays', 'All-inclusive', 'Beach'],
     flightTimeFromUK: 'Published timings vary by airline and date; check the exact Manchester flight',
     ukAirports: ['manchester', 'birmingham', 'leeds-bradford', 'glasgow', 'bristol', 'london-gatwick'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: TURKEY_ENTRY_NOTE,
   },
   {
     slug: 'dalaman',
@@ -401,7 +409,7 @@ export const destinations: Destination[] = [
     bestFor: ['Family holidays', 'All-inclusive', 'Beach'],
     flightTimeFromUK: 'Scheduled flight time: 4h 30m from Manchester',
     ukAirports: ['manchester', 'birmingham', 'leeds-bradford', 'london-gatwick', 'bristol', 'glasgow', 'newcastle'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: TURKEY_ENTRY_NOTE,
   },
   {
     slug: 'bodrum',
@@ -415,7 +423,7 @@ export const destinations: Destination[] = [
     bestFor: ['Beach', 'All-inclusive', 'Couples'],
     flightTimeFromUK: 'Published timings vary by source; check the exact Manchester flight',
     ukAirports: ['manchester', 'birmingham', 'leeds-bradford', 'london-gatwick', 'glasgow'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: TURKEY_ENTRY_NOTE,
   },
   {
     slug: 'izmir',
@@ -429,7 +437,7 @@ export const destinations: Destination[] = [
     bestFor: ['City breaks', 'Heritage travel', 'Beach'],
     flightTimeFromUK: 'Published planning figure: 4h 20m from Manchester Airport; exact duration varies by flight',
     ukAirports: ['manchester', 'london-gatwick'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: TURKEY_ENTRY_NOTE,
   },
   {
     slug: 'marrakech',
@@ -443,7 +451,7 @@ export const destinations: Destination[] = [
     bestFor: ['City breaks', 'Culture'],
     flightTimeFromUK: 'Published duration not confirmed for London Gatwick; check the exact flight for your dates',
     ukAirports: ['london-gatwick', 'manchester', 'bristol'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: MOROCCO_ENTRY_NOTE,
   },
   {
     slug: 'agadir',
@@ -457,7 +465,7 @@ export const destinations: Destination[] = [
     bestFor: ['Winter sun', 'Beach', 'Family holidays'],
     flightTimeFromUK: 'Published duration not confirmed for London Gatwick; check the exact flight for your dates',
     ukAirports: ['london-gatwick', 'manchester', 'birmingham'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: MOROCCO_ENTRY_NOTE,
   },
   {
     slug: 'casablanca',
@@ -471,7 +479,7 @@ export const destinations: Destination[] = [
     bestFor: ['Business travel', 'Culture'],
     flightTimeFromUK: 'Published duration not confirmed for London Heathrow; check the exact flight for your dates',
     ukAirports: ['london-heathrow'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: MOROCCO_ENTRY_NOTE,
   },
   {
     slug: 'tangier',
@@ -485,7 +493,7 @@ export const destinations: Destination[] = [
     bestFor: ['City breaks', 'Culture'],
     flightTimeFromUK: 'Published duration not confirmed for London Gatwick; check the exact flight for your dates',
     ukAirports: ['london-gatwick'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: MOROCCO_ENTRY_NOTE,
   },
   {
     slug: 'barcelona',
@@ -499,7 +507,7 @@ export const destinations: Destination[] = [
     bestFor: ['City breaks', 'Family holidays'],
     flightTimeFromUK: 'Manchester Airport publishes around 2h 30m; exact flight time varies',
     ukAirports: ['manchester', 'birmingham', 'london-gatwick', 'bristol', 'leeds-bradford'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: SCHENGEN_ENTRY_NOTE,
   },
   {
     slug: 'faro',
@@ -513,7 +521,7 @@ export const destinations: Destination[] = [
     bestFor: ['Family holidays', 'Golf', 'Beach'],
     flightTimeFromUK: 'Published duration not confirmed for Bristol; check the exact flight for your dates',
     ukAirports: ['bristol', 'manchester', 'birmingham', 'leeds-bradford', 'london-gatwick'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: SCHENGEN_ENTRY_NOTE,
   },
   {
     slug: 'athens',
@@ -527,7 +535,7 @@ export const destinations: Destination[] = [
     bestFor: ['City breaks', 'Island hopping'],
     flightTimeFromUK: 'Manchester Airport publishes around 3h 50m; exact flight time varies',
     ukAirports: ['manchester', 'birmingham', 'london-gatwick', 'glasgow'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: SCHENGEN_ENTRY_NOTE,
   },
   {
     slug: 'rome',
@@ -541,7 +549,7 @@ export const destinations: Destination[] = [
     bestFor: ['City breaks', 'Heritage travel'],
     flightTimeFromUK: 'Manchester Airport publishes around 2h 45m; exact flight time varies',
     ukAirports: ['manchester', 'birmingham', 'london-gatwick', 'bristol'],
-    visaNote: 'No visa required for UK passport holders for stays up to 90 days.',
+    visaNote: SCHENGEN_ENTRY_NOTE,
   },
 ];
 

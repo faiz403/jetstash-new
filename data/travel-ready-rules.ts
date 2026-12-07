@@ -1,3 +1,5 @@
+import { INDIA_ARRIVAL_SOURCE, INDIA_ENTRY_CHECKED, INDIA_ENTRY_REVIEW_DUE, INDIA_ENTRY_SOURCE, INDIA_EVISA_ELIGIBILITY_SOURCE, INDIA_EVISA_SOURCE, INDIA_OCI_SOURCE, INDIA_OCI_UK_SOURCE, INDIA_VISA_NOTE } from '@/data/india-entry';
+
 /**
  * Travel Ready Check's rules layer — the single source of truth for every
  * passport/visa fact used by `lib/travel-ready-check.ts` (JETSTASH_PRINCIPLES.md
@@ -57,8 +59,9 @@ export interface TravelReadyOfficialSource {
  * false`) visa-requirement rule. Revalidated against each country's live
  * GOV.UK entry-requirements page on 5 September 2026 (Trust Integrity fix):
  *
- * - UAE and Turkey are genuinely rolling-window rules — GOV.UK states "up to
- *   90 days in any 180-day period" for both. `windowDays` is set for these.
+ * - Turkey has a rolling 90-in-180 window. The UAE uses a 180-day period
+ *   starting on first entry, per GOV.UK. Both require travel history, so
+ *   `windowDays` is set for both without modelling the start date.
  * - Qatar (30 days) and Morocco (90 days) are simple per-visit maximums,
  *   extendable in-country before expiry — GOV.UK does not frame either as a
  *   rolling window. `windowDays` is left unset for these.
@@ -71,7 +74,7 @@ export interface TravelReadyOfficialSource {
 export interface TravelReadyStayLimit {
   /** Maximum days allowed in a single stay, or within the window below if one is set. */
   maxDays: number;
-  /** Present only for a genuine rolling-window rule (e.g. "90 days in any 180-day period"). */
+  /** Present only for an allowance that depends on other visits in a stated period. */
   windowDays?: number;
 }
 
@@ -193,11 +196,6 @@ const NADRA_POVS: TravelReadyOfficialSource = {
   url: 'https://visa.nadra.gov.pk/',
 };
 
-const INDIA_EVISA: TravelReadyOfficialSource = {
-  title: 'Government of India e-Visa portal',
-  url: 'https://indianvisaonline.gov.in/evisa/',
-};
-
 const BANGLADESH_HC: TravelReadyOfficialSource = {
   title: 'Bangladesh High Commission, London — No Visa Required (NVR) endorsement',
   url: 'https://bhclondon.org.uk/no-visa-required',
@@ -291,33 +289,35 @@ export const travelReadyRules: TravelReadyRule[] = [
     requirement: 'Your passport must have an expiry date at least 6 months after your arrival date, with at least 2 blank pages.',
     validityRequirement: { unit: 'calendar-months', value: 6, referenceEvent: 'arrival' },
     caveat: 'The 2-blank-page requirement can’t be checked by this tool — confirm it yourself before travelling.',
-    officialSource: GOVUK('India', 'india'),
-    lastVerifiedDate: VERIFIED,
-    reviewDueDate: REVIEW_DUE,
+    officialSource: INDIA_ENTRY_SOURCE,
+    lastVerifiedDate: INDIA_ENTRY_CHECKED,
+    reviewDueDate: INDIA_ENTRY_REVIEW_DUE,
   },
   {
     id: 'in-visa-requirement-british',
     country: 'India',
     nationalityScope: 'british-passport',
     ruleType: 'visa-requirement',
-    requirement: 'A visa is required unless you hold a valid OCI card. An e-Visa is available for British passport holders.',
+    requirement: INDIA_VISA_NOTE,
     visaRequired: true,
     typicalProcessingDays: 4,
-    caveat: 'The Indian e-Visa portal states a minimum of 4 days’ notice before arrival — treat this as the absolute floor, not a comfortable margin. Applicants of Pakistani origin should expect substantially longer processing, per GOV.UK.',
-    officialSource: INDIA_EVISA,
-    lastVerifiedDate: VERIFIED,
-    reviewDueDate: REVIEW_DUE,
+    caveat: 'The Indian e-Visa portal states a minimum of 4 days’ notice before arrival — treat this as the absolute floor, not a comfortable margin. It is not a processing-time promise. The official portal excludes Pakistani passport holders and applicants of Pakistani origin from e-Visa eligibility; check the exact criteria and regular visa route.',
+    officialSource: INDIA_EVISA_ELIGIBILITY_SOURCE,
+    additionalOfficialSources: [INDIA_EVISA_SOURCE, INDIA_ENTRY_SOURCE, INDIA_ARRIVAL_SOURCE],
+    lastVerifiedDate: INDIA_ENTRY_CHECKED,
+    reviewDueDate: INDIA_ENTRY_REVIEW_DUE,
   },
   {
     id: 'in-oci-exemption',
     country: 'India',
     nationalityScope: 'oci-holder',
     ruleType: 'document-exemption',
-    requirement: 'A valid Overseas Citizen of India (OCI) card, used together with your valid British passport, means you do not need a visa.',
+    requirement: 'Valid OCI or e-OCI, used with your valid British citizen passport, means you do not need a separate visa. JetStash cannot validate your OCI or check whether its passport details are up to date.',
     visaRequired: false,
-    officialSource: GOVUK('India', 'india'),
-    lastVerifiedDate: VERIFIED,
-    reviewDueDate: REVIEW_DUE,
+    officialSource: INDIA_ENTRY_SOURCE,
+    additionalOfficialSources: [INDIA_OCI_SOURCE, INDIA_OCI_UK_SOURCE, INDIA_ARRIVAL_SOURCE],
+    lastVerifiedDate: INDIA_ENTRY_CHECKED,
+    reviewDueDate: INDIA_ENTRY_REVIEW_DUE,
   },
 
   // ── Bangladesh ──────────────────────────────────────────────────────────
@@ -401,7 +401,7 @@ export const travelReadyRules: TravelReadyRule[] = [
     country: 'United Arab Emirates',
     nationalityScope: 'british-passport',
     ruleType: 'visa-requirement',
-    requirement: 'A visitor visa is issued free of charge on arrival for up to 90 days within a 180-day period — no advance application is needed.',
+    requirement: 'A visitor or tourist visa is issued free on arrival, with up to 90 days in the 180-day period starting on first entry. You can use the allowance across several visits. No advance application is needed for this route.',
     visaRequired: true,
     typicalProcessingDays: 0,
     stayLimit: { maxDays: 90, windowDays: 180 },

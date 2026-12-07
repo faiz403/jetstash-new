@@ -191,8 +191,9 @@ describe('Mumbai destination P1 trust fix', () => {
     // 3 Nov 2026: Islamabad no longer renews the conflicting numeric duration.
     // Recomputed 14 Nov 2026: Amritsar's packingNote and flightTimeFromUK are now status-independent (no current-status claim, and the
     // flight-time clause names just the airport so the fail-closed guard engages); no other destination record changed.
+    // Recomputed 7 Dec 2026 for the official India and other-country visa/entry copy refresh.
     const otherDestinations = destinations.filter((item) => item.slug !== 'mumbai');
     const digest = createHash('sha256').update(JSON.stringify(otherDestinations)).digest('hex');
-    expect(digest).toBe('6876affe5e8bbd9de82a64d2019cf3ef47e57bf1bec453d930391149cd49cf63');
+    expect(digest).toBe('20bf925357782da3673f89ab5cfc0f89f0b0fe27de9f76cbb0b3647c625193e8');
   });
 });

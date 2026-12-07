@@ -1,3 +1,4 @@
+import { IndiaEntryGuidance } from '@/components/travel-ready/india-entry-guidance';
 import Link from 'next/link';
 import { ArrowUpRight, FileText, MapPin, Plane, Users } from 'lucide-react';
 import { DealCard } from '@/components/ui/deal-card';
@@ -231,6 +232,7 @@ export function RegionHubPage({
             <div className="rounded-md border border-ink-100 bg-sand-50 p-7">
               <h3 className="font-display text-xl text-ink-900">Visa & entry requirements</h3>
               <p className="mt-3 text-sm leading-relaxed text-ink-600">{visaNote}</p>
+              {destinationsInRegion.some((destination) => destination.country === 'India') && <IndiaEntryGuidance showVisaApplication />}
               <p className="mt-4 text-xs text-ink-400">
                 Requirements change. Always confirm directly with the relevant embassy, high commission, or an
                 authorised visa service before booking.
