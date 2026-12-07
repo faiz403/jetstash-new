@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Plane, Calendar, Clock, ArrowUpRight, AlertCircle, GitCompareArrows, History, MessageSquareText, ShieldCheck } from 'lucide-react';
 import { routes, getRouteBySlug, getRouteAirport, getRouteDestination, getRoutesByDestination, getRoutePeakPeriods, getRouteStatus } from '@/data/routes';
 import { routeStatusEvents } from '@/data/route-status-events';
+import { getDohaRouteCitation } from '@/lib/doha-route-evidence';
 import { getRouteStatusCopy, getEffectiveRoutePresentation, formatRouteStatusDate } from '@/lib/route-status-copy';
 import { getAirlinesBySlugs } from '@/data/airlines';
 import { getDealsByDestination } from '@/data/deals';
@@ -154,6 +155,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
     notFound();
     return null;
   }
+  const dohaSource = getDohaRouteCitation(route, nowIso);
+  const headingOrigin = route.slug === 'london-heathrow-doha' ? airport.name : airport.city;
   const arriveByPair = getPublicJourneyRoutePair(airport.code, dest.iataCode, nowIso);
   const seoPilotActive = isSeoPilotPage(route.slug) && isRouteEligibleForSeoLink(route, nowIso);
   const seoRouteLinks = seoPilotActive ? getSeoRouteLinks(nowIso, route.slug) : [];
@@ -308,7 +311,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </div>
           )}
           <h1 className={`stagger-in stagger-2 animate-fade-up font-display text-4xl leading-[1.05] tracking-tight text-sand-50 sm:text-5xl ${shouldShowRouteHeroBadge(presentation.status) ? 'mt-3 sm:mt-4' : ''}`}>
-            {airport.city} to {dest.city}
+            {headingOrigin} to {dest.city}
           </h1>
           {/* Same rule as the badge: the explanatory sentence comes from
               presentation, never a local ternary, so the two cannot disagree. */}
@@ -317,6 +320,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               ? getEndedServiceHeroCopy(presentation.canShowConnectingAlternative).heading
               : presentation.statusHeadline}
           </p>
+          {dohaSource?.url && dohaSource.accessedAt && (
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-100">
+              Direct service checked {formatRouteStatusDate(dohaSource.accessedAt)} against{' '}
+              <a href={dohaSource.url} className="font-semibold underline underline-offset-4 hover:text-brass-200">{dohaSource.publisher}</a>.
+            </p>
+          )}
           {/* Route-page PR D: a verified duration still shows here; a "not verified" or "varies" sentence no longer does, because the
               same sentence is the Flight time row in the route facts below (see getFlightTimeDisplay). */}
           {(presentation.status === 'direct' || presentation.status === 'connecting') && getFlightTimeDisplay(presentation.flightTime).heroLine && (

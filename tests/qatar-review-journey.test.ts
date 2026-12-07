@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { calculateDohaStopover, dohaStopoverCase } from '@/data/doha-stopover-case';
 import { ArriveByDohaExample } from '@/components/arrive-by-doha-example';
 
 describe('Qatar review journey', () => {
@@ -9,8 +10,23 @@ describe('Qatar review journey', () => {
     const html = renderToStaticMarkup(createElement(ArriveByDohaExample));
     expect(html).toContain('id="doha-arrive-by-example"');
     expect(html).toContain('not a live calculation');
-    expect(html).toContain('Example arrival: 19:25, 35 minutes before your deadline.');
+    for (const text of ['QR24', 'QR556', '7 December 2026', '09:05', '16:55', '17:40', '14:05', '2h 50m', 'not a checked through fare', 'not an airline cutoff']) {
+      expect(html).toContain(text);
+    }
     expect(html).not.toMatch(/<form|<script|google\.com/);
+  });
+
+  it('works backwards from the airport target and recalculates fixed return times after a delay', () => {
+    expect(calculateDohaStopover(0)).toEqual({
+      cityArrival: 545, airportTarget: 1060, leaveCity: 1015, cityTime: 470,
+      meetsCityGoal: true, latestTouchdownForCityGoal: 730,
+    });
+    expect(calculateDohaStopover(290).meetsCityGoal).toBe(true);
+    expect(calculateDohaStopover(291).meetsCityGoal).toBe(false);
+    expect(calculateDohaStopover(dohaStopoverCase.exampleDelay)).toMatchObject({
+      cityArrival: 845, airportTarget: 1060, leaveCity: 1015, cityTime: 170, meetsCityGoal: false,
+    });
+    expect(calculateDohaStopover(600).cityTime).toBe(0);
   });
 
   it('links the public homepage to the Doha guide and keeps both planner airport codes', () => {

@@ -7,6 +7,7 @@ import {
   getRouteAirport,
   getRouteDestination,
   getAirlineVerification,
+  getRouteVerificationAt,
   getRouteStatus,
   getRoutePresentation,
   buildServiceEndedPresentation,
@@ -157,7 +158,7 @@ function eventEffectiveDate(event: RouteStatusEvent): string | undefined {
  * final audit §3.
  */
 function revalidateBasisItem(b: VerifiedDirectBasis, route: Route, nowIso: string): VerifiedDirectBasis | null {
-  const real = b.kind === 'route' ? route.verification : b.airlineSlug ? getAirlineVerification(route, b.airlineSlug) : undefined;
+  const real = b.kind === 'route' ? getRouteVerificationAt(route, nowIso) : b.airlineSlug ? getAirlineVerification(route, b.airlineSlug) : undefined;
   if (!real || real.status !== 'verified') return null;
   if (real.sourceName !== b.sourceName) return null;
   if ((real.sourceUrl ?? undefined) !== (b.sourceUrl ?? undefined)) return null;

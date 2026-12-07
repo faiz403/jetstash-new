@@ -1,4 +1,4 @@
-import { getRouteBySlug, getRouteStatus as deriveRouteStatus, getDisplayDirectness, isVerificationCurrent } from '@/data/routes';
+import { getRouteBySlug, getRouteVerificationAt, getRouteStatus as deriveRouteStatus, getDisplayDirectness, isVerificationCurrent } from '@/data/routes';
 import { routeStatusEvents } from '@/data/route-status-events';
 import { getRouteStatusCopy, formatRouteStatusDate, getEffectiveRoutePresentation } from '@/lib/route-status-copy';
 import { getRouteVerificationEvidence } from '@/lib/route-verification-evidence';
@@ -186,7 +186,8 @@ function buildDestinationPoint(airportSlug: string, destSlug: string, x: number,
   // can be genuinely verified as connecting (birmingham-mumbai: Birmingham
   // Airport's own page confirms no direct service exists at all).
   const presentation = getEffectiveRoutePresentation(route, routeStatusEvents, nowIso);
-  const routeLevelCurrent = isVerificationCurrent(route.verification, nowIso);
+  const routeVerification = getRouteVerificationAt(route, nowIso);
+  const routeLevelCurrent = isVerificationCurrent(routeVerification, nowIso);
   let verdict: string;
   let detail: string | null = null;
   let presentedFlightTime: string = route.flightTime;
@@ -198,8 +199,8 @@ function buildDestinationPoint(airportSlug: string, destSlug: string, x: number,
     verdict = presentation.status === 'direct'
       ? 'Direct service verified.'
       : 'Current service confirmed; stop pattern and journey time vary — check the exact flight before booking.';
-    if (routeLevelCurrent && route.verification) {
-      detail = `Checked ${formatRouteStatusDate(route.verification.verifiedDate)}.`;
+    if (routeLevelCurrent && routeVerification) {
+      detail = `Checked ${formatRouteStatusDate(routeVerification.verifiedDate)}.`;
     } else {
       // No current route-level record — the verdict above came from a
       // current per-airline verification instead (see

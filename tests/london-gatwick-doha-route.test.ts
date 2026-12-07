@@ -24,7 +24,7 @@ import { airports } from '@/data/airports';
  * unsupported specific frequency or duration claim was introduced.
  */
 
-const NOW_ISO = '2026-09-07';
+const NOW_ISO = '2026-12-07';
 const route = getRouteBySlug('london-gatwick-doha')!;
 const presentation = getEffectiveRoutePresentation(route, routeStatusEvents, NOW_ISO);
 
@@ -45,9 +45,9 @@ describe('5-6. Verification and effective presentation', () => {
     expect(route.isDirect).toBe(true);
     expect(route.verification?.status).toBe('verified');
     expect(route.verification?.sourceName).toContain('Qatar Airways');
-    expect(route.verification?.sourceUrl).toBe('https://www.qatarairways.com/en-gb/destinations/flights-to-doha/from-london-gatwick.html');
-    expect(route.verification?.verifiedDate).toBe('2026-09-07');
-    expect(route.verification?.reviewDueDate).toBe('2026-10-07');
+    expect(route.verification?.sourceUrl).toBe('https://www.qatarairways.com/en-pl/destinations/flights-to-doha/from-london-gatwick.html');
+    expect(route.verification?.verifiedDate).toBe('2026-12-07');
+    expect(route.verification?.reviewDueDate).toBe('2027-01-06');
   });
 
   it('getEffectiveRoutePresentation() resolves to direct BECAUSE of the verification evidence, not merely isDirect:true', () => {
