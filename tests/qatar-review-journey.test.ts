@@ -29,9 +29,12 @@ describe('Qatar review journey', () => {
     expect(calculateDohaStopover(600).cityTime).toBe(0);
   });
 
-  it('links the public homepage to the Doha guide and keeps both planner airport codes', () => {
+  it('links the public homepage directly to the worked stopover and keeps both planner airport codes', () => {
     const homepage = readFileSync('components/homepage-v2/homepage-opening-hero.tsx', 'utf8');
-    expect(homepage).toContain('href="/destinations/doha#doha-journey-example"');
+    expect(homepage.match(/href="\/arrive-by\?departure=MAN&arrival=DOH#doha-arrive-by-example"/g)).toHaveLength(1);
+    expect(homepage).toContain('calculateDohaStopover(0).cityTime');
+    expect(homepage).toContain('onward.dohaDeparture - outbound.dohaArrival');
+    expect(homepage).toContain('City time (est.)');
     expect(homepage).toContain('Worked journey example');
     expect(homepage).not.toContain('<HomepageEvidenceCard');
     const destination = readFileSync('app/destinations/[slug]/page.tsx', 'utf8');

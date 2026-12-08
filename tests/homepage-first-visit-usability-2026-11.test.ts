@@ -45,14 +45,16 @@ function openingTag(src: string, name: string): string {
 }
 
 describe('console before description on a phone', () => {
-  it('keeps the description in the document before the console but shows it after on a phone only', () => {
+  it('keeps the form first on a phone and the single Doha card after the journey controls', () => {
     const description = hero.indexOf('{HERO_DESCRIPTION}');
     const console_ = hero.indexOf('<div id="your-journey"');
-    expect(description).toBeGreaterThan(-1);
-    expect(console_).toBeGreaterThan(description);
-    expect(hero).toMatch(/order-3 mt-6 max-w-xl[^"]*sm:order-1 sm:-mt-3 sm:mb-7/);
+    const doha = hero.indexOf('<aside aria-labelledby="homepage-doha"');
+    expect(console_).toBeGreaterThan(-1);
+    expect(description).toBeGreaterThan(console_);
+    expect(doha).toBeGreaterThan(description);
     expect(hero).toMatch(/id="your-journey" className="order-1 [^"]*sm:order-2/);
-    expect(hero).toMatch(/aria-labelledby="homepage-doha"\s+className="order-2 [^"]*sm:order-3/);
+    expect(hero).toMatch(/className="order-2 max-w-xl sm:order-1"/);
+    expect(hero.match(/aria-labelledby="homepage-doha"/g)).toHaveLength(1);
   });
 
   it('still says the approved description verbatim and no longer passes it through PageHero', () => {
