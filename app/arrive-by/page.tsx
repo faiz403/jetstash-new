@@ -1,3 +1,4 @@
+import { isLiveLookupPaused } from '@/lib/arrive-by-shared/live-lookup-pause';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ArriveByShell } from '@/components/arrive-by-shell';
@@ -31,6 +32,15 @@ export const metadata: Metadata = {
  * to the browser -- the client shell receives only a tiny AirportLookup.
  */
 export default async function ArriveByPage({ searchParams }: { searchParams: Promise<{ airport?: string | string[]; departure?: string | string[]; arrival?: string | string[] }> }) {
+  if (isLiveLookupPaused()) return <>
+    <div role="status" className="mx-auto max-w-5xl px-4 pt-6 sm:px-8">
+      <p className="rounded-md border border-terracotta-400 bg-terracotta-50 px-4 py-3 text-sm text-ink-800">
+        <strong className="font-semibold">Live road-time checks are paused.</strong> You can still read the worked Doha stopover example below.
+      </p>
+    </div>
+    <ArriveByDohaExample />
+  </>;
+
   const { airport, departure, arrival } = await searchParams;
   const lookup = getShellAirportLookup(Array.isArray(airport) ? airport[0] : airport);
   const departureAirports = getDepartureAirportOptions();
