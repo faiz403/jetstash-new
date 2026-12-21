@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Public_Sans } from 'next/font/google';
 import { SiteStatistics } from '@/components/analytics/site-statistics';
+import './fonts/fonts.css';
 import './globals.css';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
@@ -8,22 +8,6 @@ import { CookieConsentBanner } from '@/components/ui/cookie-consent-banner';
 import { AcquisitionLandingTracker } from '@/components/analytics/acquisition-landing-tracker';
 import { JsonLd, organizationSchema, webSiteSchema } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/site-config';
-
-// No italic style: nothing on the site sets font-style, so shipping the
-// italic face would double the display-font payload for zero rendered glyphs.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const publicSans = Public_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -52,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${publicSans.variable}`}>
+    <html lang="en">
       <body className="font-sans">
         {/*
           No Google tag is installed here (August 2026 revision — an earlier
