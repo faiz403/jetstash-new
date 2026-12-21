@@ -3,9 +3,6 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/sections/page-hero';
 import { getStandoutFareCabin, getCurrentStandoutFares } from '@/lib/standout-fares';
-import { DealsExplorer } from '@/components/sections/deals-explorer';
-import { JsonLd, dealsListSchema } from '@/components/seo/json-ld';
-import { deals as curatedRouteCards, formatChecked } from '@/data/deals';
 import { fareObservations } from '@/data/fare-observations';
 import { routes } from '@/data/routes';
 import { formatCoverageAsOf, getTrackedFareCoverage } from '@/lib/tracked-fare-groups';
@@ -53,15 +50,9 @@ export default async function StandoutFaresPage({
   const deals = selected.key === 'all' ? allDeals : allDeals.filter((deal) => getStandoutFareCabin(deal) === selected.key);
 
   const coverage = getTrackedFareCoverage(routes);
-  const latestCheck = fareObservations.reduce(
-    (max, observation) => observation.observedDate > max ? observation.observedDate : max,
-    fareObservations[0].observedDate,
-  );
-  const airportCount = new Set(curatedRouteCards.map((card) => card.fromAirportSlug)).size;
 
   return (
     <>
-      <JsonLd data={dealsListSchema(curatedRouteCards)} />
       <PageHero
         heroKey="deals"
         eyebrow="Low fares worth a look"
@@ -148,13 +139,12 @@ export default async function StandoutFaresPage({
             Looking for a route we follow regularly?{' '}
             <Link href="/tracked-fares" className="font-semibold text-ink-900 underline decoration-brass-400 decoration-2 underline-offset-4 hover:text-terracotta-600">Browse Tracked Fares</Link>.
           </p>
+          <p className="mt-2 text-sm text-ink-700">
+            {`Dated fare observations, not live prices, on ${coverage.trackedRoutes} of our ${coverage.totalRoutes} routes. Routes counted as of ${formatCoverageAsOf(coverage.generatedAtIso)}. ${fareObservations.length} checks logged. Each fare is tied to its recorded date. Tracked observations are separate from the short-lived finds above.`}{' '}
+            <Link href="/about" className="font-semibold underline underline-offset-4">How we track fares</Link>.
+          </p>
         </div>
       </section>
-      <DealsExplorer
-        heading="Fare highlights on routes we track"
-        methodology={<Link href="/about" className="font-semibold underline underline-offset-4">How we track fares</Link>}
-        scopeNote={`Dated fare observations, not live prices, on ${coverage.trackedRoutes} of our ${coverage.totalRoutes} routes. Routes counted as of ${formatCoverageAsOf(coverage.generatedAtIso)}, using fares checked in the last ${coverage.freshDays} days. ${fareObservations.length} checks logged, ${airportCount} UK airports in the selection, most recent check ${formatChecked(latestCheck)}. Each fare is tied to its recorded date. These highlights and route search cards are separate from the short-lived finds above.`}
-      />
     </>
   );
 }
