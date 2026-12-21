@@ -1,3 +1,4 @@
+import { isLiveLookupPaused } from '@/lib/arrive-by-shared/live-lookup-pause';
 import { NextRequest, NextResponse } from 'next/server';
 import { classifyPlan, isGenuineSubmission, recordBetaOutcome, scheduleBetaMetric, type BetaOutcome } from '@/lib/arrive-by-journey/beta-metrics';
 import { cleanJourneyInput } from '@/lib/arrive-by-journey/clean-journey-input';
@@ -34,6 +35,7 @@ async function countRefusal(request: NextRequest, outcome: BetaOutcome): Promise
 }
 
 export async function POST(request: NextRequest) {
+  if (isLiveLookupPaused()) return NextResponse.json({ error: 'Live road-time checks are paused.' }, { status: 503 });
   const rate = await checkPublicJourneyRateLimit(request);
   if (rate.unavailable) {
     await countRefusal(request, { kind: 'error' });

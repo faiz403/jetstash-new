@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import RoutePage from '@/app/routes/[slug]/page';
 
@@ -89,11 +89,35 @@ describe('rendered pages', () => {
     for (const id of hrefs) expect(html, `#${id} has no target`).toContain(`id="${id}"`);
   });
 
-  it('the Book-By panel stays above the fare section on the priority routes', async () => {
-    const html = await render('manchester-islamabad');
-    const bookBy = html.indexOf('When to book');
-    expect(bookBy).toBeGreaterThan(-1);
-    expect(bookBy).toBeLessThan(html.indexOf('id="fare-history"'));
+  it('shows Book-By above the fare section while the priority route is verified', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      // The fixture includes a checked fare and a current route review on this date.
+      vi.setSystemTime(new Date('2026-12-14T12:00:00Z'));
+      const html = await render('manchester-islamabad');
+      const bookBy = html.indexOf('When to book');
+      const fareHistory = html.indexOf('id="fare-history"');
+      expect(bookBy).toBeGreaterThan(-1);
+      expect(fareHistory).toBeGreaterThan(bookBy);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('hides Book-By once the priority route review has expired', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date('2026-12-15T12:00:00Z'));
+      const html = await render('manchester-islamabad');
+      expect(html).not.toContain('When to book');
+      expect(html).not.toContain('id="fare-history"');
+      const routeWatch = html.indexOf('id="route-watch"');
+      const travelReady = html.indexOf('id="travel-ready"');
+      expect(routeWatch).toBeGreaterThan(-1);
+      expect(travelReady).toBeGreaterThan(routeWatch);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

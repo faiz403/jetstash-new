@@ -1,3 +1,4 @@
+import { isLiveLookupPaused } from '@/lib/arrive-by-shared/live-lookup-pause';
 import { NextRequest, NextResponse } from 'next/server';
 import { cleanInput } from '@/lib/arrive-by-shared/manchester-clean-input';
 import { computeManchesterJourney } from '@/lib/arrive-by-shared/manchester-journey';
@@ -20,6 +21,7 @@ export const dynamic = 'force-dynamic';
  * airports or APIs never grants a fresh allowance.
  */
 export async function POST(request: NextRequest) {
+  if (isLiveLookupPaused()) return NextResponse.json({ error: 'Live road-time checks are paused.' }, { status: 503 });
   const rate = await checkPublicJourneyRateLimit(request);
   if (rate.unavailable) {
     return NextResponse.json({ error: "Arrive By can't run live checks right now. Please try again later." }, { status: 503 });
