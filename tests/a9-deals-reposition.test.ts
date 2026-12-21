@@ -90,12 +90,8 @@ describe('The Standout Fares page preserves curated card scope', () => {
   it('the canonical page distinguishes route coverage from curated cards', () => {
     expect(dealsPageSrc).toContain("title: 'Standout Fares");
     expect(dealsPageSrc).toContain('alternates: { canonical: `${siteConfig.url}/standout-fares` }');
-    expect(dealsPageSrc).toContain('Fare highlights on routes we track');
-    // Fare Answer Simplification (10-11 Sept 2026): this sentence used to
-    // name two internal product labels ("Fare Signal", "Deal card") to
-    // explain the distinction to visitors -- rewritten in plain terms.
-    expect(dealsPageSrc).toContain('separate from the short-lived finds above');
-    expect(dealsPageSrc).not.toContain('tracked Fare Signal');
+    expect(dealsPageSrc).toContain('Browse Tracked Fares');
+    expect(dealsPageSrc).not.toContain('DealsExplorer');
   });
 
   it('DealCard never rendered the word "Deal" in customer-facing text, and still does not', () => {

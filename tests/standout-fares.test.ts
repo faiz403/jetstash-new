@@ -21,7 +21,7 @@ describe('Standout Fares', () => {
     expect(footerNav.specialist).toContainEqual({ label: 'Standout Fares', href: '/standout-fares' });
   });
 
-  it('redirects legacy Deals, retains its curated catalogue, and leaves distinct pages canonical', async () => {
+  it('redirects legacy Deals and keeps the time-limited picks separate from tracked routes', async () => {
     const config = readFileSync('next.config.js', 'utf8');
     expect(config).toContain("{ source: '/deals', destination: '/standout-fares', permanent: true }");
     const urls = sitemap().map(({ url }) => new URL(url).pathname);
@@ -31,9 +31,9 @@ describe('Standout Fares', () => {
     expect(urls).toContain('/tracked-fares');
     expect(urls).toContain('/travel-club');
     const page = readFileSync('app/standout-fares/page.tsx', 'utf8');
-    expect(page).toContain('<DealsExplorer');
-    expect(page).toContain('heading="Fare highlights on routes we track"');
-    expect(page).toContain('dealsListSchema(curatedRouteCards)');
+    expect(page).not.toMatch(/DealsExplorer|dealsListSchema|curatedRouteCards/);
+    expect(page).toContain('href="/tracked-fares"');
+    expect(page).toContain('getCurrentStandoutFares(new Date())');
   });
 
   it('does not show upcoming observations, expired listings, or same-day departures', () => {

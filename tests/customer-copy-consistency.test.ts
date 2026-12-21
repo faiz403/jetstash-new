@@ -271,10 +271,11 @@ describe('7. Fare discovery consolidation preserves separate page purposes', () 
     expect(footerNav.specialist.some((item) => item.href === '/deals')).toBe(false);
   });
 
-  it('the Standout Fares page preserves a separate section for tracked highlights', () => {
+  it('the Standout Fares page links to tracked highlights rather than duplicating them', () => {
     const src = read('app/standout-fares/page.tsx');
     expect(src).toContain('title="Standout Fares"');
-    expect(src).toContain('heading="Fare highlights on routes we track"');
+    expect(src).toContain('href="/tracked-fares"');
+    expect(src).not.toContain('<DealsExplorer');
   });
 });
 
